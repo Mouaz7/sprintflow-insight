@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -21,7 +21,7 @@
         <java.version>25</java.version>
         <!-- Patched OpenTelemetry BOM for CVE-2026-118259. -->
         <opentelemetry.version>1.67.0</opentelemetry.version>
-        <spring-modulith.version>2.1.2</spring-modulith.version>
+        <spring-modulith.version>2.2.0</spring-modulith.version>
         <jqwik.version>1.10.2</jqwik.version>
         <coverage.minimum.lines>0.90</coverage.minimum.lines>
         <coverage.minimum.branches>0.65</coverage.minimum.branches>
@@ -38,8 +38,8 @@
     </properties>
 
     <dependencies>
-        <dependency><groupId>net.javacrumbs.shedlock</groupId><artifactId>shedlock-spring</artifactId><version>7.11.0</version></dependency>
-        <dependency><groupId>net.javacrumbs.shedlock</groupId><artifactId>shedlock-provider-jdbc-template</artifactId><version>7.11.0</version></dependency>
+        <dependency><groupId>net.javacrumbs.shedlock</groupId><artifactId>shedlock-spring</artifactId><version>7.12.0</version></dependency>
+        <dependency><groupId>net.javacrumbs.shedlock</groupId><artifactId>shedlock-provider-jdbc-template</artifactId><version>7.12.0</version></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-restclient</artifactId></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc-test</artifactId><scope>test</scope></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-resttestclient</artifactId><scope>test</scope></dependency>
@@ -115,7 +115,7 @@
         <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-messaging</artifactId></dependency>
 
         <!-- Token-bucket rate limiting (local buckets; a JDBC ProxyManager can share them across instances). -->
-        <dependency><groupId>com.bucket4j</groupId><artifactId>bucket4j_jdk17-core</artifactId><version>8.22.0</version></dependency>
+        <dependency><groupId>com.bucket4j</groupId><artifactId>bucket4j_jdk17-core</artifactId><version>8.23.0</version></dependency>
 
         <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-flyway</artifactId></dependency>
