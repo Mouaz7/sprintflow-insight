@@ -6,7 +6,7 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-FROM eclipse-temurin:25-jdk-jammy@sha256:5ba254809ef542504d40d47271c7d6c4f240fe40ca1386259806d431f13b6b4f AS backend
+FROM eclipse-temurin:25-jdk-jammy@sha256:43d6f1775a0660b561c1c42edfdf8538a89672a040961acb3730c3ccc53c53de AS backend
 WORKDIR /build/backend
 COPY backend/pom.xml backend/mvnw ./
 COPY backend/.mvn ./.mvn
@@ -19,7 +19,7 @@ COPY docs/openapi.yaml /build/docs/openapi.yaml
 COPY --from=frontend /build/frontend/dist /build/frontend/dist
 RUN ./mvnw -B -DskipTests package
 
-FROM eclipse-temurin:25-jre-jammy@sha256:a4e9fb35b48412cafbf036dabe201f22ee5e96f789e975bd6866ba0cbec45d17 AS runtime
+FROM eclipse-temurin:25-jre-jammy@sha256:1c6798886da1ae157e6c751cedb80eacf15d883e651ffe9acdcc534c19f482de AS runtime
 RUN groupadd --gid 1000 sprintflow && useradd --uid 1000 --gid sprintflow --no-create-home sprintflow
 WORKDIR /app
 COPY --from=backend /build/backend/target/*.jar /app/app.jar
