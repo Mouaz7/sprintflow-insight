@@ -6,7 +6,7 @@ Status accepted.
 
 Vite PWA generates the installable manifest, icon set and service worker. The worker preloads the public shell and built files. Same-origin navigation tries the network and falls back to the packaged shell on connection error. API and WebSocket requests, public report links and recovery links bypass the navigation fallback. Cached HTML retains its own CSP header and matching nonce. The named Trusted Types policy accepts only the worker path `/sw.js`.
 
-The first page renders before worker registration. The initial JavaScript budget remains 125 kB gzip. The tasks route budget is 20.8 kB and the complete application route budget is 426 kB to include the offline queue and persistence.
+The first page renders before worker registration. The initial JavaScript budget remains 125 kB gzip. The tasks route budget is 20.8 kB and the complete application route budget is 426 kB to include the offline queue and persistence. The complete application budget was later raised to 428 kB because the React Query and React Virtual minor updates added about 0.8 kB gzip.
 
 IndexedDB stores successful queries for recently opened boards, comments and time views under the last verified account. The client can open this snapshot for 24 hours from the last successful verification. A server denial never activates the offline fallback. Account changes and logout replace or clear the local data. Protected response bodies never enter the service worker cache. The browser installation and IndexedDB belong to the current origin and browser profile.
 

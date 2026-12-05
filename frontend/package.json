@@ -101,7 +101,7 @@
     {
       "name": "All JavaScript, every route (gzip)",
       "path": "dist/assets/*.js",
-      "limit": "426 kB",
+      "limit": "428 kB",
       "gzip": true
     },
     {
