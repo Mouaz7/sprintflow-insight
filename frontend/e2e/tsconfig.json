@@ -15,7 +15,6 @@
   },
   "include": [
     "playwright.config.ts",
-    "lighthouse.ts",
     "support/**/*.ts",
     "tests/**/*.ts",
     "playwright.visual.config.ts",
