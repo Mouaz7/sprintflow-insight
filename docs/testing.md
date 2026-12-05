@@ -129,7 +129,7 @@ npx vitest run src/features/tasks   # one feature
 
 ## End-to-end tests (A8)
 
-`frontend/e2e` is a separate npm package with its own lockfile (Playwright 1.65, `@axe-core/playwright` 4.14, Lighthouse CI). The production build and the Docker image never install it. The suite runs against a real app and PostgreSQL; it never starts or mocks the backend.
+`frontend/e2e` is a separate npm package with its own lockfile (Playwright 1.65 and `@axe-core/playwright` 4.14). The production build and the Docker image never install it. The suite runs against a real app and PostgreSQL; it never starts or mocks the backend.
 
 ```sh
 ./start.sh                                    # or any running app with a database
@@ -176,23 +176,9 @@ Selectors use roles, labels and visible English text. `navigationItem` accepts a
 | `image-scan` | Trivy image SBOM, HIGH/CRITICAL SARIF to code scanning, fails on fixable CRITICAL | Not required yet |
 | `zap-baseline` | OWASP ZAP passive baseline with the AJAX spider; rules in `.zap/rules.tsv` | Not required yet |
 | `k6-smoke` | `K6_PROFILE=smoke` workspace reads: 2 VUs for 10 s, no failed requests, p95 < 500 ms | Not required yet |
-| `lighthouse` | Lighthouse CI budgets, below | Informational |
 | `publish` | `main` pushes only: GHCR push, cosign signature, SLSA provenance and SBOM attestations | Runs after merge |
 
 Maven, npm and Playwright browser downloads are cached. `codeql.yml` (actions, java-kotlin, javascript-typescript; no build) and `scorecard.yml` (OpenSSF Scorecard on `main`) are separate workflows. Supply-chain decisions are in [ADR 0014](adr/0014-ci-supply-chain.md) and [docs/security/supply-chain.md](security/supply-chain.md).
-
-### Lighthouse budgets
-
-`npm run lighthouse --prefix frontend/e2e` (`frontend/e2e/lighthouse.ts`) runs Lighthouse CI three times per profile against `E2E_BASE_URL` and judges the median run:
-
-| Metric | Budget | Note |
-|---|---|---|
-| Largest Contentful Paint | < 2.5 s | |
-| Total Blocking Time | < 200 ms | Lab proxy for INP < 200 ms, because INP needs real interactions |
-| Cumulative Layout Shift | < 0.1 | |
-| Transferred script | < 175 kB | `size-limit` guards 150 kB gzip at build time |
-
-The desktop profile fails the job. The mobile profile (simulated slow 4G, 4x CPU slowdown) reports the same budgets as warnings: its median LCP on the sign-in page was 2.9–3.0 s locally and in CI, because the page renders only after the SPA bundle and Google Fonts load. Lighthouse also showed that the 449 kB bundle was served uncompressed. A8 enables gzip for JavaScript, CSS and SVG (about 141 kB), but not for HTML or JSON, so no compression side channel exposes CSRF tokens or nonces. Self-hosted fonts and a lighter first render are A7 work.
 
 ### k6 smoke
 

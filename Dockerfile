@@ -1,4 +1,4 @@
-# Base images are pinned by digest; Dependabot (docker ecosystem) proposes updates.
+# Base images are pinned by digest and updated by hand.
 FROM node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS frontend
 WORKDIR /build/frontend
 COPY frontend/package*.json ./

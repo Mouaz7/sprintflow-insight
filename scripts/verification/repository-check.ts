@@ -42,7 +42,7 @@ const actionDirectory = join(root, '.github/actions');
 const actions = existsSync(actionDirectory)
   ? readdirSync(actionDirectory).map(name => `.github/actions/${name}/action.yml`).filter(path => existsSync(join(root, path)))
   : [];
-const automation = [...workflows.map(name => `.github/workflows/${name}`), ...actions, '.github/dependabot.yml'];
+const automation = [...workflows.map(name => `.github/workflows/${name}`), ...actions];
 for (const file of ['Dockerfile', 'backend/mvnw', 'start.sh', 'scripts/env-bootstrap.sh', ...automation]) {
   assert.ok(!readFileSync(join(root, file)).includes(13), `Use LF line endings: ${file}`);
 }

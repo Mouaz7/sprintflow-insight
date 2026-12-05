@@ -8,7 +8,7 @@ Before A8 the pipeline had four jobs (`quality`, `docker`, `security`, `mutation
 
 ## Decision
 
-**One build, promoted.** The `quality` job runs the only `mvn verify` of the pipeline. CodeQL analyses Java with `build-mode: none`, so it does not run a second Maven build, and the Docker build skips tests. The `docker` job builds the image once with a Buildx GitHub Actions cache, runs the container smoke test and uploads the image tar. Later jobs (`e2e`, `image-scan`, `zap-baseline`, `k6-smoke`, `lighthouse`, `publish`) load that exact image. On `main`, `publish` pushes the image that the other jobs tested; it does not rebuild it.
+**One build, promoted.** The `quality` job runs the only `mvn verify` of the pipeline. CodeQL analyses Java with `build-mode: none`, so it does not run a second Maven build, and the Docker build skips tests. The `docker` job builds the image once with a Buildx GitHub Actions cache, runs the container smoke test and uploads the image tar. Later jobs (`e2e`, `image-scan`, `zap-baseline`, `k6-smoke`, `publish`) load that exact image. On `main`, `publish` pushes the image that the other jobs tested; it does not rebuild it.
 
 **Required checks keep their names.** The four required job ids are unchanged and do not have a `name:`. New jobs are additions, so branch protection still matches. No existing job needs a secret, so pull requests from forks still run them.
 
@@ -16,7 +16,7 @@ Before A8 the pipeline had four jobs (`quality`, `docker`, `security`, `mutation
 
 **SBOMs at two levels.** The Boot-managed `cyclonedx-maven-plugin` embeds `META-INF/sbom/application.cdx.json` in every jar. `cyclonedx-npm` describes the shipped frontend dependencies (`--omit dev`, because only React ends up in the bundle). Trivy describes the whole image, including OS packages, and that image SBOM is the one attested in GHCR.
 
-**Pinned inputs.** Every third-party action is pinned to a full commit SHA with a version comment. Base images and the Compose PostgreSQL image are pinned by digest. Scanner binaries (gitleaks, osv-scanner, Trivy) are downloaded by version and checked against a SHA-256. Trivy runs as a checksum-verified binary rather than through `aquasecurity/trivy-action`, which keeps the scanner itself out of the action supply chain. `repository-check.ts` fails CI when an action is not SHA-pinned or a `FROM` has no digest. Dependabot proposes weekly grouped updates for Maven, npm (three packages), GitHub Actions, Docker and Compose. A seven-day cooldown gives a compromised release time to be noticed and yanked before it is proposed.
+**Pinned inputs.** Every third-party action is pinned to a full commit SHA with a version comment. Base images and the Compose PostgreSQL image are pinned by digest. Scanner binaries (gitleaks, osv-scanner, Trivy) are downloaded by version and checked against a SHA-256. Trivy runs as a checksum-verified binary rather than through `aquasecurity/trivy-action`, which keeps the scanner itself out of the action supply chain. `repository-check.ts` fails CI when an action is not SHA-pinned or a `FROM` has no digest. Dependency updates are made by hand. Dependabot was removed in December 2026; osv-scanner and Trivy still fail CI on known vulnerabilities.
 
 **Least privilege.** The workflow-level token has no permissions (`permissions: {}`). Each job asks only for what it uses. Checkouts do not persist credentials.
 
@@ -32,7 +32,7 @@ Before A8 the pipeline had four jobs (`quality`, `docker`, `security`, `mutation
 
 **Healthcheck without curl.** A 20-line JDK class (`docker/HealthCheck.java`) is compiled in the build stage and probes `/actuator/health`. The runtime image keeps its `HEALTHCHECK`, so Compose `--wait` still works. Orchestrators should use their own HTTP probes on the same endpoint.
 
-**Performance budgets are lab checks.** Lighthouse CI fails the non-required `lighthouse` job when the median desktop run exceeds LCP 2.5 s, TBT 200 ms, CLS 0.1 or 175 kB of transferred script. INP needs real interactions, so Total Blocking Time is its lab proxy. The mobile profile (simulated slow 4G, 4x CPU slowdown) is reported as warnings: the sign-in page's median mobile LCP is about 2.9 s, because the page renders only after the SPA bundle and Google Fonts load. The k6 smoke profile checks error rate and p95 < 500 ms at two virtual users. It catches regressions; it does not measure capacity.
+**Performance budgets are lab checks.** `size-limit` guards the gzip size of each route at build time. A Lighthouse CI job was removed in December 2026, because its `@lhci/cli` dependency pulls in `glob` 7.2.3 (GHSA-c6wh-w8c3-cv3g), which has no patched release. The k6 smoke profile checks error rate and p95 < 500 ms at two virtual users. It catches regressions; it does not measure capacity.
 
 ## Consequences
 
@@ -57,4 +57,3 @@ Before A8 the pipeline had four jobs (`quality`, `docker`, `security`, `mutation
 - [SLSA provenance](https://slsa.dev/spec/v1.0/provenance)
 - [Security hardening for GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
 - [CycloneDX](https://cyclonedx.org/specification/overview/)
-- [Lighthouse Total Blocking Time](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time)
