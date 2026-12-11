@@ -1,3 +1,10 @@
+import {
+  ACTIVITY_HEADER,
+  noteActivityRequest,
+  recentlyActive,
+  sessionExpired,
+} from './activity';
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -6,6 +13,15 @@ export class ApiError extends Error {
   ) {
     super(message);
   }
+}
+
+/** The server ended the session after the inactivity limit. */
+export function isSessionExpired(cause: unknown): cause is ApiError {
+  return (
+    cause instanceof ApiError &&
+    cause.status === 401 &&
+    cause.problem.code === 'SESSION_EXPIRED'
+  );
 }
 
 function fallbackErrorMessage(status: number): string {
@@ -50,11 +66,18 @@ async function csrfToken(): Promise<Csrf> {
       const response = await fetch('/api/auth/csrf', {
         credentials: 'same-origin',
       });
-      if (!response.ok)
-        throw new ApiError(
+      if (!response.ok) {
+        const problem: unknown = await response.json().catch(() => ({}));
+        const error = new ApiError(
           fallbackErrorMessage(response.status),
           response.status,
+          problem !== null && typeof problem === 'object'
+            ? (problem as Record<string, unknown>)
+            : {},
         );
+        if (isSessionExpired(error)) sessionExpired(error.message);
+        throw error;
+      }
       csrf = (await response.json()) as Csrf;
     } catch (cause) {
       requestFailed(cause);
@@ -76,10 +99,14 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     !headers.has('Content-Type')
   )
     headers.set('Content-Type', 'application/json');
-  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+  const read = ['GET', 'HEAD', 'OPTIONS'].includes(method);
+  if (!read) {
     const token = await csrfToken();
     headers.set(token.headerName, token.token);
   }
+  // Background reads must not keep an idle session alive.
+  const counted = !read || recentlyActive();
+  if (read && counted) headers.set(ACTIVITY_HEADER, '1');
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
@@ -90,6 +117,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   } catch (cause) {
     requestFailed(cause);
   }
+  if (counted && response.ok) noteActivityRequest();
   if (response.status === 204) return undefined as T;
   const payload: unknown = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -103,11 +131,13 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
         : typeof problem.detail === 'string'
           ? problem.detail
           : '';
-    throw new ApiError(
+    const error = new ApiError(
       message || fallbackErrorMessage(response.status),
       response.status,
       problem,
     );
+    if (isSessionExpired(error)) sessionExpired(error.message);
+    throw error;
   }
   return payload as T;
 }
@@ -128,6 +158,7 @@ export async function apiBlob(path: string, init: RequestInit): Promise<Blob> {
   } catch (cause) {
     requestFailed(cause);
   }
+  if (response.ok) noteActivityRequest();
   if (!response.ok) {
     const payload: unknown = await response.json().catch(() => ({}));
     const problem =

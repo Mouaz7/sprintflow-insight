@@ -48,6 +48,8 @@ export function TaskEditor({ controller }: { controller: UseTaskBoardState }) {
     foreignDraft,
     draftLinksError,
     message,
+    restoredDraft,
+    discardRestoredDraft,
   } = controller;
   const fieldExample = useFieldExample();
   const shared = useSharedTextActive(
@@ -100,6 +102,21 @@ export function TaskEditor({ controller }: { controller: UseTaskBoardState }) {
     >
       <form className="editor-form" onSubmit={saveTask}>
         <FormGuide topic="task" />
+        {restoredDraft && (
+          <div
+            className="form-message form-actions draft-restored"
+            role="status"
+          >
+            <span>{t('draftRestored')}</span>
+            <button
+              type="button"
+              className="secondary-action"
+              onClick={discardRestoredDraft}
+            >
+              {t('discardTaskDraft')}
+            </button>
+          </div>
+        )}
         <fieldset disabled={saving}>
           <div className="task-form-grid">
             <div>
@@ -126,7 +143,8 @@ export function TaskEditor({ controller }: { controller: UseTaskBoardState }) {
             </div>
             <label>
               {t('fieldDescription')}
-              <input
+              <textarea
+                rows={3}
                 readOnly={shared}
                 placeholder={fieldExample('taskDescription')}
                 value={description}

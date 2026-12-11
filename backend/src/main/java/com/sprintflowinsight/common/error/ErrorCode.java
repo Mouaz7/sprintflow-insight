@@ -17,6 +17,7 @@ public enum ErrorCode {
   MISSING_PARAMETER(HttpStatus.BAD_REQUEST, "Missing parameter"),
   BAD_REQUEST(HttpStatus.BAD_REQUEST, "Bad request"),
   UNAUTHENTICATED(HttpStatus.UNAUTHORIZED, "Authentication required"),
+  SESSION_EXPIRED(HttpStatus.UNAUTHORIZED, "Session expired"),
   FORBIDDEN(HttpStatus.FORBIDDEN, "Access denied"),
   NOT_FOUND(HttpStatus.NOT_FOUND, "Resource not found"),
   METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "Method not allowed"),

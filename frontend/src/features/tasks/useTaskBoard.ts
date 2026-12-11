@@ -22,6 +22,11 @@ import {
   validDate,
   validPoints,
 } from '../../shared/lib/formValues';
+import {
+  discardFormDraft,
+  loadFormDraft,
+  saveFormDraft,
+} from '../../shared/lib/formDraft';
 import { useDraftProject } from '../../shared/lib/useDraftProject';
 import { offlineText } from '../../shared/offline/i18n';
 import { enqueueTaskMove } from '../../shared/offline/operations';
@@ -42,6 +47,36 @@ export type TasksViewProps = {
   /** Also open the focused task's detail panel once the board has it. */
   openFocusTask?: boolean | undefined;
 };
+type TaskFormFields = {
+  title: string;
+  description: string;
+  points: string;
+  dueDate: string;
+  storyId: string;
+  sprintId: string;
+  assigneeEmail: string;
+};
+type TaskDraft = Partial<TaskFormFields> & { version?: number };
+
+/** The editor's starting values: empty for a new task, the task's otherwise. */
+function taskFormFields(task?: Task): TaskFormFields {
+  return {
+    title: task?.title ?? '',
+    description: task?.description ?? '',
+    points: String(task?.storyPoints ?? 0),
+    dueDate: task?.dueAt
+      ? new Date(task.dueAt).toLocaleDateString('sv-SE')
+      : '',
+    storyId: task?.storyId ? String(task.storyId) : '',
+    sprintId: task?.sprintId ? String(task.sprintId) : '',
+    assigneeEmail: task?.assigneeEmail ?? '',
+  };
+}
+
+export function taskDraftKey(projectId: number, taskId?: number) {
+  return taskId ? `task:${projectId}:${taskId}` : `task:${projectId}:new`;
+}
+
 export function useTaskBoard({
   hasProjects,
   projectId,
@@ -61,10 +96,6 @@ export function useTaskBoard({
   const [savedTitle, setSavedTitle] = useState('');
   // A "new task" request from another view opens the editor once per request.
   const [handledRequest, setHandledRequest] = useState(0);
-  if (openRequest !== handledRequest) {
-    setHandledRequest(openRequest);
-    if (openRequest) setPanelOpen(true);
-  }
   useEffect(() => {
     if (openRequest) onRequestHandled?.();
   }, [openRequest, onRequestHandled]);
@@ -156,6 +187,41 @@ export function useTaskBoard({
   const [storyId, setStoryId] = useState('');
   const [sprintId, setSprintId] = useState('');
   const [assigneeEmail, setAssigneeEmail] = useState('');
+  const [restoredDraft, setRestoredDraft] = useState(false);
+  const draftKey =
+    panelOpen && projectId
+      ? taskDraftKey(editing?.projectId ?? projectId, editing?.id)
+      : undefined;
+  // Unsaved input survives an ended session in this tab (WCAG 2.2.1).
+  useEffect(() => {
+    if (!draftKey) return;
+    const fields = {
+      title,
+      description,
+      points,
+      dueDate,
+      storyId,
+      sprintId,
+      assigneeEmail,
+    };
+    const original = taskFormFields(editing);
+    const changed = (Object.keys(fields) as (keyof TaskFormFields)[]).some(
+      (name) => fields[name] !== original[name],
+    );
+    if (changed)
+      saveFormDraft(draftKey, { ...fields, version: editing?.version });
+    else discardFormDraft(draftKey);
+  }, [
+    draftKey,
+    editing,
+    title,
+    description,
+    points,
+    dueDate,
+    storyId,
+    sprintId,
+    assigneeEmail,
+  ]);
   const focusSource = `${focusRequestKey}:${focusTaskKey}`;
   const [handledFocus, setHandledFocus] = useState(focusSource);
   const [query, setQuery] = useState(focusTaskKey);
@@ -207,33 +273,62 @@ export function useTaskBoard({
     setBusyTasks(new Set(pendingTasks.current));
   }
 
+  // Runs after every piece of form state exists, since it fills the form.
+  if (openRequest !== handledRequest) {
+    setHandledRequest(openRequest);
+    if (openRequest) openNewTask();
+  }
+  function fillForm(fields: TaskFormFields) {
+    setTitle(fields.title);
+    setDescription(fields.description);
+    setPoints(fields.points);
+    setDueDate(fields.dueDate);
+    setStoryId(fields.storyId);
+    setSprintId(fields.sprintId);
+    setAssigneeEmail(fields.assigneeEmail);
+  }
+  /** Closes the editor on purpose, so its saved draft goes too. */
   function clearForm() {
+    if (draftKey) discardFormDraft(draftKey);
     draft.reset();
     setSavedTitle('');
     setPanelOpen(false);
     setEditing(undefined);
-    setTitle('');
-    setDescription('');
-    setPoints('0');
-    setDueDate('');
-    setStoryId('');
-    setSprintId('');
-    setAssigneeEmail('');
+    setRestoredDraft(false);
+    fillForm(taskFormFields());
+  }
+  /** Opens a new task, with the unsaved draft from an ended session if any. */
+  function openNewTask() {
+    draft.reset();
+    setSavedTitle('');
+    setMessage('');
+    setEditing(undefined);
+    setPanelOpen(true);
+    const stored = projectId
+      ? loadFormDraft<TaskDraft>(taskDraftKey(projectId))
+      : undefined;
+    fillForm(stored ? { ...taskFormFields(), ...stored } : taskFormFields());
+    setRestoredDraft(!!stored);
   }
   function editTask(task: Task) {
     setSavedTitle('');
     if (pendingTasks.current.has(task.id)) return;
     setPanelOpen(true);
     setEditing(task);
-    setTitle(task.title);
-    setDescription(task.description ?? '');
-    setPoints(String(task.storyPoints));
-    setDueDate(
-      task.dueAt ? new Date(task.dueAt).toLocaleDateString('sv-SE') : '',
+    const key = taskDraftKey(task.projectId, task.id);
+    const stored = loadFormDraft<TaskDraft>(key);
+    // A draft of an older version would silently undo someone else's edit.
+    const usable = stored?.version === task.version;
+    if (stored && !usable) discardFormDraft(key);
+    fillForm(
+      usable ? { ...taskFormFields(task), ...stored } : taskFormFields(task),
     );
-    setStoryId(task.storyId ? String(task.storyId) : '');
-    setSprintId(task.sprintId ? String(task.sprintId) : '');
-    setAssigneeEmail(task.assigneeEmail ?? '');
+    setRestoredDraft(usable);
+  }
+  function discardRestoredDraft() {
+    if (draftKey) discardFormDraft(draftKey);
+    fillForm(taskFormFields(editing));
+    setRestoredDraft(false);
   }
   async function saveTask(event: FormEvent) {
     event.preventDefault();
@@ -508,6 +603,9 @@ export function useTaskBoard({
     beginTaskChange,
     endTaskChange,
     clearForm,
+    openNewTask,
+    restoredDraft,
+    discardRestoredDraft,
     editTask,
     saveTask,
     updateTask,

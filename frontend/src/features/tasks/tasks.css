@@ -329,3 +329,8 @@
 .filter-chip:hover {
   border-color: var(--accent);
 }
+
+/* A draft brought back after the session ended, with a way to start over. */
+.draft-restored {
+  background: var(--surface-raised);
+}

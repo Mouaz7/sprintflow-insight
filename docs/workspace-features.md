@@ -52,6 +52,16 @@ Rapporten innehåller projektets namn, beskrivning och sammanställda mätvärde
 
 Se [kontoguiden](account-services.md) för hur Gmail SMTP och Google-inloggning konfigureras. Automatiska tester använder en simulerad mejltjänst och skickar inga riktiga mejl.
 
+## Inaktiv session och sparade utkast
+
+Sessionen tar slut efter 30 minuter utan aktivitet. Tiden läses från `server.servlet.session.timeout`, eller `spring.session.timeout` om den är satt. Bara det du själv gör räknas som aktivitet: att spara, ändra eller läsa något strax efter att du har använt tangentbord, mus eller pekskärm. Bakgrundsuppdateringar som aviseringar och tavlans automatiska omladdning håller inte en lämnad flik inloggad.
+
+Två minuter innan sessionen tar slut visas dialogen **Är du kvar?** med kvarvarande tid samt knapparna **Fortsätt vara inloggad** och **Logga ut**. Escape väljer att fortsätta. Om du skriver i ett formulär utan att spara förlängs sessionen automatiskt, så då visas ingen dialog. Ett API-anrop efter gränsen svarar `401 SESSION_EXPIRED`, och appen visar inloggningen med en förklaring.
+
+Det du skriver i uppgiftseditorn sparas i flikens `sessionStorage` tills du sparar eller stänger editorn. Efter omladdning eller ny inloggning i samma flik öppnas **Ny uppgift**, eller samma uppgift, med utkastet och knappen **Kasta utkastet**. Ett utkast till en uppgift som någon annan har ändrat sedan dess kastas, så att det inte skriver över deras ändring. Utkastet lämnar aldrig fliken och försvinner när fliken stängs.
+
+`GET /api/auth/session` visar gränsen och återstående sekunder utan att förlänga sessionen. `POST /api/auth/session/extend` förlänger den.
+
 ## Databasavbrott
 
 Om databasen tillfälligt inte går att nå svarar API:t med `503 SERVICE_UNAVAILABLE` och `Retry-After: 5`, även när en sparad session inte kan läsas. Databasens felmeddelanden visas inte för klienten. Försök igen efter pausen; när anslutningen fungerar återhämtar sig appen utan omstart. Se [testguiden](testing.md) för hur detta verifieras med Toxiproxy.
@@ -270,7 +280,7 @@ Under **Profil → Inställningar → E-postsammanfattningar** väljer du Av, Da
 
 Sammanfattningen innehåller högst 50 olästa uppdateringar som du fortfarande har åtkomst till. Länken i mejlet öppnar en bekräftelsesida där sammanfattningar kan stoppas utan inloggning; att bara öppna länken ändrar inget. Länken gäller i 90 dagar och kan inte stänga av en senare återaktivering. Aviseringarna i appen ändras inte av avregistreringen. Läs mer om leverans- och låssemantik i [ADR 0026](adr/0026-mentions-and-email-summaries.md).
 
-## B16 — project custom fields
+## Project custom fields (B16)
 
 Open **Tasks → Custom fields** (`/fields`). Owners and administrators can create up to 20 fields per active project: Text, Number, Date, Select or Project member. Names are unique ignoring case. Types stay fixed after saving. Select fields allow up to 30 unique options; an option used by a live or recycled task cannot be removed. Deleting a field asks for confirmation and removes its saved values.
 

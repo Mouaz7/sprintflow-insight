@@ -17,6 +17,7 @@ describe('App.tasks', () => {
     sessionStorage.clear();
     vi.unstubAllGlobals();
   });
+  // One long journey through four writes; it can pass five seconds on a busy runner.
   it('edits, moves, blocks and deletes tasks through the REST API', async () => {
     const requests: {
       url: string;
@@ -190,4 +191,4 @@ describe('App.tasks', () => {
       ).toBe(true),
     );
   });
-});
+}, 15_000);

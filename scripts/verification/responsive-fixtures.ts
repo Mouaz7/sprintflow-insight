@@ -79,6 +79,8 @@ export async function responsiveFixture(page: Page, options: Options) {
     if (pathname.endsWith('/auth/me')) {
       body = signedIn ? user : { message: 'Authentication required' };
       status = signedIn ? 200 : 401;
+    } else if (pathname.endsWith('/auth/session')) {
+      body = { idleTimeoutSeconds: 1800, remainingSeconds: 1800 };
     } else if (pathname.endsWith('/auth/csrf')) {
       body = { token: 'fixture-token', headerName: 'X-CSRF-TOKEN' };
     } else if (pathname.endsWith('/projects')) {

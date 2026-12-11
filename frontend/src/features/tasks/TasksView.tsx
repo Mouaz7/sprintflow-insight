@@ -32,9 +32,7 @@ export function TasksView(props: TasksViewProps) {
     t,
     projectId,
     canWrite,
-    clearForm,
-    setMessage,
-    setPanelOpen,
+    openNewTask,
     hasProjects,
     blocking,
     setBlocking,
@@ -100,11 +98,7 @@ export function TasksView(props: TasksViewProps) {
                 type="button"
                 className="primary-action"
                 disabled={!canWrite}
-                onClick={() => {
-                  clearForm();
-                  setMessage('');
-                  setPanelOpen(true);
-                }}
+                onClick={openNewTask}
               >
                 + {t('newTask')}
               </button>

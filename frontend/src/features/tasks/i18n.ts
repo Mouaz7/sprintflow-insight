@@ -14,6 +14,9 @@ export const tasksText = defineLexicon({
     fieldsLoadFailed: 'Could not load custom fields.',
     fieldsRetry: 'Retry fields',
     editTask: 'Edit task',
+    draftRestored:
+      'Restored the unsaved draft you were writing before the session ended.',
+    discardTaskDraft: 'Discard draft',
     taskSaved: ({ title }: { title: string }) =>
       `Task “${title}” saved. Showing all tasks.`,
     loadingTasks: 'Loading tasks…',
@@ -164,6 +167,9 @@ export const tasksText = defineLexicon({
     fieldsLoadFailed: 'Kunde inte läsa anpassade fält.',
     fieldsRetry: 'Försök läsa fälten igen',
     editTask: 'Redigera uppgift',
+    draftRestored:
+      'Utkastet du skrev innan sessionen tog slut har återställts.',
+    discardTaskDraft: 'Kasta utkastet',
     taskSaved: ({ title }) =>
       `Uppgiften ”${title}” har sparats. Alla uppgifter visas.`,
     loadingTasks: 'Laddar uppgifter…',

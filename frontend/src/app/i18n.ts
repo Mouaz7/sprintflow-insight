@@ -25,6 +25,18 @@ export const appText = defineLexicon({
     language: 'Language',
     logOut: 'Log out',
     logoutFailed: 'Could not log out. Please try again.',
+    sessionWarningEyebrow: 'Session',
+    sessionWarningTitle: 'Are you still there?',
+    sessionWarningBody:
+      'For your security, you will be signed out soon because there has been no activity for a while. Unsaved task drafts in this tab are kept.',
+    sessionTimeLeft: 'Time left',
+    staySignedIn: 'Stay signed in',
+    signOutNow: 'Log out',
+    extendFailed:
+      'Could not extend the session. Check your connection and try again.',
+    sessionExtended: 'You are still signed in.',
+    sessionEnded:
+      'You were signed out because there was no activity for a while. Sign in again to continue. Unsaved task drafts in this tab are kept.',
     workNavigation: 'Workspace',
     planNavigation: 'Planning',
     insightNavigation: 'Insights',
@@ -100,6 +112,18 @@ export const appText = defineLexicon({
     language: 'Språk',
     logOut: 'Logga ut',
     logoutFailed: 'Det gick inte att logga ut. Försök igen.',
+    sessionWarningEyebrow: 'Session',
+    sessionWarningTitle: 'Är du kvar?',
+    sessionWarningBody:
+      'Av säkerhetsskäl loggas du snart ut eftersom ingenting har hänt på en stund. Osparade utkast till uppgifter i den här fliken behålls.',
+    sessionTimeLeft: 'Tid kvar',
+    staySignedIn: 'Fortsätt vara inloggad',
+    signOutNow: 'Logga ut',
+    extendFailed:
+      'Det gick inte att förlänga sessionen. Kontrollera anslutningen och försök igen.',
+    sessionExtended: 'Du är fortfarande inloggad.',
+    sessionEnded:
+      'Du loggades ut eftersom ingenting hade hänt på en stund. Logga in igen för att fortsätta. Osparade utkast till uppgifter i den här fliken behålls.',
     workNavigation: 'Arbetsyta',
     planNavigation: 'Planering',
     insightNavigation: 'Insikter',

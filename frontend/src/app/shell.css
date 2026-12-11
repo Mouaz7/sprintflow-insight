@@ -331,3 +331,9 @@
   gap: 12px;
   margin-bottom: 16px;
 }
+
+/* Inactivity warning: the remaining time reads at a glance. */
+.session-countdown strong {
+  font-size: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}

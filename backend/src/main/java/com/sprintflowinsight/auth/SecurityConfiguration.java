@@ -90,12 +90,17 @@ public class SecurityConfiguration {
       HttpSessionCsrfTokenRepository csrf,
       ObjectMapper json,
       CspPolicy cspPolicy,
-      MfaService mfa)
+      MfaService mfa,
+      SessionActivity sessionActivity)
       throws Exception {
     http.securityContext(
             context -> context.securityContextRepository(contexts).requireExplicitSave(true))
         .addFilterAfter(
             new MfaSessionGuard(mfa, contexts, json),
+            org.springframework.security.web.header.HeaderWriterFilter.class)
+        // Registered after the MFA guard at the same position, so it runs right after it.
+        .addFilterAfter(
+            new IdleSessionFilter(sessionActivity, contexts, json),
             org.springframework.security.web.header.HeaderWriterFilter.class)
         .csrf(
             config ->
