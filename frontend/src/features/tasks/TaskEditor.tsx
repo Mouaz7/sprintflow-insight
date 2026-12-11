@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { useSharedTextActive } from '../../shared/collaboration/entry';
 import { localizeMessage } from '../../shared/i18n/messages';
 import {
@@ -52,6 +52,7 @@ export function TaskEditor({ controller }: { controller: UseTaskBoardState }) {
     discardRestoredDraft,
   } = controller;
   const fieldExample = useFieldExample();
+  const titleField = useRef<HTMLInputElement>(null);
   const shared = useSharedTextActive(
     editing
       ? {
@@ -111,7 +112,10 @@ export function TaskEditor({ controller }: { controller: UseTaskBoardState }) {
             <button
               type="button"
               className="secondary-action"
-              onClick={discardRestoredDraft}
+              onClick={() => {
+                discardRestoredDraft();
+                titleField.current?.focus();
+              }}
             >
               {t('discardTaskDraft')}
             </button>
@@ -123,6 +127,7 @@ export function TaskEditor({ controller }: { controller: UseTaskBoardState }) {
               <label>
                 {t('fieldTitle')}
                 <input
+                  ref={titleField}
                   required
                   maxLength={255}
                   value={title}

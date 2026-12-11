@@ -308,6 +308,26 @@ export function Drawer({
       previous.focus();
     else if (active !== node) node.focus();
   }, [busy]);
+  // A control that removes itself, such as a dismissed notice, also drops
+  // focus to the page.
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    let frame = 0;
+    const recover = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const active = document.activeElement;
+        if (node.isConnected && (!active || active === document.body))
+          node.focus();
+      });
+    };
+    node.addEventListener('focusout', recover);
+    return () => {
+      cancelAnimationFrame(frame);
+      node.removeEventListener('focusout', recover);
+    };
+  }, []);
   return (
     <div
       role="presentation"
