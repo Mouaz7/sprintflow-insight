@@ -1,4 +1,6 @@
-# SprintFlow Insight — evaluation
+# SprintFlow Insight: evaluation
+
+> **Note on references.** The repository was republished on 2026-12-11 with a fresh Git history. Commit IDs, pull requests and CI runs mentioned below identify the evaluated revisions in the earlier history; they are kept as identifiers and are no longer linkable.
 
 ## Introduction
 
@@ -44,7 +46,7 @@ Run `make eval` with Java 25, Maven and Node 24. Results go to `artifacts/evalua
 
 On the report revision `d7ba4e6`, `make eval` reproduced the forecast tables and both risk outputs byte for byte. All 160 solver rows matched the recorded fixture, solver outcomes and bounds when excluding measured runtimes. The archived k6 reports retain the request protocol and measured results. Each of the one- and two-replica kind reports records complete delivery for both streams at all five load levels. The runner reports SUS separately when participant responses are supplied. [Technical results](results/) · [Solver benchmark](sprint-plan-solvers.md).
 
-The evaluation uses the existing REST and STOMP interfaces documented in OpenAPI and the realtime and collaboration design records. The report branch carries the same `docs/openapi.yaml` file as the application baseline. The successful `d7ba4e6` CI run passed 32 project-access, event-log and WebSocket integration cases, including all four project roles and access rejections for outsiders. The shared-text documentation contains the STRIDE review for the collaboration interfaces exercised by the benchmark. [OpenAPI](../openapi.yaml) · [Realtime ADR](../adr/0017-realtime-stomp-and-sequence-numbers.md) · [Collaboration threat review](../collaboration.md#threat-review) · [CI test artifacts](https://github.com/Mouaz7/sprintflow-insight/actions/runs/45039284362).
+The evaluation uses the existing REST and STOMP interfaces documented in OpenAPI and the realtime and collaboration design records. The report branch carries the same `docs/openapi.yaml` file as the application baseline. The successful `d7ba4e6` CI run passed 32 project-access, event-log and WebSocket integration cases, including all four project roles and access rejections for outsiders. The shared-text documentation contains the STRIDE review for the collaboration interfaces exercised by the benchmark. [OpenAPI](../openapi.yaml) · [Realtime ADR](../adr/0017-realtime-stomp-and-sequence-numbers.md) · [Collaboration threat review](../collaboration.md#threat-review).
 
 ## Results
 
@@ -81,7 +83,7 @@ The 48-observation holdout contained 12 late outcomes. The smoothed pooled base 
 
 ### Mutation coverage for the algorithm packages
 
-The PIT XML from the successful run for `9ab9794` was grouped by mutated class package. The table uses PIT's `detected` flag and lists killed mutants and timeouts explicitly. All three packages exceeded the 70% issue threshold even when counting only killed mutants. [CI run and mutation artifact](https://github.com/Mouaz7/sprintflow-insight/actions/runs/45005333725).
+The PIT XML from the successful run for `9ab9794` was grouped by mutated class package. The table uses PIT's `detected` flag and lists killed mutants and timeouts explicitly. All three packages exceeded the 70% issue threshold even when counting only killed mutants.
 
 | Package under `com.sprintflowinsight` | Mutants | Killed | Timed out | Detected |
 | --- | ---: | ---: | ---: | ---: |
@@ -115,7 +117,7 @@ Tasks, Organizations, expanded Outgoing webhooks and Metrics were also inspected
 
 Orca 46.1 ran with headed Chromium over Linux AT-SPI. Speech Dispatcher captured generated utterances through an isolated audio sink. On the original V39 build, Orca announced the offline status and queue size. When a queued edit became a conflict, the queue size stayed the same and the speech trace lacked a message about the conflict. Resolving the final conflict placed keyboard focus on the document body. The follow-up targets status announcements and focus order (4.1.3 and 2.4.3). [Status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) · [Focus order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html).
 
-The corrected package (`ada25d0`) kept the status region mounted and included the number of changes needing review. Orca announced that review message as soon as the conflict appeared, before the tester entered the conflict controls. Resolving the last change moved focus to the workspace main landmark. The browser regression also used Enter on both conflict choices, checked focus on the remaining conflict's control, and verified the resulting task values against the API. [Offline accessibility fix](https://github.com/Mouaz7/sprintflow-insight/pull/93).
+The corrected package (`ada25d0`) kept the status region mounted and included the number of changes needing review. Orca announced that review message as soon as the conflict appeared, before the tester entered the conflict controls. Resolving the last change moved focus to the workspace main landmark. The browser regression also used Enter on both conflict choices, checked focus on the remaining conflict's control, and verified the resulting task values against the API.
 
 At 360 CSS pixels, the menu toggle, task creation control, title field, submit control and Move to select were all 44 pixels high and at least 44 pixels wide. The center of each control remained exposed when focused (2.4.11 and 2.5.8). Submitting the task form with an empty title focused the labelled field and exposed Chromium's required-field message. The API still showed zero tasks after the invalid attempt and one after a corrected submission (3.3.1 and 3.3.2). Switching to Swedish updated the visible Tasks heading and the document language to `sv`, and the saved preference was `SV` (3.1.1).
 
@@ -157,7 +159,7 @@ The kind comparison used the same application image, HTTP ingress, PostgreSQL an
 | 250 | 80.01 | 132.35 | 60.24 | 89.39 |
 | 500 | 155.07 | 167.87 | 142.87 | 179.08 |
 
-The second replica maintained complete delivery with higher p95 latency in this run. The test measured fan-out latency in a shared runner, with the two-replica sample first. [One replica](results/realtime-kind-single.json) · [Two replicas](results/realtime-kind-cluster.json) · [CI job](https://github.com/Mouaz7/sprintflow-insight/actions/runs/44964059516/job/137029837723).
+The second replica maintained complete delivery with higher p95 latency in this run. The test measured fan-out latency in a shared runner, with the two-replica sample first. [One replica](results/realtime-kind-single.json) · [Two replicas](results/realtime-kind-cluster.json).
 
 ## Discussion
 
