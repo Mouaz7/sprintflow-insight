@@ -43,7 +43,7 @@
   height: var(--control-height);
   color: var(--nav-text);
   border-color: var(--nav-muted);
-  background: var(--nav-control);
+  background-color: var(--nav-control);
   outline-color: var(--nav-accent);
 }
 .header-controls .project-control select {
@@ -93,35 +93,26 @@
   display: none;
 }
 .live-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--control-height);
-  padding: 0 12px;
-  border: 1px solid var(--nav-muted);
-  border-radius: var(--radius-pill);
-  color: var(--nav-text);
-  background: var(--nav-control);
-  font-size: var(--text-meta);
-  font-weight: 650;
+  position: relative;
   cursor: pointer;
 }
-.live-toggle:hover {
-  background: var(--nav-active);
-}
 .live-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
   width: 8px;
   height: 8px;
-  flex: none;
   border-radius: 50%;
-  background: var(--nav-muted);
+  background: var(--muted);
 }
 .live-live .live-dot {
-  background: var(--nav-live);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nav-live) 25%, transparent);
+  background: var(--chart-3);
+}
+.live-paused {
+  color: var(--muted);
 }
 .live-paused .live-dot {
-  border-radius: 1px;
+  display: none;
 }
 .account-profile {
   display: flex;
@@ -293,8 +284,14 @@
 }
 .page-heading-action {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
+  max-width: 100%;
+}
+.page-heading-action > * {
+  white-space: nowrap;
 }
 .empty-state {
   display: grid;

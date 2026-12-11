@@ -96,6 +96,7 @@ export default function OfflineBanner({ accountId }: { accountId: number }) {
         </p>
         {online && operations.some((operation) => !operation.state) && (
           <button
+            className="secondary-action"
             type="button"
             aria-disabled={busy}
             onClick={(event) =>
@@ -123,6 +124,7 @@ export default function OfflineBanner({ accountId }: { accountId: number }) {
               </div>
               <span className="offline-actions">
                 <button
+                  className="secondary-action"
                   type="button"
                   aria-disabled={!online || busy}
                   onClick={(event) =>
@@ -133,6 +135,7 @@ export default function OfflineBanner({ accountId }: { accountId: number }) {
                 </button>
                 {operation.state === 'conflict' && (
                   <button
+                    className="secondary-action"
                     type="button"
                     aria-disabled={!online || busy}
                     onClick={(event) =>

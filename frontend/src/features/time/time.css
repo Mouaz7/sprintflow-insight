@@ -13,6 +13,7 @@
   overflow-wrap: anywhere;
 }
 .time-hint {
+  max-width: 80ch;
   color: var(--muted);
   font-size: var(--text-body);
 }
@@ -37,7 +38,7 @@
 }
 .time-stats dd {
   margin: 6px 0 0;
-  font-size: 23px;
+  font-size: var(--text-display);
   font-weight: 700;
 }
 .time-entry-list {
@@ -78,6 +79,7 @@
 }
 .time-table-scroll th {
   text-align: start;
+  white-space: nowrap;
 }
 .time-table-scroll th:first-child {
   min-width: 180px;

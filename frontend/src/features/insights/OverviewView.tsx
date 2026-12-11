@@ -145,7 +145,8 @@ export function OverviewView({
         description={project.description || t('teamNextSteps')}
         action={
           <button type="button" className="primary-action" onClick={onNewTask}>
-            + {t('newTask')}
+            <InterfaceIcon name="plus" size={16} />
+            {t('newTask')}
           </button>
         }
       />

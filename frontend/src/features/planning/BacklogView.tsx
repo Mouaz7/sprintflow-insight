@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { localizeMessage } from '../../shared/i18n/messages';
 import { StoryEditor } from './StoryEditor';
 import { StoryTable } from './StoryTable';
@@ -30,7 +31,8 @@ export function BacklogManager(props: BacklogManagerProps) {
           className="primary-action"
           onClick={() => begin()}
         >
-          + {t('newStory')}
+          <InterfaceIcon name="plus" size={16} />
+          {t('newStory')}
         </button>
       </div>
       {!panelOpen && savedTitle && (

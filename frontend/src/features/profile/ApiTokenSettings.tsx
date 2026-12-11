@@ -111,6 +111,7 @@ export default function ApiTokenSettings() {
             <input readOnly autoComplete="off" value={issued} />
           </label>
           <button
+            className="secondary-action"
             type="button"
             onClick={() => {
               setIssued(undefined);

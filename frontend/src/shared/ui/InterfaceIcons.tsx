@@ -5,6 +5,8 @@ export type IconName =
   | 'check'
   | 'chevron-down'
   | 'chevron-right'
+  | 'chevron-left'
+  | 'chevron-up'
   | 'more'
   | 'plus'
   | 'search'
@@ -36,6 +38,7 @@ export type IconName =
   | 'sun'
   | 'moon'
   | 'pause'
+  | 'live'
   | 'play'
   | 'calendar'
   | 'retrospective'
@@ -46,6 +49,8 @@ const paths: Record<IconName, ReactNode> = {
   check: <path d="m5 12 5 5 9-10" />,
   'chevron-down': <path d="m6 9 6 6 6-6" />,
   'chevron-right': <path d="m9 6 6 6-6 6" />,
+  'chevron-left': <path d="m15 6-6 6 6 6" />,
+  'chevron-up': <path d="m6 15 6-6 6 6" />,
   more: (
     <>
       <circle cx="5" cy="12" r="1.2" />
@@ -99,6 +104,12 @@ const paths: Record<IconName, ReactNode> = {
   fields: <path d="M4 6h16M4 12h16M4 18h16M8 4v4m7 2v4m-5 2v4" />,
   automation: <path d="M12 2 4 13h7l-1 9 10-12h-7l1-8Z" />,
   pause: <path d="M9 5v14M15 5v14" />,
+  live: (
+    <>
+      <circle cx="12" cy="12" r="2" />
+      <path d="M8.5 8.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8m12.8-12.8a9 9 0 0 1 0 12.8" />
+    </>
+  ),
   play: <path d="m9 5 11 7-11 7Z" />,
   data: (
     <>

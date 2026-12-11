@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { personLabel } from '../../shared/ui/Identity';
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router';
 import { api } from '../../api/client';
@@ -169,7 +170,10 @@ export function MemberManager({
       <div className="member-list">
         {members.map((member) => (
           <article key={member.id}>
-            <span>{member.email}</span>
+            <span>
+              {personLabel(member.displayName, member.email)}
+              {member.displayName?.trim() && <small> · {member.email}</small>}
+            </span>
             <b>{roleLabel(member.role, language)}</b>
             {member.role !== 'Owner' && (
               <>

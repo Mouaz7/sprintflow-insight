@@ -3,9 +3,9 @@
   min-width: 0;
 }
 .data-chart figcaption {
-  font-size: var(--text-section);
-  font-weight: 600;
   margin-bottom: 12px;
+  color: var(--muted);
+  font-size: var(--text-meta);
 }
 .data-chart-svg {
   display: block;

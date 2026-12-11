@@ -96,6 +96,7 @@ export function CustomFieldFilter({
         <p role="alert">
           {t('failed')}{' '}
           <button
+            className="text-button"
             type="button"
             onClick={() => {
               void fields.refetch();
@@ -111,7 +112,11 @@ export function CustomFieldFilter({
           <p role="status">{t('invalidFilter')}</p>
         )}
       {value && (
-        <button type="button" onClick={() => onChange(null)}>
+        <button
+          className="text-button"
+          type="button"
+          onClick={() => onChange(null)}
+        >
           {t('clear')}
         </button>
       )}

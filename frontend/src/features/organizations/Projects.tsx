@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { useQuery } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import type { Project } from '../../api/contracts';
@@ -37,6 +38,7 @@ export function Projects({
           className="primary-action"
           onClick={() => setNewProject(true)}
         >
+          <InterfaceIcon name="plus" size={16} />
           {t('newProject')}
         </button>
       )}
@@ -48,7 +50,11 @@ export function Projects({
               {project.name}
               {project.key && <small> · {project.key}</small>}
             </span>
-            <button type="button" onClick={() => onOpenProject(project.id)}>
+            <button
+              className="secondary-action"
+              type="button"
+              onClick={() => onOpenProject(project.id)}
+            >
               {t('openProject')}
             </button>
           </li>

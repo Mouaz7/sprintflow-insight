@@ -26,6 +26,8 @@ The page guide copy ("How this page works") moved to `pageGuides.ts`, which load
 
 Phase 3 of the usability work adds the compact task card and the task detail panel. The panel loads on the first card opened, so the Tasks route chunk fell from 20.3 kB to 18.4 kB gzip, but the extra chunk and new components bring the all-JavaScript total to 443.6 kB. That budget moves from 440 kB to 450 kB.
 
+The design polish pass gives surfaces and task cards a soft shadow, draws one chevron for every select, adds status dots and pill counts to the board columns and moves the WIP count into the column header. Colors and fonts stay the same; only the two shadow tokens change. The rules bring the CSS total to 17.45 kB gzip, so the CSS budget moves from 17 kB to 18 kB.
+
 ## Verification
 
 `primitives.test.tsx` covers keyboard use, focus return, timers, translation and axe for each primitive. Storybook stories under Design system/Primitives have light and dark visual baselines with axe checks.

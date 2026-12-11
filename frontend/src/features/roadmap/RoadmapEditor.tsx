@@ -96,7 +96,7 @@ function EpicForm({
   const [draft, setDraft] = useState<EpicDraft>(() => ({
     title: epic?.title ?? '',
     description: epic?.description ?? '',
-    color: epic?.color ?? '#4f46e5',
+    color: epic?.color ?? '#315775',
     startDate: epic?.startDate ?? null,
     targetDate: epic?.targetDate ?? null,
   }));

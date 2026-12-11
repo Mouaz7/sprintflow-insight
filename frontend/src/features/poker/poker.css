@@ -25,6 +25,9 @@
   align-items: start;
   gap: 24px;
 }
+.poker-layout:has(> :only-child) {
+  grid-template-columns: minmax(0, 720px);
+}
 .poker-actions,
 .poker-room-heading,
 .poker-cards {
@@ -104,7 +107,7 @@
 }
 .poker-statistics dd {
   margin: 4px 0 0;
-  font-size: 22px;
+  font-size: var(--text-display);
   font-weight: 700;
 }
 .poker-distribution {

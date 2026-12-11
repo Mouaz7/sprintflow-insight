@@ -56,13 +56,13 @@ export function MetricsCards({ projectId }: { projectId: number }) {
             className="secondary-action"
             href={`/api/projects/${projectId}/export.csv${query}`}
           >
-            Export CSV
+            {t('exportCsv')}
           </a>
           <a
             className="secondary-action"
             href={`/api/projects/${projectId}/export.pdf${query}`}
           >
-            Export PDF
+            {t('exportPdf')}
           </a>
         </div>
       </div>

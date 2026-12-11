@@ -53,7 +53,7 @@ export const sprintPlanText = defineLexicon({
     title: 'Föreslå sprint',
     help: 'Jämför ett förslag från backloggen med återstående kapacitet. Kapacitet och lås här gäller bara förslaget.',
     unit: 'Kapacitetsenhet',
-    POINTS: 'Berättelsepoäng',
+    POINTS: 'Storypoäng',
     HOURS: 'Hela timmar',
     loading: 'Laddar sprint och backlogg…',
     loadFailed: 'Sprintplaneringen kunde inte laddas.',

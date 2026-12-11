@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { VirtualTable } from '../../shared/ui/VirtualList';
 import type { UseBacklogState } from './useBacklog';
 export function StoryTable({ controller }: { controller: UseBacklogState }) {
@@ -59,8 +60,9 @@ export function StoryTable({ controller }: { controller: UseBacklogState }) {
                     disabled={saving || story === visibleStories[0]}
                     aria-label={t('moveUp', { title: story.title })}
                     onClick={() => move(story, -1)}
+                    className="icon-button"
                   >
-                    ↑
+                    <InterfaceIcon name="chevron-up" size={16} />
                   </button>
                   <button
                     type="button"
@@ -70,8 +72,9 @@ export function StoryTable({ controller }: { controller: UseBacklogState }) {
                     }
                     aria-label={t('moveDown', { title: story.title })}
                     onClick={() => move(story, 1)}
+                    className="icon-button"
                   >
-                    ↓
+                    <InterfaceIcon name="chevron-down" size={16} />
                   </button>
                 </>
               )}

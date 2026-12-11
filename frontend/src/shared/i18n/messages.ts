@@ -67,7 +67,7 @@ const swedish: Record<string, string> = {
   'Map the workflow state to an application state.':
     'Koppla arbetsflödets status till en status i appen.',
   'Story points must be an integer from 0 to 1000.':
-    'Berättelsepoäng måste vara ett heltal mellan 0 och 1000.',
+    'Storypoäng måste vara ett heltal mellan 0 och 1000.',
   'Assignee must be a current project member.':
     'Ansvarig måste vara en nuvarande projektmedlem.',
   'Use at most 12 labels of 1–32 characters, separated by semicolons.':
@@ -442,8 +442,14 @@ export function localizeMessage(message: string, language: Language): string {
     return `${field} ${(importText[2] ?? '').startsWith('contains') ? 'innehåller nulltecken.' : (importText[2] ?? '').startsWith('exceeds') ? 'överstiger 255 tecken. Korta den eller tillåt uttryckligen förkortning.' : 'kortades uttryckligen till 255 tecken. Originaltexten finns kvar i importhistoriken.'}`;
   }
 
-  const blocked = message.match(/^(\d+) blocked task\(s\) need attention\.$/);
-  if (blocked) return `${blocked[1]} blockerade uppgifter behöver åtgärdas.`;
+  // Older servers sent "task(s) need"; current ones use the right number.
+  const blocked = message.match(
+    /^(\d+) blocked (?:task\(s\) need|tasks? needs?) attention\.$/,
+  );
+  if (blocked)
+    return blocked[1] === '1'
+      ? '1 blockerad uppgift behöver åtgärdas.'
+      : `${blocked[1]} blockerade uppgifter behöver åtgärdas.`;
   const assignment = message.match(/^You were assigned task “(.+)”\.$/);
   if (assignment) return `Du har tilldelats uppgiften “${assignment[1]}”.`;
   const mention = message.match(/^Mentioned you in a comment on “(.+)”\.$/);

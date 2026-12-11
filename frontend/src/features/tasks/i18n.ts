@@ -203,7 +203,7 @@ export const tasksText = defineLexicon({
     noTasks: 'Inga uppgifter',
     fieldTitle: 'Titel',
     fieldDescription: 'Beskrivning',
-    storyPoints: 'Story points',
+    storyPoints: 'Storypoäng',
     dueDate: 'Slutdatum',
     userStory: 'Berättelse',
     none: 'Ingen',

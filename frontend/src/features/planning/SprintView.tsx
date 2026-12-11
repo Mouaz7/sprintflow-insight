@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { FormEvent, lazy, Suspense, useState } from 'react';
 import { api } from '../../api/client';
 import type { Sprint } from '../../api/contracts';
@@ -33,7 +34,16 @@ export function SprintManager({
   onChanged: (saved?: Sprint) => void;
 }) {
   const confirm = useConfirm();
-  const { language } = useLanguage();
+  const { language, format } = useLanguage();
+  const sprintDate = (value: string | null | undefined) =>
+    value
+      ? format.date(value, {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC',
+        })
+      : '—';
   const t = useT(planningText);
   const fieldExample = useFieldExample();
   const [panelOpen, setPanelOpen] = useState(false);
@@ -148,7 +158,8 @@ export function SprintManager({
           className="primary-action"
           onClick={() => begin()}
         >
-          + {t('newSprint')}
+          <InterfaceIcon name="plus" size={16} />
+          {t('newSprint')}
         </button>
       </div>
       {!panelOpen && savedTitle && (
@@ -343,7 +354,8 @@ export function SprintManager({
                   <span>
                     <small>{t('period')}</small>
                     <strong>
-                      {sprint.startDate ?? '—'} → {sprint.endDate ?? '—'}
+                      {sprintDate(sprint.startDate)} →{' '}
+                      {sprintDate(sprint.endDate)}
                     </strong>
                   </span>
                   <span>

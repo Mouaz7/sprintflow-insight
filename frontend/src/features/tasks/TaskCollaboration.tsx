@@ -10,6 +10,8 @@ import { tasksText } from './i18n';
 import { Drawer, Notice, useConfirm } from '../../shared/ui/ui';
 import { MentionInput } from './MentionInput';
 import { commentsQuery } from './queries';
+import { membersQuery } from '../../api/queries';
+import { memberName } from '../../shared/ui/Identity';
 import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 
 export function TaskMetadata({
@@ -250,6 +252,7 @@ export function TaskDiscussion({
   const queryClient = useQueryClient();
   const offline = useT(offlineText);
   const commentList = useQuery(commentsQuery(task.id));
+  const members = useQuery(membersQuery(task.projectId)).data;
   const comments = commentList.data ?? [];
   const loading = commentList.isPending;
   function setComments(update: (items: TaskComment[]) => TaskComment[]) {
@@ -333,7 +336,7 @@ export function TaskDiscussion({
           {comments.map((item) => (
             <article key={item.id}>
               <header>
-                <strong>{item.authorEmail}</strong>
+                <strong>{memberName(members, item.authorEmail)}</strong>
                 <time dateTime={item.createdAt}>
                   {format.dateTime(item.createdAt)}
                 </time>
@@ -398,6 +401,7 @@ export function TaskDiscussion({
             </button>
             {editing && (
               <button
+                className="secondary-action"
                 type="button"
                 disabled={busy}
                 onClick={() => {

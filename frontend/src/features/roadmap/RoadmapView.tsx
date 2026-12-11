@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
@@ -106,6 +107,7 @@ function ProjectRoadmap({ project }: { project: Project }) {
               className="primary-action"
               onClick={() => setEditor({ kind: 'epic' })}
             >
+              <InterfaceIcon name="plus" size={16} />
               {t('newEpic')}
             </button>
             <button

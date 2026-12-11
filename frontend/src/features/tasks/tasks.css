@@ -37,7 +37,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   padding: 0 0 16px;
   color: var(--muted);
   font-size: var(--text-body);
@@ -46,12 +47,13 @@
 .task-board > section > header b {
   display: grid;
   place-items: center;
-  min-width: 26px;
-  height: 26px;
-  padding-inline: 6px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  min-width: 24px;
+  height: 22px;
+  margin-left: auto;
+  padding-inline: 8px;
+  border-radius: var(--radius-pill);
   font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
   background: var(--surface);
 }
 .task-board h2 {
@@ -72,9 +74,36 @@
 .task-board article:last-child {
   margin-bottom: 0;
 }
+.task-board article {
+  box-shadow: var(--surface-shadow);
+  transition:
+    box-shadow var(--motion-base),
+    transform var(--motion-base),
+    border-color var(--motion-base);
+}
 .task-board article:is(:hover, :focus-within) {
   border-color: var(--input-line);
-  box-shadow: var(--surface-shadow);
+  box-shadow: var(--shadow-raised);
+  transform: translateY(-1px);
+}
+.task-board h2::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--input-line);
+}
+[data-status='In Progress'] h2::before {
+  background: var(--chart-1);
+}
+[data-status='Review'] h2::before {
+  background: var(--chart-4);
+}
+[data-status='Done'] h2::before {
+  background: var(--chart-3);
 }
 /* The whole card opens the detail panel; the title button carries the name. */
 .task-card-open {
@@ -106,9 +135,6 @@
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.task-board article.is-overdue .task-card-open > strong {
-  color: var(--danger-text);
-}
 .task-card-meta {
   display: flex;
   flex-wrap: wrap;
@@ -118,7 +144,10 @@
   font-size: var(--text-small);
 }
 .task-card-meta .is-overdue {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
   color: var(--danger-text);
+  background: var(--danger-soft);
   font-weight: 650;
 }
 .task-card-unassigned {
@@ -147,8 +176,7 @@
   font-size: var(--text-small);
   overflow-wrap: anywhere;
 }
-.task-board article.is-blocked,
-.task-board article.is-overdue {
+.task-board article.is-blocked {
   border-color: var(--danger-line);
 }
 .blocked-label {
@@ -198,6 +226,9 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
+}
+.task-detail-facts > * {
+  min-width: 0;
 }
 .task-detail-facts dt {
   color: var(--muted);
@@ -274,14 +305,14 @@
 .task-attachments label {
   font-size: var(--text-small);
 }
-.task-board .board-wip-count,
-.task-board .board-wip-over {
-  padding: 10px 12px;
-  margin: 0;
-  line-height: 1.5;
+.task-board :is(.board-wip-count, .board-wip-over) {
   color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 500;
 }
 .task-board .board-wip-over {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
   color: var(--danger-text);
   background: var(--danger-soft);
 }

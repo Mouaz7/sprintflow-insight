@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { sprintsQuery, tasksQuery } from '../../api/queries';
@@ -87,8 +88,9 @@ export function CalendarView({
                     new Date(value.getFullYear(), value.getMonth() - 1, 1),
                 )
               }
+              className="icon-button"
             >
-              ←
+              <InterfaceIcon name="chevron-left" />
             </button>
             <h2 aria-live="polite">
               {format.date(month, { month: 'long', year: 'numeric' })}
@@ -102,8 +104,9 @@ export function CalendarView({
                     new Date(value.getFullYear(), value.getMonth() + 1, 1),
                 )
               }
+              className="icon-button"
             >
-              →
+              <InterfaceIcon name="chevron-right" />
             </button>
             <button
               type="button"

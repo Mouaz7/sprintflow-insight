@@ -459,6 +459,7 @@ export function Invitations({ organization }: { organization: Organization }) {
           </label>
           {navigator.clipboard && (
             <button
+              className="secondary-action"
               type="button"
               onClick={() => {
                 void navigator.clipboard
@@ -484,6 +485,7 @@ export function Invitations({ organization }: { organization: Organization }) {
               {t('expires')} {format.dateTime(invitation.expiresAt)}
             </small>
             <button
+              className="secondary-action danger-action"
               type="button"
               disabled={revoke.isPending}
               onClick={async () => {

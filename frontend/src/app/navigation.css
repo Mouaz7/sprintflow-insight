@@ -145,6 +145,9 @@
   .page-heading-action {
     flex-shrink: 1;
   }
+  .page-heading-action > * {
+    white-space: normal;
+  }
   .project-row {
     align-items: flex-start;
     flex-wrap: wrap;
@@ -261,7 +264,7 @@
     width: 100%;
   }
   .export-actions a {
-    flex: 1;
+    flex: 1 1 200px;
   }
   .profile-identity {
     flex-wrap: wrap;

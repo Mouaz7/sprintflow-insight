@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { lazy, Suspense, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
@@ -100,7 +101,8 @@ export function TasksView(props: TasksViewProps) {
                 disabled={!canWrite}
                 onClick={openNewTask}
               >
-                + {t('newTask')}
+                <InterfaceIcon name="plus" size={16} />
+                {t('newTask')}
               </button>
             </>
           )
@@ -131,6 +133,7 @@ export function TasksView(props: TasksViewProps) {
             <p role="alert">
               {t('fieldsLoadFailed')}{' '}
               <button
+                className="text-button"
                 type="button"
                 onClick={() => {
                   void customFields.refetch();

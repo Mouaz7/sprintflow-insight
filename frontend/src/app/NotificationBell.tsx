@@ -130,6 +130,7 @@ export function NotificationBell({
           <header>
             <h2>{t('notifications')}</h2>
             <button
+              className="icon-button"
               type="button"
               onClick={() => setOpen(false)}
               aria-label={t('closeNotifications')}

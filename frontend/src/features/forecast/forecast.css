@@ -38,6 +38,8 @@
   margin-top: var(--card-space);
 }
 .forecast-help {
+  max-width: 80ch;
+  margin-top: 12px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -68,7 +70,7 @@
   margin-top: 8px;
 }
 .forecast-probability {
-  font-size: 30px;
+  font-size: var(--text-heading);
   font-weight: 700;
 }
 .forecast-history {

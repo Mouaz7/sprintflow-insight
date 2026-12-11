@@ -10,6 +10,17 @@ export function personLabel(
   return email?.trim() ?? '';
 }
 
+/** The readable name for an email, looked up among the project's members. */
+export function memberName(
+  members:
+    readonly { email: string; displayName?: string | null }[] | undefined,
+  email: string,
+): string {
+  const lower = email.toLowerCase();
+  const member = members?.find((item) => item.email.toLowerCase() === lower);
+  return personLabel(member?.displayName, email);
+}
+
 /** One or two initials, from a name ("Ada Lovelace" → AL) or an email. */
 export function initials(label: string): string {
   const source = label.includes('@') ? (label.split('@')[0] ?? '') : label;

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useRef } from 'react';
+import { personLabel } from '../../shared/ui/Identity';
 import { useSharedTextActive } from '../../shared/collaboration/entry';
 import { localizeMessage } from '../../shared/i18n/messages';
 import {
@@ -244,7 +245,7 @@ export function TaskEditor({ controller }: { controller: UseTaskBoardState }) {
                 <option value="">{t('unassigned')}</option>
                 {editorMembers.map((member) => (
                   <option key={member.id} value={member.email}>
-                    {member.email}
+                    {personLabel(member.displayName, member.email)}
                   </option>
                 ))}
               </select>

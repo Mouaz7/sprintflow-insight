@@ -1,8 +1,15 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Suspense, useState, type FormEvent } from 'react';
 import { api } from '../../api/client';
 import type { RetrospectiveEntry } from '../../api/contracts';
-import { afterProjectWrite, roleQuery, sprintsQuery } from '../../api/queries';
+import {
+  afterProjectWrite,
+  membersQuery,
+  roleQuery,
+  sprintsQuery,
+} from '../../api/queries';
+import { memberName } from '../../shared/ui/Identity';
 import {
   SharedTextDrawer,
   useSharedTextActive,
@@ -26,6 +33,10 @@ export function RetrospectiveView({
   const enabled = !!projectId;
   const sprintList = useQuery({ ...sprintsQuery(projectId ?? 0), enabled });
   const roleResult = useQuery({ ...roleQuery(projectId ?? 0), enabled });
+  const members = useQuery({
+    ...membersQuery(projectId ?? 0),
+    enabled,
+  }).data;
   const setupError =
     sprintList.error?.message ?? roleResult.error?.message ?? '';
   // Like the former combined request, one failed read hides both.
@@ -131,6 +142,7 @@ export function RetrospectiveView({
                 setEditor({});
               }}
             >
+              <InterfaceIcon name="plus" size={16} />
               {t('newNote')}
             </button>
           ) : undefined
@@ -166,37 +178,41 @@ export function RetrospectiveView({
                 .map((entry) => (
                   <article className="retro-note" key={entry.id}>
                     <p>{entry.message}</p>
-                    <small>{entry.authorEmail}</small>
-                    <button
-                      type="button"
-                      onClick={() => setSharedEntry(entry.id)}
-                    >
-                      {t('sharedNote')}
-                    </button>
-                    {role !== 'Viewer' &&
-                      (entry.authorEmail.toLowerCase() ===
-                        userEmail.toLowerCase() ||
-                        ['Owner', 'Admin'].includes(role)) && (
-                        <div className="card-actions">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditor({ entry });
-                              setMessage(entry.message);
-                              setCategory(entry.category);
-                            }}
-                          >
-                            {t('edit')}
-                          </button>
-                          <button
-                            type="button"
-                            className="danger-action"
-                            onClick={() => remove(entry)}
-                          >
-                            {t('delete')}
-                          </button>
-                        </div>
-                      )}
+                    <small>{memberName(members, entry.authorEmail)}</small>
+                    <div className="card-actions">
+                      <button
+                        type="button"
+                        className="secondary-action"
+                        onClick={() => setSharedEntry(entry.id)}
+                      >
+                        {t('sharedNote')}
+                      </button>
+                      {role !== 'Viewer' &&
+                        (entry.authorEmail.toLowerCase() ===
+                          userEmail.toLowerCase() ||
+                          ['Owner', 'Admin'].includes(role)) && (
+                          <>
+                            <button
+                              type="button"
+                              className="secondary-action"
+                              onClick={() => {
+                                setEditor({ entry });
+                                setMessage(entry.message);
+                                setCategory(entry.category);
+                              }}
+                            >
+                              {t('edit')}
+                            </button>
+                            <button
+                              type="button"
+                              className="danger-action"
+                              onClick={() => remove(entry)}
+                            >
+                              {t('delete')}
+                            </button>
+                          </>
+                        )}
+                    </div>
                   </article>
                 ))}
               {!items.some((entry) => entry.category === key) && (

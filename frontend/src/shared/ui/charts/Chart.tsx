@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useLayoutEffect, useState } from 'react';
 import { useLanguage, useT } from '../../i18n/LanguageProvider';
 import { EmptyState } from '../States';
 import { geometry, type ChartRow } from './chartMath';
@@ -13,6 +13,25 @@ type Props = {
 };
 type Kind = 'line' | 'bar' | 'scatter' | 'cumulative';
 const dash = ['none', '8 4', '2 4', '10 3 2 3', '4 2'];
+const NARROW = 420;
+
+/** Draws the chart at the width it gets, so axis text keeps its real size. */
+function useChartWidth() {
+  const [node, setNode] = useState<HTMLElement | null>(null);
+  const [width, setWidth] = useState(720);
+  useLayoutEffect(() => {
+    if (!node || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      const next = Math.round(node.clientWidth);
+      if (next > 0) setWidth(Math.max(240, next));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [node]);
+  return [setNode, width] as const;
+}
 
 /** SVG plus the same complete data in HTML. A native range control provides arrow/Home/End exploration. */
 export function Chart({
@@ -27,13 +46,14 @@ export function Chart({
   const { format } = useLanguage();
   const id = useId();
   const [selected, setSelected] = useState(0);
+  const [figure, width] = useChartWidth();
   const index = Math.min(selected, Math.max(0, data.length - 1));
   const row = data[index];
   if (!data.length)
     return <EmptyState title={title} description={t('noData')} />;
   if (data.some((r) => r.values.length !== series.length))
     throw new Error('Each chart row must match its series.');
-  const g = geometry(data, kind === 'cumulative');
+  const g = geometry(data, kind === 'cumulative', width);
   const value = (n: number) => `${format.number(n)}${unit ? ` ${unit}` : ''}`;
   const description = row
     ? `${row.label}: ${series.map((name, i) => `${name} ${value(row.values[i] ?? 0)}`).join('; ')}`
@@ -49,11 +69,11 @@ export function Chart({
       ? g.x(i)
       : g.left + ((r.x - minX) / (maxX - minX || 1)) * (g.right - g.left);
   return (
-    <figure className="data-chart" aria-labelledby={`${id}-title`}>
+    <figure ref={figure} className="data-chart" aria-labelledby={`${id}-title`}>
       <figcaption id={`${id}-title`}>{title}</figcaption>
       <svg
         className="data-chart-svg"
-        viewBox="0 0 720 245"
+        viewBox={`0 0 ${width} 245`}
         role="img"
         aria-labelledby={`${id}-title`}
         aria-describedby={`${id}-help`}
@@ -123,14 +143,14 @@ export function Chart({
             const n = r.values[column] ?? 0;
             if (kind === 'bar') {
               const group = (g.right - g.left) / Math.max(1, data.length),
-                width = Math.max(1, group / (series.length + 1));
+                barWidth = Math.max(1, group / (series.length + 1));
               return (
                 <rect
                   key={`${name}-${i}`}
                   fill={color}
-                  x={g.left + i * group + column * width + 3}
+                  x={g.left + i * group + column * barWidth + 3}
                   y={Math.min(g.y(n), g.y(0))}
-                  width={width}
+                  width={barWidth}
                   height={Math.abs(g.y(0) - g.y(n))}
                 />
               );
@@ -161,7 +181,10 @@ export function Chart({
               r={5}
             />
           ))}
-        {[0, Math.floor((data.length - 1) / 2), data.length - 1]
+        {(width < NARROW
+          ? [0, data.length - 1]
+          : [0, Math.floor((data.length - 1) / 2), data.length - 1]
+        )
           .filter((n, i, a) => a.indexOf(n) === i)
           .map((i) => (
             <text
@@ -175,7 +198,15 @@ export function Chart({
                     : g.x(i)
               }
               y="226"
-              textAnchor="middle"
+              textAnchor={
+                kind === 'bar' || data.length < 2
+                  ? 'middle'
+                  : i === 0
+                    ? 'start'
+                    : i === data.length - 1
+                      ? 'end'
+                      : 'middle'
+              }
             >
               {data[i]?.label}
             </text>

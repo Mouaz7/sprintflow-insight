@@ -2,7 +2,8 @@
 .workspace-shell select,
 .workspace-shell textarea,
 .auth-page input,
-.auth-page select {
+.auth-page select,
+.unsubscribe-page select {
   width: 100%;
   min-height: var(--control-height);
   padding: 7px 10px;
@@ -24,6 +25,18 @@ select:focus-visible,
 textarea:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
+}
+select:not([multiple], [size], .language-control) {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238a93a0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+}
+@media (forced-colors: active) {
+  select:not([multiple], [size], .language-control) {
+    appearance: auto;
+  }
 }
 input[readonly] {
   color: var(--muted);
@@ -101,6 +114,32 @@ input[type='file']::file-selector-button {
 .card-actions .danger-action {
   color: var(--danger-text);
   border-color: var(--danger-line);
+}
+.card-actions .primary-action {
+  color: var(--on-accent);
+  border-color: transparent;
+  background: var(--accent);
+}
+.card-actions .primary-action:not(:disabled):hover {
+  background: var(--accent-hover);
+}
+/* Links without their own class read as links in the app's accent color. */
+:where(.workspace-shell, .unsubscribe-page) a:where(:not([class])) {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+/* A checkbox or radio sits on the same line as its text. */
+:where(.workspace-shell, .auth-page)
+  label:has(> input:is([type='checkbox'], [type='radio']):first-child) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+:where(.workspace-shell, .auth-page)
+  label
+  > input:is([type='checkbox'], [type='radio']):first-child {
+  flex: none;
+  margin-top: 1px;
 }
 .danger-button {
   color: var(--on-danger);
@@ -195,6 +234,7 @@ input[type='file']::file-selector-button {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--surface-shadow);
 }
 .brand {
   display: flex;

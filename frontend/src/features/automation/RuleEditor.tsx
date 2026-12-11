@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { personLabel } from '../../shared/ui/Identity';
 import { useState } from 'react';
 import { customFieldsQuery, customOperators } from '../../api/customFields';
 import { membersQuery } from '../../api/queries';
@@ -314,7 +315,7 @@ export function RuleEditor({
                     ? statusOptions
                     : members.data?.map((item) => (
                         <option key={item.email} value={item.email}>
-                          {item.email}
+                          {personLabel(item.displayName, item.email)}
                         </option>
                       ))}
                 </select>

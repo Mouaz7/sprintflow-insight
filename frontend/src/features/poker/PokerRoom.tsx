@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useT } from '../../shared/i18n/LanguageProvider';
@@ -104,7 +105,7 @@ function SessionRoom({
               {data.voters.map((voter) => (
                 <li key={voter.userId}>
                   {voter.name || t('anonymous')}{' '}
-                  <span aria-hidden="true">✓</span>
+                  <InterfaceIcon name="check" size={14} />
                 </li>
               ))}
             </ul>
@@ -179,7 +180,7 @@ function SessionRoom({
       )}
       {command.isError && <p role="alert">{t('writeFailed')}</p>}
       <button
-        className="text-action"
+        className="text-button"
         type="button"
         disabled={command.isPending}
         onClick={refresh}

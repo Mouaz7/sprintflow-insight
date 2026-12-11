@@ -436,7 +436,7 @@ public class MetricsService {
         blocked > 0 || reviewBottleneck ? "At risk" : (highWip ? "Watch WIP" : "Healthy");
     String explanation =
         blocked > 0
-            ? blocked + " blocked task(s) need attention."
+            ? blocked + (blocked == 1 ? " blocked task needs" : " blocked tasks need") + " attention."
             : reviewBottleneck
                 ? "Tasks have waited 24 hours or more in Review."
                 : highWip

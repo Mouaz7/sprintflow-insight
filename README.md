@@ -1,15 +1,17 @@
 <div align="center">
 
-# SprintFlow Insight
+<img src="docs/images/banner.svg" width="100%" alt="SprintFlow Insight: plan sprints, move work and see how delivery is going, in one calm workspace">
 
-**Plan sprints, move work and see how delivery is going, all in one calm workspace.**
+<br>
 
 [![Quality](https://github.com/Mouaz7/sprintflow-insight/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Mouaz7/sprintflow-insight/actions/workflows/quality.yml)
-![Java 25](https://img.shields.io/badge/Java-25-ED8B00)
-![Spring Boot 4](https://img.shields.io/badge/Spring_Boot-4-6DB33F)
-![React 19](https://img.shields.io/badge/React-19-149ECA)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
-![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1)
+![Java 25](https://img.shields.io/badge/Java-25-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot 4](https://img.shields.io/badge/Spring_Boot-4-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-243047?style=flat-square)
+![EN and SV](https://img.shields.io/badge/languages-EN_%C2%B7_SV-BF4B2B?style=flat-square)
 
 [**Get started**](#get-started-in-three-steps) · [**Svensk guide**](docs/getting-started.sv.md) · [Feature guide](docs/workspace-features.md) · [Screenshots](#screenshots)
 
