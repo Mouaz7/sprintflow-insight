@@ -202,7 +202,10 @@ jobs:
         run: |
           previous="$RUNNER_TEMP/sprintflow-previous"
           mkdir "$previous"
-          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then BASE_SHA="$(git rev-parse HEAD^)"; fi
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            # The first commit of a repository has no parent: upgrade from the same tree.
+            BASE_SHA="$(git rev-parse --verify --quiet HEAD^ || git rev-parse HEAD)"
+          fi
           git archive "$BASE_SHA" | tar -x -C "$previous"
           docker build --tag sprintflow-k8s:previous "$previous"
           docker load --input "$RUNNER_TEMP/sprintflow-image/sprintflow-image.tar"

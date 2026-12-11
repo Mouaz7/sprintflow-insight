@@ -9,15 +9,11 @@ and the PostgreSQL driver. Exact versions are pinned in the Maven properties and
 
 ## Reviewed applicability exceptions
 
-The former Spring 6 exceptions were removed by the Boot 4 upgrade. One development-tooling applicability decision is currently active:
+No applicability exceptions are active. `osv-scanner.toml` contains no ignored advisories.
 
-| Advisory | Assessment | Review limit |
-| --- | --- | --- |
-| [GHSA-fc5q-39xc-vjpf / CVE-2026-112366](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) | `picomatch` 4.0.7 can backtrack excessively when given hostile repeated-extglob **patterns**. It is used only by Vite/Vitest, Storybook/Rollup, Babel and ESLint tooling with repository-owned configuration patterns. `npm --prefix frontend ls --omit=dev picomatch` is empty; application source has no picomatch/glob API, and the Java runtime ships no Node tooling. Application search/filters do not use it. | Reviewed 2026-11-18; OSV exception expires 2026-12-02. Reassess earlier if tool patterns can come from users or dependencies change. |
+The former Spring 6 exceptions were removed by the Boot 4 upgrade. The development-tooling exception for [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) (`picomatch` 4.0.7, reviewed 2026-11-18) was removed on 2026-12-11: the advisory was withdrawn on 2026-11-19, so OSV no longer reports it.
 
-The [upstream releases](https://github.com/micromatch/picomatch/releases) and advisory list no patched version as of the review; npm's latest is 4.0.7. This decision does **not** claim the library is fixed. It accepts the bounded development-tooling exposure while an upstream fix is unavailable. Contributor-controlled build configuration already executes within the isolated CI job; do not feed application input to these glob parsers or expose development servers as production services.
-
-`scripts/verification/repository-check.ts` rejects a picomatch entry without `dev: true` in any of the three lockfiles. This guard runs before builds and prevents the exception silently spreading into production dependencies. The exception names only this advisory, expires automatically in OSV and leaves all other dependency/secret gates enabled. Replace it with a pinned corrected package when available; do not suppress future findings automatically.
+`scripts/verification/repository-check.ts` still rejects a picomatch entry without `dev: true` in any of the three lockfiles. The package parses glob patterns, so it stays limited to build and test tooling with repository-owned patterns.
 
 ## Secret checks
 
