@@ -21,6 +21,7 @@
 @import './shared/styles/base.css' layer(design);
 @import './shared/ui/charts/charts.css' layer(design);
 @import './shared/ui/states.css' layer(design);
+@import './shared/ui/primitives.css' layer(design);
 @import './features/search/search.css' layer(design);
 @import './features/realtime/realtime.css' layer(design);
 @import './features/roadmap/roadmap.css' layer(design);

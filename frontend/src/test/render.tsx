@@ -6,6 +6,7 @@ import type { Language } from '../api/contracts';
 import { createQueryClient } from '../api/queries';
 import { LanguageProvider } from '../shared/i18n/LanguageProvider';
 import { ThemeProvider } from '../shared/theme/ThemeProvider';
+import { ToastProvider } from '../shared/ui/Toast';
 
 export type ProviderOptions = {
   language?: Language | undefined;
@@ -23,7 +24,9 @@ export function TestProviders({
     <QueryClientProvider client={client}>
       <LanguageProvider initial={language}>
         <ThemeProvider>
-          <MemoryRouter initialEntries={[path]}>{children}</MemoryRouter>
+          <ToastProvider>
+            <MemoryRouter initialEntries={[path]}>{children}</MemoryRouter>
+          </ToastProvider>
         </ThemeProvider>
       </LanguageProvider>
     </QueryClientProvider>
