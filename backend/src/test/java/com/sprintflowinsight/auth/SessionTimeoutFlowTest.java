@@ -17,7 +17,7 @@ import org.springframework.session.Session;
 
 /** WCAG 2.2.1: idle sessions end on time, background refreshes do not extend them. */
 class SessionTimeoutFlowTest extends HttpFlowTest {
-  @Autowired private FindByIndexNameSessionRepository<Session> sessions;
+  @Autowired private FindByIndexNameSessionRepository<? extends Session> sessions;
 
   @Test
   void statusReportsTheConfiguredIdleTimeout() {
@@ -76,14 +76,18 @@ class SessionTimeoutFlowTest extends HttpFlowTest {
 
   /** Moves the recorded last activity back, as if the person had left the tab alone. */
   private void idleFor(Duration idle) {
-    long userId = userRepository.findByEmail(testEmail).orElseThrow().getId();
+    backdate(sessions, userRepository.findByEmail(testEmail).orElseThrow().getId(), idle);
+  }
+
+  private static <S extends Session> void backdate(
+      FindByIndexNameSessionRepository<S> repository, long userId, Duration idle) {
     var stored =
-        sessions.findByIndexNameAndIndexValue(
+        repository.findByIndexNameAndIndexValue(
             FindByIndexNameSessionRepository.PRINCIPAL_NAME_INDEX_NAME, "user:" + userId);
     assertThat(stored).hasSize(1);
-    Session session = stored.values().iterator().next();
+    S session = stored.values().iterator().next();
     session.setAttribute(
         SessionActivity.LAST_ACTIVITY, Instant.now().minus(idle).toEpochMilli());
-    sessions.save(session);
+    repository.save(session);
   }
 }
