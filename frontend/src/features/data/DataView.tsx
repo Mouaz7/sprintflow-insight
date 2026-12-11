@@ -159,7 +159,7 @@ function ProjectData({ project }: { project: Project }) {
       !preview ||
       !current ||
       !preview.value.canCommit ||
-      !(await confirm(t('confirm')))
+      !(await confirm(t('confirm'), 'continue'))
     )
       return;
     try {

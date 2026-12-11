@@ -1,6 +1,11 @@
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test } from '../support/fixtures.ts';
+import {
+  expect,
+  test,
+  chooseAccountItem,
+  moveTask,
+} from '../support/fixtures.ts';
 
 test.use({ actionTimeout: 10_000 });
 
@@ -93,10 +98,7 @@ test('analyses real history, keeps WIP advisory and reads the same report on a S
   ).toBeVisible();
   await expect(page.locator('.task-board article')).toHaveCount(1);
   // The advisory limit must never prevent an authorised task transition.
-  await page
-    .locator('.task-board article')
-    .getByRole('combobox', { name: 'Move to' })
-    .selectOption('Review');
+  await moveTask(page.locator('.task-board article'), 'Review');
   await expect(page.getByText('WIP: 1 / 1', { exact: true })).toBeVisible();
   await page.goto('/flow?days=7');
   await expect(
@@ -106,10 +108,8 @@ test('analyses real history, keeps WIP advisory and reads the same report on a S
     path: testInfo.outputPath('flow-desktop.png'),
     fullPage: true,
   });
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-  await page
-    .getByRole('combobox', { name: 'Language', exact: true })
-    .selectOption('SV');
+  await chooseAccountItem(page, 'Switch to dark mode');
+  await chooseAccountItem(page, 'Svenska');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
     page.getByRole('heading', { name: 'Flödesanalys', exact: true }),
@@ -202,7 +202,7 @@ test('preserves a stale administrator draft and makes archived and viewer settin
     await peerPanel.getByRole('button', { name: 'Close panel' }).click();
     await peer
       .getByRole('alertdialog')
-      .getByRole('button', { name: 'Confirm', exact: true })
+      .getByRole('button', { name: 'Discard changes', exact: true })
       .click();
     await peer
       .getByRole('button', { name: 'Set WIP limits', exact: true })

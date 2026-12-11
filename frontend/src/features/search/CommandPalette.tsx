@@ -15,7 +15,7 @@ import {
   type SearchSegment,
 } from './searchApi';
 import type { SearchText } from './searchText';
-import { GO_TO } from './shortcuts';
+import { GO_TO, PALETTE_VIEWS } from './shortcuts';
 import { useWorkspaceSearch } from './useWorkspaceSearch';
 
 /** Where the workspace should go after a palette choice. */
@@ -29,7 +29,11 @@ export type SearchTarget = {
 
 type Command = {
   id: string;
-  label: (typeof GO_TO)[number]['label'] | 'newTask' | 'showShortcuts';
+  label:
+    | (typeof GO_TO)[number]['label']
+    | (typeof PALETTE_VIEWS)[number]['label']
+    | 'newTask'
+    | 'showShortcuts';
   run: () => void;
 };
 
@@ -104,7 +108,7 @@ export function CommandPalette({
   const search = useWorkspaceSearch(text, projectId, condition);
 
   const commands: Command[] = [
-    ...GO_TO.map((item) => ({
+    ...[...GO_TO, ...PALETTE_VIEWS].map((item) => ({
       id: `go-${item.view}`,
       label: item.label,
       run: () => onNavigate({ view: item.view }),

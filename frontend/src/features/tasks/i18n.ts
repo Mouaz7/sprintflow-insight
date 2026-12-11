@@ -14,6 +14,9 @@ export const tasksText = defineLexicon({
     fieldsLoadFailed: 'Could not load custom fields.',
     fieldsRetry: 'Retry fields',
     editTask: 'Edit task',
+    draftRestored:
+      'Restored the unsaved draft you were writing before the session ended.',
+    discardTaskDraft: 'Discard draft',
     taskSaved: ({ title }: { title: string }) =>
       `Task “${title}” saved. Showing all tasks.`,
     loadingTasks: 'Loading tasks…',
@@ -127,6 +130,30 @@ export const tasksText = defineLexicon({
     newComment: 'New comment',
     saveComment: 'Save comment',
     postComment: 'Post comment',
+    taskDetails: 'Task details',
+    openTaskHint:
+      'Opens the details. Alt+Left Arrow and Alt+Right Arrow move the task to another column.',
+    movedTo: ({ title, column }: { title: string; column: string }) =>
+      `${title} moved to ${column}.`,
+    moreLabels: ({ count }: { count: number }) => `+${count}`,
+    columnCount: ({ count }: { count: number }) =>
+      count === 1 ? '1 task' : `${count} tasks`,
+    dueOn: ({ date }: { date: string }) => `Due ${date}`,
+    detailAssignee: 'Assignee',
+    detailPoints: 'Points',
+    detailDue: 'Due',
+    detailStatus: 'Status',
+    detailSprint: 'Sprint',
+    noSprint: 'No sprint',
+    noDue: 'No due date',
+    taskActions: 'Actions',
+    dropHere: 'Drop a task here',
+    activeFilters: 'Active filters',
+    removeFilter: ({ name }: { name: string }) => `Remove filter ${name}`,
+    chipLabel: 'Label',
+    chipStatus: 'Status',
+    chipDue: 'Due',
+    customFieldChip: 'Custom field condition',
   },
   SV: {
     sharedDescription: 'Samredigera beskrivning',
@@ -140,6 +167,9 @@ export const tasksText = defineLexicon({
     fieldsLoadFailed: 'Kunde inte läsa anpassade fält.',
     fieldsRetry: 'Försök läsa fälten igen',
     editTask: 'Redigera uppgift',
+    draftRestored:
+      'Utkastet du skrev innan sessionen tog slut har återställts.',
+    discardTaskDraft: 'Kasta utkastet',
     taskSaved: ({ title }) =>
       `Uppgiften ”${title}” har sparats. Alla uppgifter visas.`,
     loadingTasks: 'Laddar uppgifter…',
@@ -253,5 +283,29 @@ export const tasksText = defineLexicon({
     newComment: 'Ny kommentar',
     saveComment: 'Spara kommentar',
     postComment: 'Skicka kommentar',
+    taskDetails: 'Uppgiftsdetaljer',
+    openTaskHint:
+      'Öppnar detaljerna. Alt+vänsterpil och Alt+högerpil flyttar uppgiften till en annan kolumn.',
+    movedTo: ({ title, column }: { title: string; column: string }) =>
+      `${title} flyttad till ${column}.`,
+    moreLabels: ({ count }: { count: number }) => `+${count}`,
+    columnCount: ({ count }: { count: number }) =>
+      count === 1 ? '1 uppgift' : `${count} uppgifter`,
+    dueOn: ({ date }: { date: string }) => `Förfaller ${date}`,
+    detailAssignee: 'Ansvarig',
+    detailPoints: 'Poäng',
+    detailDue: 'Förfaller',
+    detailStatus: 'Status',
+    detailSprint: 'Sprint',
+    noSprint: 'Ingen sprint',
+    noDue: 'Inget förfallodatum',
+    taskActions: 'Åtgärder',
+    dropHere: 'Släpp en uppgift här',
+    activeFilters: 'Aktiva filter',
+    removeFilter: ({ name }: { name: string }) => `Ta bort filtret ${name}`,
+    chipLabel: 'Etikett',
+    chipStatus: 'Status',
+    chipDue: 'Förfaller',
+    customFieldChip: 'Villkor för anpassat fält',
   },
 });

@@ -11,6 +11,7 @@ import {
 import { createQueryClient } from '../api/queries';
 import { LanguageProvider } from '../shared/i18n/LanguageProvider';
 import { ThemeProvider } from '../shared/theme/ThemeProvider';
+import { ToastProvider } from '../shared/ui/Toast';
 import { RouteLoading } from '../shared/ui/RouteLoading';
 import { SessionGate } from './SessionGate';
 import { WorkspaceLayout } from './Workspace';
@@ -33,9 +34,11 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <ThemeProvider>
-          <BrowserRouter>
-            <AppRoutes />
-          </BrowserRouter>
+          <ToastProvider>
+            <BrowserRouter>
+              <AppRoutes />
+            </BrowserRouter>
+          </ToastProvider>
         </ThemeProvider>
       </LanguageProvider>
     </QueryClientProvider>

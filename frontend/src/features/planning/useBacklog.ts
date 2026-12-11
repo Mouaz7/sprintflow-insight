@@ -97,7 +97,9 @@ export function useBacklog({
     }
   }
   async function remove(story: Story) {
-    if (!(await confirm(t('confirmDeleteStory', { title: story.title }))))
+    if (
+      !(await confirm(t('confirmDeleteStory', { title: story.title }), 'trash'))
+    )
       return;
     try {
       await api<unknown>(`/workspace/trash/story/${story.id}`, {

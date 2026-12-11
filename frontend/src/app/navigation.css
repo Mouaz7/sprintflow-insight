@@ -2,7 +2,7 @@
 .mobile-menu-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: var(--z-menu);
   background: var(--backdrop);
 }
 .mobile-menu {
@@ -49,7 +49,12 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .account-name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 @media (--tablet) {
@@ -112,15 +117,10 @@
   .auth-page {
     --inline-space: 16px;
   }
-  .workspace-header .language-selector {
-    flex-basis: 62px;
-    width: 62px;
-  }
-  .workspace-header .language-symbol {
-    display: none;
-  }
-  .header-controls .language-selector .language-control {
-    padding-left: 8px;
+  .live-toggle,
+  .account-profile,
+  .nav-group-toggle {
+    min-height: 44px;
   }
   .profile-tabs {
     flex-wrap: wrap;
@@ -283,7 +283,7 @@
     width: 56px;
     height: 56px;
     flex-basis: 56px;
-    font-size: 20px;
+    font-size: var(--text-title);
   }
   .profile-card-footer {
     align-items: flex-start;

@@ -1,6 +1,7 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../api/client';
+import { openTask } from '../test/render';
 import { renderWorkspace } from './testWorkspace';
 
 vi.mock('../api/client', () => ({ api: vi.fn() }));
@@ -56,8 +57,8 @@ describe('Task identifiers', () => {
       target: { value: 'sf-12' },
     });
     expect(screen.getByText('Numbered task')).toBeInTheDocument();
-    const [edit] = await screen.findAllByRole('button', { name: 'Edit' });
-    fireEvent.click(edit!);
+    const panel = await openTask('Numbered task');
+    fireEvent.click(within(panel).getByRole('button', { name: 'Edit' }));
     expect(
       screen.getByRole('dialog', { name: 'Edit task · SF-12' }),
     ).toBeInTheDocument();

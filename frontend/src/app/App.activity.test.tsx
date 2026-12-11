@@ -98,7 +98,7 @@ describe('App.activity', () => {
     );
     fireEvent.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Delete',
       }),
     );
     expect(
@@ -107,7 +107,7 @@ describe('App.activity', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear all history' }));
     fireEvent.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Delete',
       }),
     );
     expect(
@@ -159,7 +159,7 @@ describe('App.activity', () => {
     render(<App />);
     fireEvent.click(await screen.findByRole('link', { name: 'Metrics' }));
     const completion = await screen.findByText('All work is complete');
-    expect(completion.closest('[role="status"]')).toBeInTheDocument();
+    expect(completion.closest('.empty-state')).toBeInTheDocument();
     expect(
       screen.queryByRole('img', { name: /remaining story points per day/i }),
     ).not.toBeInTheDocument();

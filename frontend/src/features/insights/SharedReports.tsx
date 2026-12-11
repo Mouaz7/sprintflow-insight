@@ -36,7 +36,7 @@ export function ShareReportCard({ projectId }: { projectId: number }) {
     );
   if (!['Owner', 'Admin'].includes(role)) return null;
   async function create() {
-    if (busy || !(await confirm(t('confirmShare')))) return;
+    if (busy || !(await confirm(t('confirmShare'), 'continue'))) return;
     setBusy(true);
     setError('');
     try {
@@ -61,7 +61,7 @@ export function ShareReportCard({ projectId }: { projectId: number }) {
     }
   }
   async function revoke(id: number) {
-    if (!(await confirm(t('confirmRevoke')))) return;
+    if (!(await confirm(t('confirmRevoke'), 'revoke'))) return;
     try {
       await api(`/projects/${projectId}/reports/${id}`, { method: 'DELETE' });
       setItems((current) => current.filter((item) => item.id !== id));

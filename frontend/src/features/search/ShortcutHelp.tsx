@@ -2,6 +2,7 @@ import { Fragment, useId, useRef } from 'react';
 import { useModalFocus } from '../../shared/ui/ui';
 import { GO_TO } from './shortcuts';
 import type { SearchText } from './searchText';
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 
 type Props = {
   t: SearchText;
@@ -68,7 +69,7 @@ export function ShortcutHelp({
             aria-label={t('close')}
             onClick={onClose}
           >
-            ✕
+            <InterfaceIcon name="close" size={16} />
           </button>
         </header>
         <p id={introId}>{t('shortcutsIntro')}</p>

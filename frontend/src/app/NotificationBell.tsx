@@ -6,6 +6,7 @@ import { useLanguage, useT } from '../shared/i18n/LanguageProvider';
 import { localizeMessage } from '../shared/i18n/messages';
 import { Notice } from '../shared/ui/ui';
 import { appText } from './i18n';
+import { InterfaceIcon } from '../shared/ui/InterfaceIcons';
 
 const notificationsKey = ['notifications'];
 
@@ -133,7 +134,7 @@ export function NotificationBell({
               onClick={() => setOpen(false)}
               aria-label={t('closeNotifications')}
             >
-              ×
+              <InterfaceIcon name="close" size={16} />
             </button>
           </header>
           <Notice error={error} />

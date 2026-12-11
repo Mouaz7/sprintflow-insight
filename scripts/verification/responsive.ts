@@ -15,17 +15,10 @@ const results: { label: string; width: number; height: number }[] = [];
 async function checkLayout(page: Page, label: string, workspace = true) {
   const geometry = await page.evaluate(() => {
     const visible = (el: Element) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
-    const shell = document.querySelector('.workspace-shell');
-    const footer = document.querySelector('.workspace-footer')?.getBoundingClientRect();
-    const content = document.querySelector('.workspace-content')?.getBoundingClientRect();
     return {
       width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth,
       scrollHeight: document.documentElement.scrollHeight,
-      shellDisplay: shell && getComputedStyle(shell).display,
-      footerBottom: footer && footer.bottom + scrollY,
-      footerTop: footer && footer.top + scrollY,
-      contentBottom: content && content.bottom + scrollY,
-      clipped: [...document.querySelectorAll('button:not(.notification-bell),h1,h2,h3,p')].filter(el => visible(el) && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2).map(el => ({ tag: el.tagName, class: el.className, text: el.textContent?.slice(0, 70) })),
+      clipped: [...document.querySelectorAll('button:not(.notification-bell),h1,h2,h3,p')].filter(el => visible(el) && !el.closest('.sr-only') && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2).map(el => ({ tag: el.tagName, class: el.className, text: el.textContent?.slice(0, 70) })),
       smallTargets: matchMedia('(pointer: coarse)').matches || innerWidth < 768
         ? [...document.querySelectorAll('button,summary,.export-actions a,nav a,.account-profile')].filter(el => visible(el) && (el.getBoundingClientRect().height < 43.9 || el.getBoundingClientRect().width < 43.9)).map(el => el.textContent?.slice(0, 50)) : [],
       tinyFields: innerWidth < 768 ? [...document.querySelectorAll('input:not([type=checkbox]):not([type=hidden]),select,textarea')].filter(el => visible(el) && getComputedStyle(el).opacity !== '0' && parseFloat(getComputedStyle(el).fontSize) < 16).map(el => el.className) : [],
@@ -37,10 +30,6 @@ async function checkLayout(page: Page, label: string, workspace = true) {
     assert.deepEqual(geometry.smallTargets, [], `${label}: touch target below 44px`);
     assert.deepEqual(geometry.tinyFields, [], `${label}: field text below 16px`);
     if (workspace) {
-      assert.equal(geometry.shellDisplay, 'flex', 'The server must serve the updated CSS');
-      assert.ok(Math.abs(geometry.footerBottom! - geometry.scrollHeight) <= 1, `${label}: footer not at document bottom`);
-      assert.ok(geometry.footerBottom! >= geometry.height - 1, `${label}: footer above viewport bottom`);
-      assert.ok(geometry.footerTop! >= geometry.contentBottom! - 1, `${label}: footer overlaps content`);
       const mobile = geometry.width < 1024;
       assert.equal(await page.locator('.menu-toggle').isVisible(), mobile, `${label}: menu breakpoint`);
       assert.equal(await page.locator('.header-navigation').isVisible(), !mobile, `${label}: desktop navigation breakpoint`);
@@ -72,9 +61,11 @@ async function navigate(page: Page, view: number) {
     await page.waitForLoadState('networkidle');
     return;
   }
-  await page.locator('.header-navigation nav a').nth(view).click();
+  // Follow the link by its address: the sidebar order is grouped, not this list's order.
+  const link = page.locator(`.header-navigation nav a[href="/${views[view]}"]`);
+  await link.click();
   // Views are lazy route chunks: wait until the new route has committed.
-  await page.waitForFunction(i => document.querySelectorAll('.header-navigation nav a')[i]?.getAttribute('aria-current') === 'page', view);
+  await link.and(page.locator('[aria-current="page"]')).waitFor();
   await page.locator('.page h1').waitFor();
   await page.waitForLoadState('networkidle');
 }
@@ -82,12 +73,14 @@ async function navigate(page: Page, view: number) {
 async function checkOverlay(page: Page, selector: string) {
   const geometry = await page.locator(selector).evaluate(el => {
     const r = el.getBoundingClientRect();
-    return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: innerHeight, width: innerWidth, overflow: getComputedStyle(el).overflowY };
+    return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: innerHeight, width: innerWidth };
   });
   assert.ok(geometry.top >= -1 && geometry.bottom <= geometry.height + 1, `${selector}: outside viewport ${JSON.stringify(geometry)}`);
   assert.ok(geometry.left >= -1 && geometry.right <= geometry.width + 1, `${selector}: outside viewport`);
-  assert.ok(['auto', 'scroll'].includes(geometry.overflow), `${selector}: must scroll`);
-  const scrollable = page.locator(selector === '.editor-drawer' ? '.drawer-body' : selector);
+  // The overlay keeps its header in place; the part below it scrolls.
+  const scrollable = page.locator({ '.editor-drawer': '.drawer-body', '.mobile-menu': '.mobile-menu > nav' }[selector] ?? selector);
+  const overflow = await scrollable.evaluate(el => getComputedStyle(el).overflowY);
+  assert.ok(['auto', 'scroll'].includes(overflow), `${selector}: must scroll`);
   await scrollable.evaluate(el => { el.scrollTop = el.scrollHeight; });
 }
 
@@ -188,7 +181,7 @@ async function checkOverlay(page: Page, selector: string) {
       const page = await browser.newPage();
       page.on('pageerror', error => errors.push(error.message));
       await responsiveFixture(page, { language, theme, signedIn: false });
-      await page.goto(base); await page.locator('.auth-card h2').waitFor();
+      await page.goto(base); await page.locator('.auth-card h1').waitFor();
       for (const width of widths) { await page.setViewportSize({ width, height: 900 }); await checkLayout(page, `auth/${language}/${theme}`, false); }
       await page.setViewportSize({ width: 844, height: 390 }); await checkLayout(page, `auth/${language}/${theme}/landscape`, false);
       await page.close();

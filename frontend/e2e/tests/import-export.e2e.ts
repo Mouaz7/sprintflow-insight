@@ -43,7 +43,7 @@ test('previews, maps and atomically imports CSV, reads audit and downloads a pri
   await page.getByRole('button', { name: 'Import tasks', exact: true }).click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Confirm', exact: true })
+    .getByRole('button', { name: 'Continue', exact: true })
     .click();
   await expect(page.getByText(/Import complete/)).toBeVisible();
   const tasks = await api.json<{ id: number; title: string }[]>(
@@ -151,7 +151,7 @@ test('maps a Jira historical milestone import on a Swedish dark mobile screen', 
     .click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Bekräfta', exact: true })
+    .getByRole('button', { name: 'Fortsätt', exact: true })
     .click();
   await expect(page.getByText(/Importen är klar/)).toBeVisible();
   const projects = await api.json<{ id: number }[]>('/projects');

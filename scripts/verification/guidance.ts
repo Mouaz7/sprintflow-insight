@@ -36,19 +36,22 @@ try {
     await responsiveFixture(page, { language, theme });
     await page.goto(base);
     await page.locator('.page h1').waitFor();
+    // Follow links by address: the sidebar is grouped, so its order differs from this list.
+    const views = ['overview', 'projects', 'backlog', 'sprints', 'roadmap', 'tasks', 'metrics', 'flow', 'forecast', 'updates', 'profile', 'calendar', 'retrospective', 'trash', 'fields'];
     async function nav(index: number) {
       await page.setViewportSize({ width: 1440, height: 900 });
-      if (index === 14) {
+      if (views[index] === 'fields') {
         await page.goto(new URL('/fields', base).href);
         await page.locator('.page h1').waitFor();
         return;
       }
-      await page.locator('.header-navigation nav a').nth(index).click();
+      const link = page.locator(`.header-navigation nav a[href="/${views[index]}"]`);
+      await link.click();
       // Views are lazy route chunks: wait until the new route has committed.
-      await page.waitForFunction(i => document.querySelectorAll('.header-navigation nav a')[i]?.getAttribute('aria-current') === 'page', index);
+      await link.and(page.locator('[aria-current="page"]')).waitFor();
       await page.locator('.page h1').waitFor();
     }
-    for (let index = 0; index < 15; index++) {
+    for (let index = 0; index < views.length; index++) {
       await nav(index);
       const guide = page.locator('.page-guide');
       assert.equal(await guide.count(), 1);
@@ -84,6 +87,8 @@ try {
       [12, /Ny anteckning|New note/, 'retro'],
     ] as const) {
       await nav(view);
+      // Task actions live in the detail panel that a board card opens.
+      if (topic === 'customFieldValues') await page.locator('.task-card-open').first().click();
       const button = page.getByRole('button', { name: trigger }).first();
       await button.waitFor();
       await button.click();

@@ -43,6 +43,8 @@ class OpenApiContractTest {
               "/api/projects/{projectId}/automation/github/rules",
               "/api/projects/{projectId}/automation/github/deliveries",
               "/api/projects/{projectId}/github/tasks/{taskId}/links",
+              "/api/auth/session",
+              "/api/auth/session/extend",
               "/api/auth/tokens",
               "/api/auth/tokens/{id}",
               "/api/v1/openapi",

@@ -416,6 +416,29 @@ paths:
         '200':
           description: Current user. Includes mfaEnrollmentRequired when the account must enroll to open its workspace.
         '401': { $ref: '#/components/responses/Error' }
+  /api/auth/session:
+    get:
+      summary: Read the remaining time before the session ends for inactivity
+      description: >-
+        Reading the status does not count as activity. Only writes and reads sent with the
+        X-SprintFlow-Activity header extend the session.
+      responses:
+        '200':
+          description: Idle timeout and seconds left
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionStatus' }
+        '401': { $ref: '#/components/responses/Error' }
+  /api/auth/session/extend:
+    post:
+      summary: Extend the session after the inactivity warning
+      responses:
+        '200':
+          description: Idle timeout and seconds left after extending
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionStatus' }
+        '401': { $ref: '#/components/responses/Error' }
   /api/auth/profile:
     put:
       summary: Update the signed-in profile
@@ -929,7 +952,7 @@ paths:
     get:
       summary: List project members
       parameters: [{ $ref: '#/components/parameters/id' }]
-      responses: { '200': { description: Project members } }
+      responses: { '200': { description: 'Project members: id, projectId, email, role and displayName (null when the account has none)' } }
     post:
       summary: Add or update a registered member as Admin, Member or Viewer
       parameters: [{ $ref: '#/components/parameters/id' }]
@@ -3726,6 +3749,12 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
   schemas:
+    SessionStatus:
+      type: object
+      required: [idleTimeoutSeconds, remainingSeconds]
+      properties:
+        idleTimeoutSeconds: { type: integer, format: int64, description: Configured inactivity limit }
+        remainingSeconds: { type: integer, format: int64, minimum: 0 }
     PersonalTokenScopes:
       type: array
       minItems: 1
@@ -6292,7 +6321,7 @@ components:
         instance: { type: string, description: Request path that failed. }
         code:
           type: string
-          enum: [MALFORMED_REQUEST, VALIDATION_FAILED, INVALID_PARAMETER, MISSING_PARAMETER, BAD_REQUEST, UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, METHOD_NOT_ALLOWED, NOT_ACCEPTABLE, CONFLICT, GONE, PRECONDITION_FAILED, PAYLOAD_TOO_LARGE, UNSUPPORTED_MEDIA_TYPE, PRECONDITION_REQUIRED, RATE_LIMITED, INTERNAL_ERROR, SERVICE_UNAVAILABLE]
+          enum: [MALFORMED_REQUEST, VALIDATION_FAILED, INVALID_PARAMETER, MISSING_PARAMETER, BAD_REQUEST, UNAUTHENTICATED, SESSION_EXPIRED, FORBIDDEN, NOT_FOUND, METHOD_NOT_ALLOWED, NOT_ACCEPTABLE, CONFLICT, GONE, PRECONDITION_FAILED, PAYLOAD_TOO_LARGE, UNSUPPORTED_MEDIA_TYPE, PRECONDITION_REQUIRED, RATE_LIMITED, INTERNAL_ERROR, SERVICE_UNAVAILABLE]
         message: { type: string, description: Same text as `detail`; kept for older clients. }
         errors:
           type: array

@@ -1,6 +1,12 @@
 import type { Page } from '@playwright/test';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, isoDate, test } from '../support/fixtures.ts';
+import {
+  expect,
+  isoDate,
+  test,
+  taskAction,
+  moveTask,
+} from '../support/fixtures.ts';
 
 async function prepareOffline(page: Page) {
   await expect
@@ -36,9 +42,7 @@ test('reopens a cached workspace and replays queued writes after conflict review
   const conflict = await create('Edit on both devices');
   const keep = await create('Keep a newer server change');
   const openComments = () =>
-    card(page, 'Queue three updates')
-      .getByRole('button', { name: 'Comments', exact: true })
-      .click();
+    taskAction(card(page, 'Queue three updates'), 'Comments');
   const comments = page.getByRole('dialog', {
     name: 'Comments · Queue three updates',
   });
@@ -70,9 +74,7 @@ test('reopens a cached workspace and replays queued writes after conflict review
       ['Edit on both devices', 'Done'],
       ['Keep a newer server change', 'Done'],
     ] as const)
-      await card(page, title)
-        .getByRole('combobox', { name: 'Move to' })
-        .selectOption(status);
+      await moveTask(card(page, title), status);
     await openComments();
     await comments
       .getByRole('textbox', { name: 'New comment' })
@@ -179,9 +181,10 @@ test('restores an offline shared description and merges it with a concurrent edi
     description: 'sprint',
   });
   const edit = (target: Page) =>
-    card(target, 'Shared offline description')
-      .getByRole('button', { name: 'Co-edit description' })
-      .click();
+    taskAction(
+      card(target, 'Shared offline description'),
+      'Co-edit description',
+    );
   const description = (target: Page) =>
     target.getByRole('textbox', { name: 'Shared description' });
   const context = page.context();

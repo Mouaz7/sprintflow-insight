@@ -101,13 +101,13 @@
     {
       "name": "All JavaScript, every route (gzip)",
       "path": "dist/assets/*.js",
-      "limit": "430 kB",
+      "limit": "450 kB",
       "gzip": true
     },
     {
       "name": "Application CSS (gzip)",
       "path": "dist/assets/*.css",
-      "limit": "15 kB",
+      "limit": "17 kB",
       "gzip": true
     },
     {

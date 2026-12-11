@@ -67,7 +67,9 @@ export function Members({ organization }: { organization: Organization }) {
                         type="button"
                         disabled={change.isPending}
                         onClick={async () => {
-                          if (await confirm(t('transferConfirmation')))
+                          if (
+                            await confirm(t('transferConfirmation'), 'continue')
+                          )
                             change.mutate({
                               path: '/ownership',
                               method: 'PUT',
@@ -83,7 +85,9 @@ export function Members({ organization }: { organization: Organization }) {
                     className="danger-action"
                     disabled={change.isPending}
                     onClick={async () => {
-                      if (await confirm(t('removeMemberConfirmation')))
+                      if (
+                        await confirm(t('removeMemberConfirmation'), 'remove')
+                      )
                         change.mutate({
                           path: `/members/${member.userId}`,
                           method: 'DELETE',
@@ -187,7 +191,7 @@ export function Teams({ organization }: { organization: Organization }) {
                     className="danger-action"
                     disabled={change.isPending}
                     onClick={async () => {
-                      if (await confirm(t('deleteTeamConfirmation')))
+                      if (await confirm(t('deleteTeamConfirmation'), 'delete'))
                         change.mutate({
                           path: `/teams/${team.id}`,
                           method: 'DELETE',
@@ -483,7 +487,7 @@ export function Invitations({ organization }: { organization: Organization }) {
               type="button"
               disabled={revoke.isPending}
               onClick={async () => {
-                if (await confirm(t('revokeConfirmation'))) {
+                if (await confirm(t('revokeConfirmation'), 'revoke')) {
                   setLink('');
                   revoke.mutate({
                     path: `/invites/${invitation.id}`,

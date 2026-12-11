@@ -1,12 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Link,
   Navigate,
@@ -24,27 +17,22 @@ import type {
   WorkspaceView,
 } from '../api/contracts';
 import { preferencesQuery, roleQuery } from '../api/queries';
-import { PresenceAvatars } from '../features/realtime/PresenceAvatars';
 import { useProjectRealtime } from '../features/realtime/useProjectRealtime';
-import {
-  CommandCenter,
-  type SearchTarget,
-} from '../features/search/CommandCenter';
+import type { SearchTarget } from '../features/search/CommandCenter';
 import { Onboarding } from '../features/onboarding/Onboarding';
 import { useLanguage, useT } from '../shared/i18n/LanguageProvider';
 import { DraftProjectsContext } from '../shared/lib/useDraftProject';
 import { useTheme } from '../shared/theme/ThemeProvider';
-import { InterfaceIcon } from '../shared/ui/InterfaceIcons';
-import { LanguageSelector } from '../shared/ui/LanguageSelector';
-import {
-  ConfirmProvider,
-  EditorProjectContext,
-  Notice,
-  useModalFocus,
-} from '../shared/ui/ui';
+import { ConfirmProvider, EditorProjectContext, Notice } from '../shared/ui/ui';
 import { appText } from './i18n';
-import { NotificationBell } from './NotificationBell';
 import { useSession } from './SessionGate';
+import { WorkspaceHeader } from './WorkspaceHeader';
+import {
+  DESKTOP_NAVIGATION,
+  MobileMenu,
+  useNavigationGroups,
+  WorkspaceNavigation,
+} from './WorkspaceNavigation';
 
 const OfflineBanner = lazy(() => import('../features/offline/OfflineBanner'));
 
@@ -77,26 +65,6 @@ const projectFreeViews: readonly WorkspaceView[] = [
   'profile',
   'trash',
 ];
-const navigationGroups = [
-  ['workNavigation', ['overview', 'tasks', 'projects']],
-  ['planNavigation', ['backlog', 'sprints', 'roadmap', 'calendar', 'poker']],
-  [
-    'insightNavigation',
-    [
-      'dashboard',
-      'metrics',
-      'flow',
-      'forecast',
-      'time',
-      'updates',
-      'retrospective',
-    ],
-  ],
-  [
-    'manageNavigation',
-    ['organizations', 'fields', 'automation', 'data', 'profile', 'trash'],
-  ],
-] as const;
 
 export function rememberedView(userId: number): WorkspaceView {
   try {
@@ -186,7 +154,6 @@ function WorkspaceShell() {
     document.title = viewTitle ? `${viewTitle} · SprintFlow` : 'SprintFlow';
   }, [viewTitle]);
   const [guideOpen, setGuideOpen] = useState(false);
-  const [guideDismissed, setGuideDismissed] = useState(false);
   const [preferenceError, setPreferenceError] = useState('');
   const [selectedProjectId, setSelectedProjectId] = useState<
     number | undefined
@@ -208,8 +175,6 @@ function WorkspaceShell() {
   const [taskRequest, setTaskRequest] = useState(0);
   const [liveUpdatesPaused, setLiveUpdatesPaused] = useState(false);
   const darkMode = theme === 'dark';
-  const accountName = session.user.displayName || session.user.email;
-  const accountInitial = accountName.slice(0, 1).toUpperCase();
   // A removed or inaccessible project falls back to the first available one.
   const activeProject =
     session.projects.find((project) => project.id === selectedProjectId) ??
@@ -217,9 +182,6 @@ function WorkspaceShell() {
   const activeProjectId = activeProject?.id;
   const realtime = useProjectRealtime(
     liveUpdatesPaused ? undefined : activeProjectId,
-  );
-  const liveUpdatesAction = t(
-    liveUpdatesPaused ? 'resumeLiveUpdates' : 'pauseLiveUpdates',
   );
   const preferences = useQuery(preferencesQuery);
   const projectRole = useQuery({
@@ -229,8 +191,6 @@ function WorkspaceShell() {
   const canCreateTask =
     !activeProject?.archivedAt &&
     ['Owner', 'Admin', 'Member'].includes(projectRole.data?.role ?? '');
-  const guideAvailable =
-    !guideDismissed && preferences.data?.onboardingCompleted === false;
 
   useEffect(() => {
     try {
@@ -316,154 +276,52 @@ function WorkspaceShell() {
     projects: session.projects,
     onSelect: setActiveProjectId,
   };
+  const groups = useNavigationGroups(titleKey);
   const nav = (mobile = false) => (
-    <nav aria-label={t(mobile ? 'mobileNavigation' : 'mainNavigation')}>
-      {navigationGroups.map(([label, views]) => (
-        <div
-          key={label}
-          className="nav-group"
-          role="group"
-          aria-label={t(label)}
-        >
-          <p aria-hidden="true">{t(label)}</p>
-          {views.map((key) => (
-            <Link
-              key={key}
-              to={`/${key}`}
-              aria-current={titleKey === key ? 'page' : undefined}
-              className={titleKey === key ? 'active' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              <InterfaceIcon
-                name={key === 'organizations' ? 'projects' : key}
-              />
-              <span>{t(key)}</span>
-            </Link>
-          ))}
-        </div>
-      ))}
-    </nav>
+    <WorkspaceNavigation
+      mobile={mobile}
+      current={titleKey}
+      collapsed={groups.collapsed}
+      onToggle={groups.toggle}
+      onNavigate={() => setMenuOpen(false)}
+    />
   );
   return (
     <div className="workspace-shell" data-theme={theme}>
       <a className="skip-link" href="#workspace-page">
         {t('skipToContent')}
       </a>
-      <header className="workspace-header">
-        <div className="header-main">
-          <Link
-            className="brand brand-home"
-            to="/overview"
-            aria-label="SprintFlow"
-          >
-            <span className="brand-mark">
-              <InterfaceIcon name="tasks" />
-            </span>
-            <strong>SprintFlow</strong>
-          </Link>
-          <button
-            ref={menuButton}
-            className="menu-toggle icon-button"
-            type="button"
-            aria-label={t('openMenu')}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen(true)}
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-          <div className="header-controls">
-            <label className="project-control">
-              <span>{t('project')}</span>
-              <select
-                aria-label={t('project')}
-                value={activeProjectId ?? ''}
-                disabled={!session.projects.length}
-                onChange={(e) => setActiveProjectId(Number(e.target.value))}
-              >
-                <option value="" disabled>
-                  {t('noProjects')}
-                </option>
-                {session.projects.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <CommandCenter
-              projectId={context.activeProjectId}
-              canCreateTask={canCreateTask}
-              onNavigate={navigateSearch}
-              onNewTask={context.requestTask}
-            />
-            <LanguageSelector language={language} onChange={changeLanguage} />
-            {!liveUpdatesPaused && (
-              <PresenceAvatars
-                viewers={realtime.viewers}
-                selfId={session.user.id}
-                status={realtime.status}
-                language={language}
-              />
-            )}
-            {activeProjectId !== undefined && (
-              <button
-                className="theme-toggle"
-                type="button"
-                aria-label={liveUpdatesAction}
-                title={liveUpdatesAction}
-                onClick={() => setLiveUpdatesPaused((paused) => !paused)}
-              >
-                <InterfaceIcon name={liveUpdatesPaused ? 'play' : 'pause'} />
-              </button>
-            )}
-            <button
-              className="theme-toggle"
-              type="button"
-              aria-label={t(darkMode ? 'switchToLight' : 'switchToDark')}
-              onClick={changeTheme}
-            >
-              <InterfaceIcon name={darkMode ? 'sun' : 'moon'} />
-            </button>
-            <NotificationBell
-              onProject={(id) => {
-                setActiveProjectId(id);
-                selectView('tasks');
-              }}
-            />
-            <Link
-              className="account-profile"
-              to="/profile"
-              aria-label={`${session.user.avatarImage ? '' : `${accountInitial} `}${accountName} · ${t('profile')}`}
-            >
-              <span className="avatar">
-                {session.user.avatarImage ? (
-                  <img src={session.user.avatarImage} alt="" />
-                ) : (
-                  accountInitial
-                )}
-              </span>{' '}
-              <span className="account-name">{accountName}</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <WorkspaceHeader
+        user={session.user}
+        projects={session.projects}
+        activeProjectId={activeProjectId}
+        onProject={setActiveProjectId}
+        canCreateTask={canCreateTask}
+        onSearch={navigateSearch}
+        onNewTask={context.requestTask}
+        liveUpdatesPaused={liveUpdatesPaused}
+        onToggleLive={() => setLiveUpdatesPaused((paused) => !paused)}
+        realtime={realtime}
+        language={language}
+        onLanguage={changeLanguage}
+        darkMode={darkMode}
+        onTheme={changeTheme}
+        onNotificationProject={(id) => {
+          setActiveProjectId(id);
+          selectView('tasks');
+        }}
+        onProfile={() => selectView('profile')}
+        onLogout={logout}
+        menuOpen={menuOpen}
+        menuButton={menuButton}
+        onOpenMenu={() => setMenuOpen(true)}
+      />
       <aside className="header-navigation">{nav()}</aside>
       {menuOpen && (
         <MobileMenu
           onClose={() => {
             // Focus moves after the menu has unmounted and restored the page.
-            focusAfterMenu.current = window.matchMedia('(min-width: 1024px)')
+            focusAfterMenu.current = window.matchMedia?.(DESKTOP_NAVIGATION)
               .matches
               ? 'navigation'
               : 'toggle';
@@ -493,17 +351,6 @@ function WorkspaceShell() {
                 <Link to="/profile">{t('setUpMfa')}</Link>
               </section>
             )}
-            {guideAvailable &&
-              !session.user.mfaEnrollmentRequired &&
-              view === 'overview' &&
-              session.projects.length === 0 && (
-                <section className="onboarding-banner">
-                  <p>{t('onboardingPrompt')}</p>
-                  <button type="button" onClick={() => setGuideOpen(true)}>
-                    {t('showIntroduction')}
-                  </button>
-                </section>
-              )}
             <Outlet context={context} />
           </main>
         </EditorProjectContext>
@@ -512,74 +359,10 @@ function WorkspaceShell() {
         <Onboarding
           onClose={() => {
             setGuideOpen(false);
-            setGuideDismissed(true);
           }}
           onNavigate={selectView}
         />
       )}
-    </div>
-  );
-}
-
-function MobileMenu({
-  children,
-  onClose,
-}: {
-  children: ReactNode;
-  onClose: () => void;
-}) {
-  const t = useT(appText);
-  const ref = useRef<HTMLDivElement>(null);
-  useModalFocus(onClose, ref);
-  useEffect(() => {
-    // Let the focus on the close button settle before scrolling the menu.
-    const frame = requestAnimationFrame(() => {
-      const navigation = ref.current?.querySelector('nav');
-      const current = navigation?.querySelector('[aria-current="page"]');
-      if (!navigation || !current) return;
-      const overflow =
-        current.getBoundingClientRect().bottom -
-        navigation.getBoundingClientRect().bottom;
-      if (overflow > 0) navigation.scrollTop += overflow + 16;
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
-  useEffect(() => {
-    const resize = () => {
-      if (window.innerWidth >= 1024) onClose();
-    };
-    window.addEventListener('resize', resize);
-    return () => window.removeEventListener('resize', resize);
-  }, [onClose]);
-  return (
-    <div
-      role="presentation"
-      className="mobile-menu-backdrop"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        id="mobile-menu"
-        className="mobile-menu"
-        ref={ref}
-        role="dialog"
-        aria-modal="true"
-        aria-label={t('navigation')}
-      >
-        <header>
-          <strong>SprintFlow</strong>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={t('closeMenu')}
-            onClick={onClose}
-          >
-            ✕
-          </button>
-        </header>
-        {children}
-      </div>
     </div>
   );
 }

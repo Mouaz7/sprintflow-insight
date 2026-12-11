@@ -24,7 +24,7 @@
 }
 .roadmap-panel {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: var(--card-space);
   background: var(--surface);
   min-width: 0;
@@ -47,7 +47,7 @@
   width: 100%;
   min-width: 960px;
   fill: var(--text);
-  font-size: 13px;
+  font-size: var(--text-meta);
 }
 .roadmap-grid {
   stroke: var(--line);
@@ -103,7 +103,7 @@
   color: var(--muted);
 }
 .roadmap-statistics dd {
-  font-size: 24px;
+  font-size: var(--text-display);
   margin: 8px 0;
   font-weight: 600;
 }
@@ -111,7 +111,7 @@
   background: var(--danger-soft);
   color: var(--danger-text);
   padding: var(--card-space);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .roadmap-dependencies {
   list-style: none;
@@ -150,7 +150,7 @@
   display: grid;
   gap: 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 12px;
   min-width: 0;
 }

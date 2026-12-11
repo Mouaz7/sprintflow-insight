@@ -194,7 +194,9 @@ export function Templates({
                   className="danger-action"
                   disabled={remove.isPending}
                   onClick={async () => {
-                    if (await confirm(t('deleteTemplateConfirmation')))
+                    if (
+                      await confirm(t('deleteTemplateConfirmation'), 'delete')
+                    )
                       remove.mutate({
                         path: `/templates/${template.id}`,
                         method: 'DELETE',

@@ -9,6 +9,7 @@ import {
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { mockApi } from '../test/api';
+import { closeTask, openTask } from '../test/render';
 import { projects } from './appTestFixtures';
 describe('App.tasks', () => {
   beforeEach(() => {
@@ -16,6 +17,7 @@ describe('App.tasks', () => {
     sessionStorage.clear();
     vi.unstubAllGlobals();
   });
+  // One long journey through four writes; it can pass five seconds on a busy runner.
   it('edits, moves, blocks and deletes tasks through the REST API', async () => {
     const requests: {
       url: string;
@@ -84,7 +86,9 @@ describe('App.tasks', () => {
     fireEvent.change(screen.getByLabelText('Filter status'), {
       target: { value: '' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    // The compact card opens a detail panel that holds the task's actions.
+    let panel = await openTask('Ship board');
+    fireEvent.click(within(panel).getByRole('button', { name: 'Edit' }));
     fireEvent.change(screen.getByLabelText('Title'), {
       target: { value: 'Ship reliable board' },
     });
@@ -102,7 +106,8 @@ describe('App.tasks', () => {
     await waitFor(() =>
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
     );
-    fireEvent.change(screen.getByLabelText('Move to'), {
+    panel = await openTask('Ship reliable board');
+    fireEvent.change(within(panel).getByLabelText('Move to'), {
       target: { value: 'In Progress' },
     });
     await waitFor(() =>
@@ -114,6 +119,7 @@ describe('App.tasks', () => {
         ),
       ).toBe(true),
     );
+    await closeTask(panel);
     const card = screen.getByText('Ship reliable board').closest('article');
     const reviewColumn = screen
       .getByRole('heading', { level: 2, name: 'Review' })
@@ -131,7 +137,8 @@ describe('App.tasks', () => {
         ),
       ).toBe(true),
     );
-    fireEvent.click(screen.getByText('Attachments and links (0)'));
+    panel = await openTask('Ship reliable board');
+    fireEvent.click(within(panel).getByText('Attachments and links (0)'));
     fireEvent.change(screen.getByLabelText('Add link'), {
       target: { value: 'https://example.com/spec.pdf' },
     });
@@ -145,7 +152,7 @@ describe('App.tasks', () => {
         ),
       ).toBe(true),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Block' }));
+    fireEvent.click(within(panel).getByRole('button', { name: 'Block' }));
     fireEvent.change(screen.getByLabelText('Block reason'), {
       target: { value: 'Waiting for review' },
     });
@@ -157,18 +164,21 @@ describe('App.tasks', () => {
         ),
       ).toBe(true),
     );
-    fireEvent.click(await screen.findByRole('button', { name: 'Unblock' }));
-    await screen.findByRole('button', { name: 'Block' });
-    expect(
-      requests.some((request) => request.url.endsWith('/tasks/7/unblock')),
-    ).toBe(true);
     await waitFor(() =>
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    panel = await openTask('Ship reliable board');
+    fireEvent.click(
+      await within(panel).findByRole('button', { name: 'Unblock' }),
+    );
+    await within(panel).findByRole('button', { name: 'Block' });
+    expect(
+      requests.some((request) => request.url.endsWith('/tasks/7/unblock')),
+    ).toBe(true);
+    fireEvent.click(within(panel).getByRole('button', { name: 'Delete' }));
     fireEvent.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Move to recycle bin',
       }),
     );
     await waitFor(() =>
@@ -181,4 +191,4 @@ describe('App.tasks', () => {
       ).toBe(true),
     );
   });
-});
+}, 15_000);

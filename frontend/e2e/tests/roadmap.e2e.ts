@@ -1,7 +1,13 @@
 import type { Locator } from '@playwright/test';
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test, openView } from '../support/fixtures.ts';
+import {
+  expect,
+  test,
+  openView,
+  chooseAccountItem,
+  moveTask,
+} from '../support/fixtures.ts';
 
 async function choose(dialog: Locator, name: string, id: number) {
   await dialog
@@ -120,7 +126,7 @@ test('plans epics, rejects dependency cycles and updates blocked work and PERT i
   await cycle.getByRole('button', { name: 'Close panel' }).click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Confirm', exact: true })
+    .getByRole('button', { name: 'Discard changes', exact: true })
     .click();
   for (const task of [first, last]) {
     await page
@@ -164,7 +170,7 @@ test('plans epics, rejects dependency cycles and updates blocked work and PERT i
     .click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Confirm', exact: true })
+    .getByRole('button', { name: 'Remove', exact: true })
     .click();
   await expect(
     page.getByText('1 of 2 remaining tasks estimated', { exact: true }),
@@ -199,7 +205,7 @@ test('plans epics, rejects dependency cycles and updates blocked work and PERT i
   const blocker = page
     .locator('.task-board article')
     .filter({ hasText: first.key });
-  await blocker.getByRole('combobox', { name: 'Move to' }).selectOption('Done');
+  await moveTask(blocker, 'Done');
   await expect(waiting.getByText('WAITING ON DEPENDENCIES')).toHaveCount(0);
   await openView(page, 'Roadmap');
   await page.getByLabel('Focus on an epic').selectOption(String(platform.id));
@@ -207,10 +213,8 @@ test('plans epics, rejects dependency cycles and updates blocked work and PERT i
     'value',
     '1',
   );
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-  await page
-    .getByRole('combobox', { name: 'Language', exact: true })
-    .selectOption('SV');
+  await chooseAccountItem(page, 'Switch to dark mode');
+  await chooseAccountItem(page, 'Svenska');
   await expect(
     page.getByRole('heading', { name: 'Färdplan', exact: true }),
   ).toBeVisible();

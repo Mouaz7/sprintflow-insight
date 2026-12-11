@@ -49,7 +49,7 @@ export function ProjectsView({
   async function remove(item: Project) {
     if (
       removing ||
-      !(await confirm(t('confirmMoveToTrash', { name: item.name })))
+      !(await confirm(t('confirmMoveToTrash', { name: item.name }), 'trash'))
     )
       return;
     setRemoving(item.id);
@@ -94,7 +94,7 @@ export function ProjectsView({
         }
       />
       <Notice error={error} />
-      <div className="collection-actions">
+      <div className="collection-actions segmented">
         <button
           type="button"
           aria-pressed={!showArchived}
@@ -128,7 +128,7 @@ export function ProjectsView({
             }
             key={item.id}
           >
-            <span className="project-index">
+            <span className="project-index" aria-hidden="true">
               {String(index + 1).padStart(2, '0')}
             </span>
             <div className="project-row-main">

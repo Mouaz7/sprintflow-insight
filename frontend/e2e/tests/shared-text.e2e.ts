@@ -1,6 +1,6 @@
 import { expectAccessible } from '../support/a11y.ts';
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
-import { expect, isoDate, test } from '../support/fixtures.ts';
+import { expect, isoDate, test, taskAction } from '../support/fixtures.ts';
 
 test('converges in two browsers after delayed edits and a broken connection', async ({
   account,
@@ -59,11 +59,12 @@ test('converges in two browsers after delayed edits and a broken connection', as
     });
     await Promise.all([page.goto('/tasks'), peer.goto('/tasks')]);
     const openDescription = async (target: typeof page) =>
-      target
-        .locator('.task-board article')
-        .filter({ hasText: 'Shared task text' })
-        .getByRole('button', { name: 'Co-edit description' })
-        .click();
+      taskAction(
+        target
+          .locator('.task-board article')
+          .filter({ hasText: 'Shared task text' }),
+        'Co-edit description',
+      );
     await openDescription(page);
     await page.getByRole('button', { name: 'Start co-editing' }).click();
     await openDescription(peer);

@@ -3,7 +3,7 @@
   padding: var(--card-space);
   margin-bottom: 0;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--surface-raised);
 }
 .overview-grid {
@@ -16,11 +16,32 @@
   overflow-wrap: anywhere;
   padding: var(--card-space);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--surface-shadow);
 }
-.overview-grid article > div {
+.overview-grid article {
+  position: relative;
+}
+.stat-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.stat-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.stat-link:focus-visible {
+  outline: none;
+}
+.overview-grid article:has(.stat-link:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+.stat-link > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -33,7 +54,7 @@
   flex: 0 0 32px;
   height: 32px;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--accent-text);
   background: var(--accent-soft);
 }
@@ -47,7 +68,7 @@
 }
 .overview-grid small {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
 }
 .dashboard-layout {
   display: grid;
@@ -69,7 +90,7 @@
 .dashboard-task-list {
   display: grid;
 }
-.dashboard-task-list > button {
+.dashboard-task-list > :is(a, button) {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -81,7 +102,7 @@
   background: transparent;
   text-align: left;
 }
-.dashboard-task-list > button > span:nth-child(2) {
+.dashboard-task-list > :is(a, button) > span:nth-child(2) {
   display: grid;
   flex: 1;
   min-width: 0;
@@ -94,7 +115,7 @@
 }
 .dashboard-task-list small {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
   overflow-wrap: anywhere;
 }
 .task-state-dot {
@@ -130,12 +151,12 @@
   border-top: 1px solid var(--line);
 }
 .sprint-summary-foot strong {
-  font-size: 20px;
+  font-size: var(--text-title);
 }
 .sprint-summary-foot small,
 .sprint-summary-foot > span {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
   font-weight: 400;
 }
 .dashboard-activity {
@@ -174,4 +195,60 @@
   margin-top: 9px;
   border-radius: 50%;
   background: var(--muted);
+}
+
+.getting-started {
+  display: grid;
+  gap: 12px;
+  margin-bottom: var(--space-section);
+}
+.getting-started .section-heading {
+  margin-bottom: 0;
+}
+.getting-started .quiet-state {
+  padding-block: 4px 0;
+}
+.getting-started progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--accent);
+}
+.getting-started-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.getting-started-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--control-height);
+}
+.getting-started-mark {
+  display: grid;
+  flex: 0 0 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid var(--input-line);
+  border-radius: 50%;
+}
+.is-done .getting-started-mark {
+  border-color: var(--success-text);
+  color: var(--surface);
+  background: var(--success-text);
+}
+.getting-started-label {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.is-done .getting-started-label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.getting-started-label small {
+  color: var(--muted);
+  font-size: var(--text-small);
 }

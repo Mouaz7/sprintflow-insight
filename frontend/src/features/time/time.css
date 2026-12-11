@@ -7,14 +7,14 @@
   min-width: 0;
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--surface);
   align-content: start;
   overflow-wrap: anywhere;
 }
 .time-hint {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 .time-actions {
   display: flex;
@@ -33,7 +33,7 @@
 }
 .time-stats dt {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
 }
 .time-stats dd {
   margin: 6px 0 0;
@@ -99,7 +99,7 @@
   align-content: start;
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   min-width: 0;
 }
 .time-members .time-overbooked {

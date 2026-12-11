@@ -1,0 +1,374 @@
+/* Shared building blocks: buttons, fields, toasts, menus, tabs and avatars. */
+.interface-icon {
+  flex: none;
+}
+.button-small {
+  min-height: var(--compact-control-height);
+  padding: 5px 10px;
+  font-size: var(--text-meta);
+}
+.is-busy {
+  cursor: progress;
+}
+
+/* Fields: the error sits under the control it belongs to. */
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.field-label {
+  display: block;
+  color: var(--text);
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+.field-required {
+  color: var(--danger-text);
+}
+.field-hint {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+}
+.field-error {
+  display: flex;
+  gap: 6px;
+  color: var(--danger-text);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.field-error::before {
+  content: '!';
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  place-items: center;
+  margin-top: 2px;
+  border-radius: var(--radius-pill);
+  color: var(--on-danger);
+  background: var(--danger);
+  font-size: 11px;
+  font-weight: 800;
+}
+.field-invalid :is(input, select, textarea) {
+  border-color: var(--danger-text);
+}
+
+/* Toasts: bottom corner, never covering the main action on phones. */
+.toast-region {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-end: 16px;
+  z-index: var(--z-toast);
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.toast-region > div {
+  display: grid;
+  gap: 8px;
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--success-text);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow-popover);
+  pointer-events: auto;
+  animation: toast-in var(--motion-base) ease-out;
+}
+.toast > .interface-icon {
+  margin-top: 1px;
+  color: var(--success-text);
+}
+.toast p {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.toast-error {
+  border-inline-start-color: var(--danger-text);
+}
+.toast-error > .interface-icon {
+  color: var(--danger-text);
+}
+.toast-info {
+  border-inline-start-color: var(--chart);
+}
+.toast-info > .interface-icon {
+  color: var(--chart);
+}
+.toast-dismiss {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  background: transparent;
+}
+.toast-dismiss:hover {
+  color: var(--text);
+  background: var(--surface-raised);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Menu button */
+.menu {
+  position: relative;
+  display: inline-flex;
+}
+.menu-popup {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  z-index: var(--z-popover);
+  display: grid;
+  min-width: 220px;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow-popover);
+}
+.menu-end {
+  inset-inline-end: 0;
+}
+.menu-start {
+  inset-inline-start: 0;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--control-height);
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  background: transparent;
+  font-size: var(--text-body);
+  text-align: start;
+}
+.menu-item:is(:hover, :focus-visible) {
+  background: var(--surface-raised);
+}
+.menu-item:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+.menu-item:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.menu-item.danger {
+  color: var(--danger-text);
+}
+.menu-item-icon {
+  display: inline-grid;
+  width: 16px;
+  flex: none;
+  place-items: center;
+  color: var(--muted);
+}
+.menu-item[aria-checked='true'] .menu-item-icon {
+  color: var(--accent-text);
+}
+.menu-item-text {
+  display: grid;
+  gap: 2px;
+}
+.menu-item-text small {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--line);
+}
+.menu-heading {
+  padding: 8px 10px 4px;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tabs */
+.tab-list {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-height);
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  background: transparent;
+  font-size: var(--text-body);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+.tab:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+.tab-badge {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  background: var(--surface-raised);
+  font-size: var(--text-small);
+  text-align: center;
+}
+.tab-panel {
+  padding-top: var(--space-section);
+}
+.tab-panel:focus-visible {
+  outline-offset: var(--focus-offset);
+}
+
+/* Avatars and badges */
+.ui-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  color: var(--on-accent);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.ui-avatar-sm {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+.ui-avatar-md {
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-small);
+}
+.ui-avatar-color-1 {
+  background: var(--chart-1);
+}
+.ui-avatar-color-2 {
+  background: var(--chart-2);
+}
+.ui-avatar-color-3 {
+  background: var(--chart-3);
+}
+.ui-avatar-color-4 {
+  background: var(--chart-4);
+}
+.ui-avatar-color-5 {
+  background: var(--chart-5);
+}
+[data-theme='dark'] .ui-avatar {
+  color: var(--canvas);
+}
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.person-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.badge-accent {
+  border-color: transparent;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.badge-success {
+  border-color: transparent;
+  color: var(--success-text);
+  background: var(--success-soft);
+}
+.badge-danger {
+  border-color: var(--danger-line);
+  color: var(--danger-text);
+  background: var(--danger-soft);
+}
+
+/* Loading lines shimmer gently; reduced motion turns it off. The first frame
+   is plain, so screenshots with animations disabled match a static line. */
+.skeleton-line {
+  background: linear-gradient(
+      90deg,
+      transparent 33%,
+      color-mix(in srgb, var(--surface) 60%, transparent) 50%,
+      transparent 67%
+    )
+    var(--surface-raised);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  to {
+    background-position: 0% 0;
+  }
+}
+/* Two or more pressed-state buttons shown as one control. */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+.segmented > button {
+  min-height: var(--compact-control-height);
+  padding: 4px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented > button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+}

@@ -80,7 +80,12 @@ export function MemberManager({
     }
   }
   async function remove(member: ProjectMember) {
-    if (!(await confirm(t('confirmRemoveMember', { email: member.email }))))
+    if (
+      !(await confirm(
+        t('confirmRemoveMember', { email: member.email }),
+        'remove',
+      ))
+    )
       return;
     try {
       await api<unknown>(
@@ -95,7 +100,13 @@ export function MemberManager({
     }
   }
   async function transfer(member: ProjectMember) {
-    if (!(await confirm(t('confirmTransfer', { email: member.email })))) return;
+    if (
+      !(await confirm(
+        t('confirmTransfer', { email: member.email }),
+        'continue',
+      ))
+    )
+      return;
     try {
       await api<Project>(`/projects/${activeProject.id}/owner`, {
         method: 'PUT',

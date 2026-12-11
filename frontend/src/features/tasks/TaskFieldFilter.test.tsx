@@ -50,6 +50,8 @@ it('filters through server matches, hides unfiltered cards for incomplete criter
     },
   );
   await screen.findByText('Task 2');
+  // Filter options stay folded away until opened.
+  fireEvent.click(screen.getByText('Filters and export'));
   fireEvent.change(
     await screen.findByRole('combobox', { name: /^Custom field$/ }),
     { target: { value: '8' } },

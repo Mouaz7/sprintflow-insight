@@ -1,5 +1,13 @@
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, isoDate, openView, test } from '../support/fixtures.ts';
+import {
+  expect,
+  isoDate,
+  openView,
+  test,
+  chooseAccountItem,
+  moveTask,
+  boardColumn,
+} from '../support/fixtures.ts';
 
 interface Project {
   id: number;
@@ -140,9 +148,9 @@ test('creates a project, sprint, story and task, then plans the story into the s
     sprintId,
   );
 
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await chooseAccountItem(page, 'Switch to dark mode');
   await expectAccessible(page, 'backlog-dark');
-  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await chooseAccountItem(page, 'Switch to light mode');
 });
 
 test('keeps Swedish overview cards within their columns on a phone', async ({
@@ -220,11 +228,14 @@ test('finds, combines and clears board filters on a phone', async ({
     .locator('.task-board > section')
     .filter({ has: toDo })
     .dispatchEvent('drop');
-  const moveTo = calendarCard.getByRole('combobox', { name: 'Flytta till' });
-  await expect(moveTo).toHaveValue('To Do');
-  await moveTo.selectOption('Review');
+  await expect(
+    boardColumn(page, 'Att göra').locator('article', { has: calendarTask }),
+  ).toBeVisible();
+  await moveTask(calendarCard, 'Review');
   await expect(toDo).toBeHidden();
-  await expect(moveTo).toHaveValue('Review');
+  await expect(
+    boardColumn(page, 'Granskning').locator('article', { has: calendarTask }),
+  ).toBeVisible();
 
   await search.fill('släpp');
   await expect(page.getByText('Visar 1 av 2 uppgifter')).toBeVisible();

@@ -12,14 +12,41 @@ import { useLanguage, useT } from '../i18n/LanguageProvider';
 import { useTheme } from '../theme/ThemeProvider';
 import { uiText } from './i18n';
 import { localizeMessage } from '../i18n/messages';
-import { PageGuide } from './Guidance';
+import { PageGuide } from './PageGuide';
+import { CloseButton } from './Button';
 
 export const EditorProjectContext = createContext<
   Pick<Project, 'id' | 'name'> | undefined
 >(undefined);
 
-const ConfirmContext = createContext<(message: string) => Promise<boolean>>(
-  async (message) => window.confirm(message),
+/**
+ * What a confirmation is for. It sets the dialog title and the button text,
+ * and only destructive intents get a red button.
+ */
+export type ConfirmIntent =
+  | 'continue'
+  | 'discard'
+  | 'delete'
+  | 'remove'
+  | 'revoke'
+  | 'trash'
+  | 'disconnect'
+  | 'stop';
+
+const destructive: ReadonlySet<ConfirmIntent> = new Set([
+  'discard',
+  'delete',
+  'remove',
+  'revoke',
+  'trash',
+  'disconnect',
+  'stop',
+]);
+
+type Confirm = (message: string, intent?: ConfirmIntent) => Promise<boolean>;
+
+const ConfirmContext = createContext<Confirm>(async (message) =>
+  window.confirm(message),
 );
 export const useConfirm = () => useContext(ConfirmContext);
 
@@ -110,13 +137,14 @@ export function useModalFocus(
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<{
     message: string;
+    intent: ConfirmIntent;
     resolve: (value: boolean) => void;
   }>();
   const pending = useRef<typeof request>(undefined);
-  const confirm = (message: string) =>
+  const confirm: Confirm = (message, intent = 'continue') =>
     new Promise<boolean>((resolve) => {
       pending.current?.resolve(false);
-      const next = { message, resolve };
+      const next = { message, intent, resolve };
       pending.current = next;
       setRequest(next);
     });
@@ -134,16 +162,43 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   return (
     <ConfirmContext.Provider value={confirm}>
       {children}
-      {request && <Confirmation message={request.message} onFinish={finish} />}
+      {request && (
+        <Confirmation
+          message={request.message}
+          intent={request.intent}
+          onFinish={finish}
+        />
+      )}
     </ConfirmContext.Provider>
   );
 }
 
+type ConfirmCopyKey =
+  | 'confirmTitle'
+  | 'continueAction'
+  | `${Exclude<ConfirmIntent, 'continue'>}${'Title' | 'Action'}`;
+
+const confirmCopy: Record<
+  ConfirmIntent,
+  { title: ConfirmCopyKey; action: ConfirmCopyKey }
+> = {
+  continue: { title: 'confirmTitle', action: 'continueAction' },
+  discard: { title: 'discardTitle', action: 'discardAction' },
+  delete: { title: 'deleteTitle', action: 'deleteAction' },
+  remove: { title: 'removeTitle', action: 'removeAction' },
+  revoke: { title: 'revokeTitle', action: 'revokeAction' },
+  trash: { title: 'trashTitle', action: 'trashAction' },
+  disconnect: { title: 'disconnectTitle', action: 'disconnectAction' },
+  stop: { title: 'stopTitle', action: 'stopAction' },
+};
+
 function Confirmation({
   message,
+  intent,
   onFinish,
 }: {
   message: string;
+  intent: ConfirmIntent;
   onFinish: (value: boolean) => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -171,7 +226,7 @@ function Confirmation({
         tabIndex={-1}
       >
         <span className="eyebrow">{t('confirmation')}</span>
-        <h2 id={titleId}>{t('confirmTitle')}</h2>
+        <h2 id={titleId}>{t(confirmCopy[intent].title)}</h2>
         <p id={descriptionId}>{message}</p>
         <div className="form-actions">
           <button
@@ -183,10 +238,12 @@ function Confirmation({
           </button>
           <button
             type="button"
-            className="danger-button"
+            className={
+              destructive.has(intent) ? 'danger-button' : 'primary-action'
+            }
             onClick={() => onFinish(true)}
           >
-            {t('confirm')}
+            {t(confirmCopy[intent].action)}
           </button>
         </div>
       </div>
@@ -227,12 +284,50 @@ export function Drawer({
     if (busy || closing.current) return;
     closing.current = true;
     try {
-      if (!dirty || (await confirm(t('discardChanges')))) onClose();
+      if (!dirty || (await confirm(t('discardChanges'), 'discard'))) onClose();
     } finally {
       closing.current = false;
     }
   }
   useModalFocus(close, root);
+  // Saving disables the control that started it, which drops focus to the
+  // page; keep it in the panel so Escape and Tab still work, then restore it.
+  const lastFocus = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== node) return;
+    const previous = lastFocus.current;
+    if (
+      !busy &&
+      previous?.isConnected &&
+      node.contains(previous) &&
+      !previous.matches(':disabled')
+    )
+      previous.focus();
+    else if (active !== node) node.focus();
+  }, [busy]);
+  // A control that removes itself, such as a dismissed notice, also drops
+  // focus to the page.
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    let frame = 0;
+    const recover = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const active = document.activeElement;
+        if (node.isConnected && (!active || active === document.body))
+          node.focus();
+      });
+    };
+    node.addEventListener('focusout', recover);
+    return () => {
+      cancelAnimationFrame(frame);
+      node.removeEventListener('focusout', recover);
+    };
+  }, []);
   return (
     <div
       role="presentation"
@@ -244,6 +339,10 @@ export function Drawer({
       <div
         ref={root}
         className="editor-drawer"
+        onFocus={(event) => {
+          if (event.target !== event.currentTarget)
+            lastFocus.current = event.target;
+        }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -255,15 +354,11 @@ export function Drawer({
             <span className="eyebrow">{t('workspaceEditor')}</span>
             <h2 id={titleId}>{title}</h2>
           </div>
-          <button
-            className="icon-button"
-            type="button"
-            aria-label={t('closePanel')}
+          <CloseButton
+            label={t('closePanel')}
             disabled={busy}
             onClick={close}
-          >
-            ✕
-          </button>
+          />
         </header>
         <div className="drawer-body">
           {projectSelection ? (

@@ -198,7 +198,8 @@ export default function ApiTokenSettings() {
               className="danger-action"
               disabled={revoke.isPending}
               onClick={async () => {
-                if (await confirm(t('confirm'))) revoke.mutate(token.id);
+                if (await confirm(t('confirm'), 'revoke'))
+                  revoke.mutate(token.id);
               }}
             >
               {t('revoke')}

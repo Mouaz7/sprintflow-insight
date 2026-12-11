@@ -1,6 +1,6 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test } from '../support/fixtures.ts';
+import { expect, test, openTaskPanel } from '../support/fixtures.ts';
 
 test('links signed GitHub events to the task board and records status changes', async ({
   account,
@@ -91,14 +91,15 @@ test('links signed GitHub events to the task board and records status changes', 
   const card = page
     .getByRole('article')
     .filter({ hasText: 'Publish the sample' });
-  await card.getByText('GitHub links', { exact: true }).click();
+  const panel = await openTaskPanel(card);
+  await panel.getByText('GitHub links', { exact: true }).click();
   await expect(
-    card.getByRole('link', { name: /#17 Implement/ }),
+    panel.getByRole('link', { name: /#17 Implement/ }),
   ).toHaveAttribute('href', 'https://github.com/owner/repo/pull/17');
   await expect(
-    card.getByRole('link', { name: /abcdef0 Finish/ }),
+    panel.getByRole('link', { name: /abcdef0 Finish/ }),
   ).toHaveAttribute('href', `https://github.com/owner/repo/commit/${hash}`);
-  await expect(card.getByText(/Merged/)).toBeVisible();
+  await expect(panel.getByText(/Merged/)).toBeVisible();
   await expectAccessible(page, 'github-linked-task');
 
   await page.goto('/automation');

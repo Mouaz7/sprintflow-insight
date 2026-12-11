@@ -98,10 +98,10 @@ function ValuesEditor({
     [error, setError] = useState('');
   const dirty = comparable(draft) !== comparable(valuesOf(baseline));
   async function cancel() {
-    if (!dirty || (await confirm(ui('discardChanges')))) onClose();
+    if (!dirty || (await confirm(ui('discardChanges'), 'discard'))) onClose();
   }
   async function reloadValues() {
-    if (dirty && !(await confirm(ui('discardChanges')))) return;
+    if (dirty && !(await confirm(ui('discardChanges'), 'discard'))) return;
     const next = await reload();
     if (next) {
       setBaseline(next);

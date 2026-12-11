@@ -97,6 +97,59 @@ export async function openView(page: Page, name: string): Promise<void> {
   ).toBeVisible();
 }
 
+/** Opens the header's account menu and picks an entry, e.g. a theme or language. */
+export async function chooseAccountItem(
+  page: Page,
+  name: string,
+): Promise<void> {
+  await page.getByRole('button', { name: /(account menu|kontomeny)$/ }).click();
+  const menu = page.getByRole('menu');
+  await menu
+    .getByRole('menuitem', { name, exact: true })
+    .or(menu.getByRole('menuitemradio', { name, exact: true }))
+    .click();
+  await expect(menu).toBeHidden();
+}
+
+/** Opens the detail panel of a board card; the panel is named after the task. */
+export async function openTaskPanel(card: Locator): Promise<Locator> {
+  const title = await card.locator('.task-card-open strong').innerText();
+  await card.locator('.task-card-open').click();
+  const panel = card.page().getByRole('dialog', { name: title, exact: true });
+  await expect(panel).toBeVisible();
+  return panel;
+}
+
+/** Clicks an action in a card's panel, such as Comments, that opens its own panel. */
+export async function taskAction(card: Locator, name: string): Promise<void> {
+  const panel = await openTaskPanel(card);
+  await panel.getByRole('button', { name, exact: true }).click();
+}
+
+/** Closes an open task panel with Escape. */
+export async function closeTaskPanel(panel: Locator): Promise<void> {
+  await panel.page().keyboard.press('Escape');
+  await expect(panel).toHaveCount(0);
+}
+
+/** Moves a card to another column through its panel's status field. */
+export async function moveTask(card: Locator, status: string): Promise<void> {
+  const panel = await openTaskPanel(card);
+  const field = panel.getByRole('combobox', {
+    name: /^(Move to|Flytta till)$/,
+  });
+  await field.selectOption(status);
+  await expect(field).toHaveValue(status);
+  await closeTaskPanel(panel);
+}
+
+/** The board column with this heading. */
+export function boardColumn(page: Page, name: string): Locator {
+  return page.locator('.task-board > section').filter({
+    has: page.getByRole('heading', { level: 2, name, exact: true }),
+  });
+}
+
 export function isoDate(offsetDays: number): string {
   return new Date(Date.now() + offsetDays * 86_400_000)
     .toISOString()

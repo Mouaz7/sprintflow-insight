@@ -105,7 +105,7 @@ export function SavedFilters({
     const item = items.find((value) => value.id === selectedValue);
     if (
       item &&
-      (await confirm(t('confirmDeleteFilter'))) &&
+      (await confirm(t('confirmDeleteFilter'), 'delete')) &&
       (await persist(items.filter((value) => value.id !== item.id)))
     )
       setSelected('');

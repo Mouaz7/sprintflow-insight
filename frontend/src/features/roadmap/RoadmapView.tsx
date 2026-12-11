@@ -70,7 +70,7 @@ function ProjectRoadmap({ project }: { project: Project }) {
   const selectedId = selected?.epic.id;
   const forecast = selected?.forecast ?? data.project;
   async function remove(action: RoadmapAction, message?: string) {
-    if (message && !(await confirm(message))) return;
+    if (message && !(await confirm(message, 'remove'))) return;
     try {
       await actions.mutateAsync(action);
     } catch {

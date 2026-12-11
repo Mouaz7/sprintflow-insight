@@ -17,18 +17,20 @@
 | Sparade filter | Personliga filter per projekt, Mina uppgifter/Blockerat, spara/byt namn/radera |
 | Retrospektiv | Det gick bra/Att förbättra/Nästa steg, redigering och moderering per sprint |
 | Tillgänglighet | Namngivna kontroller, tangentbord, fokus, 44 px kontroller, befintligt stöd för minskad rörelse och temakontroller; ett `<main>`, skip-länk, fokus på sidrubriken vid sidbyte och axe-tester (mål WCAG 2.2 AA) |
-| Introduktion | Valfri guide, sparat slutförande och möjlighet att öppna den igen från profilen |
+| Introduktion | Checklistan Kom igång på Översikt (projekt, uppgift, kollega, sprint) bockar av sig själv från riktiga data och kan döljas; guiden kan öppnas igen från profilen |
 | Delade rapporter | Ögonblicksbild, bekräftelse före delning, sju dagars giltighet, återkallelse och utskrift |
 
 ## Var hittar jag funktionerna?
 
-- **Uppgifter:** öppna Etiketter och checklista, eller Kommentarer på ett uppgiftskort.
-- **Toppmenyn:** notisklockan visar dina personliga notiser.
+- **Uppgifter:** korten visar nyckel, titel, ansvarig, poäng, förfallodatum och etiketter. Klicka på ett kort, eller tryck Enter, för att öppna uppgiftens panel med status, redigering, kommentarer, blockering, etiketter och checklista, bilagor och GitHub-länkar. Dra ett kort till en annan kolumn, eller flytta det med Alt+vänsterpil och Alt+högerpil; flytten läses upp för skärmläsare. Aktiva filter visas som knappar ovanför tavlan, och ett klick tar bort filtret.
+- **Toppmenyn:** notisklockan visar dina personliga notiser. Kontomenyn (ditt namn längst till höger) samlar profil, språk, ljust eller mörkt tema och utloggning.
+- **Sidomenyn:** klicka på en grupprubrik, till exempel Insikter, för att fälla ihop eller öppna gruppen. Valet sparas i webbläsaren, och gruppen med sidan du står på öppnas alltid.
 - **Projekt:** välj en mall vid skapande, eller öppna Arkiverade projekt.
 - **Papperskorg:** återställ ett objekt, eller välj permanent radering efter bekräftelse.
 - **Kalender/Retrospektiv:** välj ett projekt och, för retrospektivet, en sprint.
 - **Mätvärden:** skapa eller återkalla en delbar rapportlänk.
 - **Profil → Inställningar:** språk, tema, notiser och introduktion.
+- **Översikt:** klicka på ett nyckeltal för att öppna vyn bakom siffran, eller på en uppgift för att öppna dess panel på tavlan. En del som inte laddar har en knapp för att försöka igen.
 
 Den aktuella vyn sparas per konto och webbläsarflik och återställs när sidan laddas om. Aktivt projekt sparas också. Okända sparade vyer öppnar Översikt.
 
@@ -49,6 +51,16 @@ Rapporten innehåller projektets namn, beskrivning och sammanställda mätvärde
 ## Gmail och Google
 
 Se [kontoguiden](account-services.md) för hur Gmail SMTP och Google-inloggning konfigureras. Automatiska tester använder en simulerad mejltjänst och skickar inga riktiga mejl.
+
+## Inaktiv session och sparade utkast
+
+Sessionen tar slut efter 30 minuter utan aktivitet. Tiden läses från `server.servlet.session.timeout`, eller `spring.session.timeout` om den är satt. Bara det du själv gör räknas som aktivitet: att spara, ändra eller läsa något strax efter att du har använt tangentbord, mus eller pekskärm. Bakgrundsuppdateringar som aviseringar och tavlans automatiska omladdning håller inte en lämnad flik inloggad.
+
+Två minuter innan sessionen tar slut visas dialogen **Är du kvar?** med kvarvarande tid samt knapparna **Fortsätt vara inloggad** och **Logga ut**. Escape väljer att fortsätta. Om du skriver i ett formulär utan att spara förlängs sessionen automatiskt, så då visas ingen dialog. Ett API-anrop efter gränsen svarar `401 SESSION_EXPIRED`, och appen visar inloggningen med en förklaring.
+
+Det du skriver i uppgiftseditorn sparas i flikens `sessionStorage` tills du sparar eller stänger editorn. Efter omladdning eller ny inloggning i samma flik öppnas **Ny uppgift**, eller samma uppgift, med utkastet och knappen **Kasta utkastet**. Ett utkast till en uppgift som någon annan har ändrat sedan dess kastas, så att det inte skriver över deras ändring. Utkastet lämnar aldrig fliken och försvinner när fliken stängs.
+
+`GET /api/auth/session` visar gränsen och återstående sekunder utan att förlänga sessionen. `POST /api/auth/session/extend` förlänger den.
 
 ## Databasavbrott
 
@@ -81,7 +93,7 @@ Tryck **Ctrl+K** (**⌘K** på Mac) eller **/**, eller klicka på **Sök** i sid
 - **Sökningen** förstår svenska och engelska böjningar ("inloggning" hittar "Inloggningen", "redirect" hittar "redirected"), räcker med början av ett ord och tål små stavfel i titlar. De ord som matchade markeras. Bästa träff kommer först, och **Visa fler träffar** hämtar nästa sida.
 - **Uppgifts-id:** skriv `SF-123` och tryck Enter för att hoppa direkt till uppgiften, även innan träfflistan har laddats.
 - **Navigering:** en uppgift eller kommentar öppnar tavlan i rätt projekt, filtrerad på uppgiftens id. En story öppnar projektets backlog, en epic öppnar roadmapen med epicen vald, en sprint sprintvyn och ett projekt översikten.
-- **Kommandon:** utan sökord visar paletten kommandon som "Gå till tavlan", "Ny uppgift" och "Kortkommandon". Skriver du något filtreras även kommandona.
+- **Kommandon:** utan sökord visar paletten kommandon som "Gå till tavlan", "Ny uppgift" och "Kortkommandon". Varje vy i arbetsytan har ett "Gå till"-kommando. Skriver du något filtreras även kommandona.
 - **Tangentbord:** piltangenterna flyttar mellan träffar, Enter öppnar och Esc stänger. Paletten följer WAI-ARIA-mönstret combobox med lista, så skärmläsare läser upp vald träff och antalet träffar.
 
 ### Kortkommandon
@@ -185,7 +197,7 @@ Burndown uses the shared line chart. The chart catalogue also includes bars, sca
 
 Tavlan, öppna kommentarstrådar och notisklockan uppdateras när andra arbetar i samma projekt. Du behöver inte ladda om sidan. Egna osparade utkast behålls när nya data hämtas. Även ändringar som berör flera uppgifter, exempelvis när en story flyttas till papperskorgen, uppdaterar projektets vyer.
 
-Välj **Pausa projektets liveuppdateringar** i sidhuvudet för att pausa projektflödet i den öppna fliken. Välj **Återuppta projektets liveuppdateringar** för att hämta aktuella projektdata. Navigation och egna ändringar kan fortfarande hämta data. Delad text har en egen anslutning.
+Knappen **Live** i sidhuvudet visar att projektflödet är igång. Klicka på den för att pausa flödet i den öppna fliken; knappen visar då **Pausad**. Klicka igen för att återuppta och hämta aktuella projektdata. Navigation och egna ändringar kan fortfarande hämta data. Delad text har en egen anslutning.
 
 Sidhuvudet visar andra projektmedlemmars initialer. Håll pekaren över närvaron för namn och vilken uppgift de har öppen; skärmläsare får samma information. Flera flikar sammanförs till en person. Indikatorn visar om liveuppdateringarna är anslutna eller återansluter. Efter ett avbrott hämtas missade händelser automatiskt; om historiken har gallrats uppdateras projektets data i stället.
 
@@ -268,7 +280,7 @@ Under **Profil → Inställningar → E-postsammanfattningar** väljer du Av, Da
 
 Sammanfattningen innehåller högst 50 olästa uppdateringar som du fortfarande har åtkomst till. Länken i mejlet öppnar en bekräftelsesida där sammanfattningar kan stoppas utan inloggning; att bara öppna länken ändrar inget. Länken gäller i 90 dagar och kan inte stänga av en senare återaktivering. Aviseringarna i appen ändras inte av avregistreringen. Läs mer om leverans- och låssemantik i [ADR 0026](adr/0026-mentions-and-email-summaries.md).
 
-## B16 — project custom fields
+## Project custom fields (B16)
 
 Open **Tasks → Custom fields** (`/fields`). Owners and administrators can create up to 20 fields per active project: Text, Number, Date, Select or Project member. Names are unique ignoring case. Types stay fixed after saving. Select fields allow up to 30 unique options; an option used by a live or recycled task cannot be removed. Deleting a field asks for confirmation and removes its saved values.
 

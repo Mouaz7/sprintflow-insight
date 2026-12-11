@@ -1,27 +1,81 @@
+<div align="center">
+
 # SprintFlow Insight
 
-[![Quality](https://github.com/Mouaz7/sprintflow-insight/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Mouaz7/sprintflow-insight/actions/workflows/quality.yml) ![Java 25](https://img.shields.io/badge/Java-25-ED8B00) ![React and TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6) ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1)
+**Plan sprints, move work and see how delivery is going, all in one calm workspace.**
 
-SprintFlow Insight is a project workspace for planning sprints, tracking live work and reviewing delivery. Open it in a browser or install it as a web app. The interface is available in English and Swedish, with light and dark themes.
+[![Quality](https://github.com/Mouaz7/sprintflow-insight/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Mouaz7/sprintflow-insight/actions/workflows/quality.yml)
+![Java 25](https://img.shields.io/badge/Java-25-ED8B00)
+![Spring Boot 4](https://img.shields.io/badge/Spring_Boot-4-6DB33F)
+![React 19](https://img.shields.io/badge/React-19-149ECA)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1)
 
-[Run locally](#run-with-docker) · [See the app](#see-the-app) · [Svensk startguide](docs/getting-started.sv.md) · [Feature guide](docs/workspace-features.md)
+[**Get started**](#get-started-in-three-steps) · [**Svensk guide**](docs/getting-started.sv.md) · [Feature guide](docs/workspace-features.md) · [Screenshots](#screenshots)
+
+</div>
 
 ![SprintFlow project overview with grouped navigation, delivery metrics and the active sprint](docs/images/screenshots/overview.webp)
 
-## See the app
+SprintFlow Insight is a project workspace for small teams. Plan a sprint, work the board together in real time and read honest numbers about how delivery is going. It runs in the browser or as an installed app, works offline, and speaks English and Swedish in light and dark themes.
 
-| Task board | Mobile search |
-| --- | --- |
-| ![Task board with a project search field, filter options and four status columns](docs/images/screenshots/board.webp) | <img src="docs/images/screenshots/mobile-board-filtered.webp" width="230" alt="Mobile task board showing the search result count and a matching task card"> |
-| [Dark board](docs/images/screenshots/board-dark.webp) · [Global search](docs/images/screenshots/search-palette.webp) | [Mobile menu](docs/images/screenshots/mobile-navigation.webp) · [Mobile overview](docs/images/screenshots/mobile-overview.webp) |
+## What you get
 
-The screenshots come from the packaged application, using demo accounts and data in PostgreSQL. [Capture instructions](docs/testing.md#readme-screenshots-d1)
+| | | |
+| --- | --- | --- |
+| 🗂️ **Calm task board**<br>Compact cards, a detail panel for everything else, drag and drop or Alt+arrow keys, and filters shown as removable chips. | 🧭 **Planning**<br>Ordered backlog, sprint goals, epics with a roadmap and dependencies, PERT estimates and planning poker with private votes. | 👥 **Live collaboration**<br>Updates and presence in real time, comments with @mentions, shared text editing and notifications. |
+| 📈 **Insights you can trust**<br>Burndown, cumulative flow, cycle time, WIP limits and delivery forecasts, each with an accessible data table. | ⏱️ **Time and capacity**<br>Timers and manual entries, estimates against actuals and capacity warnings per sprint. | 📴 **Works offline**<br>Install the app, read cached boards and queue moves, comments and time that sync with conflict review. |
+| 🔌 **Integrations**<br>GitHub task links, scoped API tokens, signed outgoing webhooks and CSV or Jira import. | 🔐 **Secure by default**<br>Passkeys and two-factor sign-in, encrypted secrets, a verifiable audit log and an inactivity warning before sign-out. | ♿ **Accessible**<br>Keyboard first, checked with Orca, and axe scans for WCAG 2.2 AA in the browser tests. |
+
+New here? The overview shows a short **Getting started** checklist: create a project, add a task, invite a teammate and start a sprint.
+
+## Get started in three steps
+
+You need Git and Docker with Compose. On Windows or macOS, start Docker Desktop first.
+
+**1. Get the code**
+
+```sh
+git clone https://github.com/Mouaz7/sprintflow-insight.git
+cd sprintflow-insight
+```
+
+**2. Start it**
+
+```sh
+bash start.sh        # Linux, macOS or WSL
+.\start.cmd          # Windows PowerShell
+```
+
+The first start builds everything inside Docker and can take a few minutes.
+
+**3. Open http://localhost:8081**
+
+Choose **Create account**, register and create a project or start from a template. There is no default administrator, and Google and email settings can stay empty.
 
 <details>
-<summary>Planning, collaboration, analytics and mobile screenshots</summary>
+<summary>More about the Docker start</summary>
+
+Open the app after startup reports **SprintFlow is ready**. Java and Node are only needed for native development; Docker builds them inside the image. The first build needs internet access for dependencies.
+
+The launchers prepare a private `.env`, generating the database password and encryption key once. Keep this file with your backups: replacing its password does not change an existing database user's password, and losing its encryption key makes encrypted values unreadable.
+
+</details>
+
+## Screenshots
+
+| Task board | Task details |
+| --- | --- |
+| ![Task board with compact cards in four status columns](docs/images/screenshots/board.webp) | ![Task detail panel with assignee, points, due date, a Move to field and task actions](docs/images/screenshots/task-detail.webp) |
+| **Search everything** | **On a phone** |
+| ![Search palette finding a task by a word in its title](docs/images/screenshots/search-palette.webp) | <img src="docs/images/screenshots/mobile-board-filtered.webp" width="230" alt="Mobile task board showing the search result count and a matching task card"> |
+
+<details>
+<summary>All views: planning, collaboration, insights, dark mode and mobile</summary>
 
 | View | Screenshot |
 | --- | --- |
+| Projects | [Project list](docs/images/screenshots/projects.webp) |
 | Backlog | [Prioritized stories](docs/images/screenshots/backlog.webp) |
 | Sprints | [Sprint planning and history](docs/images/screenshots/sprints.webp) |
 | Roadmap | [Epics and planned dates](docs/images/screenshots/roadmap.webp) |
@@ -32,68 +86,47 @@ The screenshots come from the packaged application, using demo accounts and data
 | Dashboard | [Personal project widgets](docs/images/screenshots/dashboard.webp) |
 | Flow | [Cumulative flow, WIP and cycle times](docs/images/screenshots/flow.webp) |
 | Forecasts | [Delivery probabilities and assumptions](docs/images/screenshots/forecast.webp) |
-| Metrics | [Sprint progress](docs/images/screenshots/metrics.webp), [dark mode](docs/images/screenshots/metrics-dark.webp) |
-| Calendar and retrospective | [Calendar](docs/images/screenshots/calendar.webp), [team retrospective](docs/images/screenshots/retrospective.webp) |
-| Import and audit | [CSV/Jira import and audit](docs/images/screenshots/import-audit.webp) |
-| Activity and profile | [Activity](docs/images/screenshots/activity.webp), [profile](docs/images/screenshots/profile.webp), [email preferences](docs/images/screenshots/email-preferences.webp) |
-| Shared report and account | [Public report snapshot](docs/images/screenshots/shared-report.webp), [sign-in](docs/images/screenshots/sign-in.webp) |
-| Mobile | [Overview](docs/images/screenshots/mobile-overview.webp) · [Board](docs/images/screenshots/mobile-board.webp) · [Filtered board](docs/images/screenshots/mobile-board-filtered.webp) · [Navigation](docs/images/screenshots/mobile-navigation.webp) |
-| Organizations | [Light](docs/images/release/organizations-light.webp) · [Dark](docs/images/release/organizations-dark.webp) |
-| Outgoing webhooks | [Light](docs/images/release/outgoing-webhooks-light.webp) · [Dark](docs/images/release/outgoing-webhooks-dark.webp) |
-| Offline task board | [Light](docs/images/release/offline-board-light.webp) · [Dark](docs/images/release/offline-board-dark.webp) |
+| Metrics | [Sprint progress](docs/images/screenshots/metrics.webp) |
+| Calendar and retrospective | [Calendar](docs/images/screenshots/calendar.webp) · [Team retrospective](docs/images/screenshots/retrospective.webp) |
+| Import and audit | [CSV and Jira import, audit log](docs/images/screenshots/import-audit.webp) |
+| Activity, trash and profile | [Activity](docs/images/screenshots/activity.webp) · [Trash](docs/images/screenshots/trash.webp) · [Profile](docs/images/screenshots/profile.webp) · [Email preferences](docs/images/screenshots/email-preferences.webp) |
+| Sharing and sign-in | [Public report snapshot](docs/images/screenshots/shared-report.webp) · [Sign-in](docs/images/screenshots/sign-in.webp) |
+| Dark mode | [Board](docs/images/screenshots/board-dark.webp) · [Metrics](docs/images/screenshots/metrics-dark.webp) · [Organizations](docs/images/release/organizations-dark.webp) · [Webhooks](docs/images/release/outgoing-webhooks-dark.webp) · [Offline board](docs/images/release/offline-board-dark.webp) |
+| Mobile | [Overview](docs/images/screenshots/mobile-overview.webp) · [Board](docs/images/screenshots/mobile-board.webp) · [Navigation](docs/images/screenshots/mobile-navigation.webp) |
+| Organizations | [Light](docs/images/release/organizations-light.webp) |
+| Outgoing webhooks | [Light](docs/images/release/outgoing-webhooks-light.webp) |
+| Offline task board | [Light](docs/images/release/offline-board-light.webp) |
 
-The capture manifests record the image sizes, SHA-256 hashes and source revisions. [Core views](docs/images/screenshots/manifest.json) · [Release views](docs/images/release/manifest.json).
+The screenshots come from the packaged application with demo accounts and data in PostgreSQL. The manifests record sizes, SHA-256 hashes and source revisions: [core views](docs/images/screenshots/manifest.json) · [release views](docs/images/release/manifest.json) · [how to capture them](docs/testing.md#readme-screenshots-d1).
 
 </details>
 
-## Run with Docker
+## How it is built
 
-Install Git and Docker with the Compose plugin. On Windows/macOS, start Docker Desktop with Linux containers.
-
-```sh
-git clone https://github.com/Mouaz7/sprintflow-insight.git
-cd sprintflow-insight
-bash start.sh                          # Linux / macOS / WSL
+```mermaid
+flowchart LR
+  browser["Browser or installed app<br/>React 19, TypeScript, Vite"]
+  subgraph server["One Spring Boot 4 service (Java 25)"]
+    api["REST API and WebSocket"]
+    modules["Spring Modulith modules<br/>workspace, planning, reporting,<br/>notifications, realtime, auth"]
+    events["Durable domain events"]
+  end
+  db[("PostgreSQL 16<br/>data, sessions, Flyway")]
+  files[("Attachment files")]
+  browser -- "same origin" --> api
+  api --> modules
+  modules --> events
+  events --> modules
+  modules --> db
+  modules --> files
 ```
 
-On Windows, use PowerShell and run `.\start.cmd` instead. Open **http://localhost:8081** after startup reports readiness. Java and Node are only needed for native development; Docker builds them inside the image. The first build needs internet access for dependencies.
+Spring Boot serves the built frontend and the API from one address. The frontend is organized in feature folders with lazy routes. Backend modules talk through durable domain events, which also drive notifications and live updates. Read more in [Architecture](docs/architecture.md), the [module diagrams](docs/architecture/all-docs.adoc) and the [decision records](docs/adr/README.md).
 
-The launchers prepare a private `.env`, generating the database password and encryption key once. Keep this file with your backups: replacing its password does not change an existing database user's password, and losing its encryption key makes encrypted values unreadable.
+## For developers
 
-Choose **Create account**, register an email/password and create a project or start from a template. There is no default administrator account. Google and SMTP settings can stay empty.
-
-## What works
-
-| Area | Behavior |
-| --- | --- |
-| Project workspace | Scrum/Kanban templates, Owner/Admin/Member/Viewer access, membership, archives and recoverable trash |
-| Planning | Ordered backlog, sprint goals/history, epics, roadmap dependencies, PERT estimates and planning poker with private votes |
-| Data portability | CSV/Jira mapping and dry-run, [Apache research subset converter](docs/import-export.md), account JSON ZIP and retained admin audit |
-| Task delivery | Live board, mobile task search, saved filters, checklists, attachments, custom fields and CSV/PDF exports |
-| Collaboration | Live updates and presence, comments, @mentions, in-app notifications and optional daily/weekly email summaries |
-| Offline workspace | Installable app, cached boards, queued moves, comments and time logs with conflict review, and persistent shared-text edits |
-| Integrations | GitHub task links, scoped API tokens and signed outgoing project webhooks |
-| Time | Manual entries, one running timer per account, estimates versus actuals, sprint availability and capacity warnings |
-| Insights | Burndown, cumulative flow, cycle-time/WIP views, bootstrap delivery forecasts, personal dashboards and shared report snapshots |
-| Navigation | Grouped desktop sidebar, mobile menu that shows the current page, project search, keyboard shortcuts and EN/SV help |
-| Accounts | Email/password, optional Google sign-in, optional password recovery, profile and notification preferences |
-
-Forecasts depend on the recorded history and assumptions; warnings and accessible data tables accompany the charts. See [metric definitions](docs/metrics-definition.md). Email summaries start **Off**, require SMTP for delivery and have a confirmation page for unsubscribing.
-
-## Architecture
-
-```text
-Browser → React / TypeScript / Vite
-                    ↓ same-origin REST + WebSocket
-          Java 25 / Spring Boot / Spring Modulith
-                    ↓
-          PostgreSQL 16 + Flyway migrations
-          Local attachment files
-```
-
-Spring Boot serves the built frontend and API from one address. Feature folders and lazy routes organize the frontend; backend modules use durable domain events for notifications and realtime invalidations. PostgreSQL stores sessions and application data. [Architecture](docs/architecture.md), [module diagrams](docs/architecture/all-docs.adoc) and [ADRs](docs/adr/README.md) describe the boundaries and decisions.
-
-## Native development
+<details>
+<summary>Native development and hot reload</summary>
 
 Use a **Java 25 JDK**, **Node 24** and Docker for PostgreSQL. On Windows:
 
@@ -119,7 +152,10 @@ These manual commands use the default database/app ports from `.env.example`. If
 
 For frontend hot reload, keep the backend running, then run `npm run dev --prefix frontend`. Vite serves port 5173 and proxies API/WebSocket traffic to localhost:8081. See the [frontend guide](frontend/README.md) and [backend guide](backend/README.md).
 
-## Configuration and data
+</details>
+
+<details>
+<summary>Configuration, data and backups</summary>
 
 Private settings belong in `.env`, which Git and Docker's build context exclude. Use [.env.example](.env.example) as the complete public template.
 
@@ -151,7 +187,10 @@ The database uses the `sprintflow-insight_sprintflow-postgres` volume; uploads u
 
 If startup fails, check Docker availability, free ports and the original `.env` database password. Upload errors on Linux usually need matching directory ownership. [Health](http://localhost:8081/actuator/health) reports readiness without exposing configuration.
 
-## Tests and quality gates
+</details>
+
+<details>
+<summary>Tests and quality gates</summary>
 
 Build the frontend before Maven so the server package includes the UI:
 
@@ -181,13 +220,16 @@ The real-database suite covers account, role, planning, collaboration, custom-fi
 
 GitHub Actions runs frontend/repository checks, a Maven `verify`, Docker startup/restart checks, secret/dependency scans, PIT, Playwright/axe, Storybook, Trivy, ZAP and k6. CodeQL and Scorecard have separate workflows. Actions and base images are pinned. On `main`, a passing pipeline publishes the tested image to `ghcr.io/mouaz7/sprintflow-insight` with cosign signing, SLSA provenance and an SBOM attestation. See [supply chain](docs/security/supply-chain.md).
 
-## Kubernetes
+</details>
+
+<details>
+<summary>Kubernetes</summary>
 
 The Helm chart configures multiple replicas, RabbitMQ STOMP, shared PostgreSQL sessions and recovery from a lost pod. The CI job rolls from the previous image to the current image and exercises WebSocket recovery through Ingress. [Deployment guide](docs/adr/0040-kubernetes-and-cluster-recovery.md) · [Verification](docs/evaluation/kubernetes.md).
 
-## Status and documentation
+</details>
 
-Report bugs and ideas as [GitHub issues](https://github.com/Mouaz7/sprintflow-insight/issues).
+## Documentation
 
 | Document | Contents |
 | --- | --- |
@@ -203,3 +245,5 @@ Report bugs and ideas as [GitHub issues](https://github.com/Mouaz7/sprintflow-in
 | [Definition of Done](docs/definition-of-done.md) | Completion criteria |
 
 Source: `backend/` (API/modules/migrations), `frontend/` (app), `frontend/e2e/` (browser tests), `scripts/verification/` (tooling), `.github/workflows/` (CI), and `docs/` (guides and evidence).
+
+Found a bug or have an idea? Open a [GitHub issue](https://github.com/Mouaz7/sprintflow-insight/issues).

@@ -214,7 +214,8 @@ export default function OutboundWebhookPanel({
                 className="danger-action"
                 disabled={remove.isPending}
                 onClick={async () => {
-                  if (await confirm(t('confirm'))) remove.mutate(hook.id);
+                  if (await confirm(t('confirm'), 'remove'))
+                    remove.mutate(hook.id);
                 }}
               >
                 {t('remove')}

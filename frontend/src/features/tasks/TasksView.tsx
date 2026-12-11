@@ -21,6 +21,10 @@ const TaskCustomFieldsDrawer = lazy(() =>
   })),
 );
 const TaskRiskDrawer = lazy(() => import('./TaskRiskDrawer'));
+// Loaded on the first card opened, so the board itself stays light.
+const TaskDetail = lazy(() =>
+  import('./TaskDetail').then((m) => ({ default: m.TaskDetail })),
+);
 export function TasksView(props: TasksViewProps) {
   const controller = useTaskBoard(props);
   const {
@@ -28,9 +32,7 @@ export function TasksView(props: TasksViewProps) {
     t,
     projectId,
     canWrite,
-    clearForm,
-    setMessage,
-    setPanelOpen,
+    openNewTask,
     hasProjects,
     blocking,
     setBlocking,
@@ -52,6 +54,23 @@ export function TasksView(props: TasksViewProps) {
   const [customTask, setCustomTask] = useState<Task>();
   const [sharedTask, setSharedTask] = useState<Task>();
   const [riskTask, setRiskTask] = useState<Task>();
+  const [detailId, setDetailId] = useState<number>();
+  // A link such as /tasks?task=SF-3&open=1 opens that task once it loads.
+  const openSource = props.openFocusTask
+    ? `${props.focusRequestKey ?? ''}:${props.focusTaskKey ?? ''}`
+    : '';
+  const [openedSource, setOpenedSource] = useState('');
+  if (openSource && openedSource !== openSource) {
+    const target = controller.tasks.find(
+      (task) => task.key === props.focusTaskKey,
+    );
+    if (target) {
+      setOpenedSource(openSource);
+      setDetailId(target.id);
+    }
+  }
+  // Read the task from the board so the panel follows saves and live updates.
+  const detailTask = controller.tasks.find((task) => task.id === detailId);
   const [fieldsSaved, setFieldsSaved] = useState(false);
   useTaskPresence(
     projectId,
@@ -59,6 +78,7 @@ export function TasksView(props: TasksViewProps) {
       blocking?.id ??
       customTask?.id ??
       sharedTask?.id ??
+      detailTask?.id ??
       (panelOpen ? controller.editing?.id : undefined),
   );
   return (
@@ -78,11 +98,7 @@ export function TasksView(props: TasksViewProps) {
                 type="button"
                 className="primary-action"
                 disabled={!canWrite}
-                onClick={() => {
-                  clearForm();
-                  setMessage('');
-                  setPanelOpen(true);
-                }}
+                onClick={openNewTask}
               >
                 + {t('newTask')}
               </button>
@@ -137,17 +153,28 @@ export function TasksView(props: TasksViewProps) {
           {loading && <p role="status">{t('loadingTasks')}</p>}
           <Board
             controller={controller}
-            onRisk={setRiskTask}
-            onSharedText={setSharedTask}
-            onCustomFields={
-              customFields.data?.length
-                ? (task) => {
-                    setFieldsSaved(false);
-                    setCustomTask(task);
-                  }
-                : undefined
-            }
+            onOpen={(task) => setDetailId(task.id)}
           />
+          {detailTask && (
+            <Suspense fallback={null}>
+              <TaskDetail
+                key={detailTask.id}
+                task={detailTask}
+                controller={controller}
+                onClose={() => setDetailId(undefined)}
+                onRisk={setRiskTask}
+                onSharedText={setSharedTask}
+                onCustomFields={
+                  customFields.data?.length
+                    ? (task) => {
+                        setFieldsSaved(false);
+                        setCustomTask(task);
+                      }
+                    : undefined
+                }
+              />
+            </Suspense>
+          )}
           {sharedTask && sharedTask.projectId === projectId && (
             <Suspense fallback={<p role="status">{t('loadingTasks')}</p>}>
               <SharedTextDrawer

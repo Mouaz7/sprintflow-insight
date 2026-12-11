@@ -145,7 +145,7 @@ function SessionRoom({
               className="secondary-action"
               disabled={command.isPending}
               onClick={() => {
-                void confirm(t('cancelConfirm')).then((yes) => {
+                void confirm(t('cancelConfirm'), 'stop').then((yes) => {
                   if (yes) run('cancel');
                 });
               }}

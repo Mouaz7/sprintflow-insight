@@ -118,6 +118,8 @@ export type ProjectMember = {
   id: number;
   email: string;
   role: 'Owner' | 'Admin' | 'Member' | 'Viewer';
+  /** Null when the account has no name; show the email then. */
+  displayName?: string | null;
 };
 
 export type CustomFieldKind = 'TEXT' | 'NUMBER' | 'DATE' | 'SELECT' | 'USER';

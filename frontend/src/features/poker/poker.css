@@ -10,14 +10,14 @@
   min-width: 0;
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--surface);
   align-content: start;
   overflow-wrap: anywhere;
 }
 .poker-hint {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 .poker-layout {
   display: grid;
@@ -51,7 +51,7 @@
   gap: 8px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--text);
   overflow-wrap: anywhere;
@@ -61,7 +61,7 @@
   background: var(--accent-soft);
 }
 .poker-session-list button span {
-  font-size: 13px;
+  font-size: var(--text-meta);
   color: var(--muted);
 }
 .poker-card {
@@ -70,8 +70,8 @@
   max-width: 100%;
   padding: 12px;
   border: 2px solid var(--input-line);
-  border-radius: 12px;
-  font-size: 20px;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-title);
   font-weight: 700;
   color: var(--text);
   background: var(--input-bg);
@@ -100,7 +100,7 @@
 }
 .poker-statistics dt {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
 }
 .poker-statistics dd {
   margin: 4px 0 0;

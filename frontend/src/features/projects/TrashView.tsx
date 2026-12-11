@@ -26,7 +26,10 @@ export function TrashView({
   const error = writeError || trash.error?.message || '';
   async function change(item: TrashItem, purge = false) {
     if (busy) return;
-    if (purge && !(await confirm(t('confirmPurge', { title: item.title }))))
+    if (
+      purge &&
+      !(await confirm(t('confirmPurge', { title: item.title }), 'delete'))
+    )
       return;
     setBusy(item.kind + item.id);
     setError('');
