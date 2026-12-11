@@ -50,7 +50,7 @@ export function Avatar({
   const label = personLabel(name, email);
   const avatar = (
     <span
-      className={`avatar avatar-${size} avatar-color-${colorIndex(label)}`}
+      className={`ui-avatar ui-avatar-${size} ui-avatar-color-${colorIndex(label)}`}
       aria-hidden={showName || undefined}
       role={showName ? undefined : 'img'}
       aria-label={showName ? undefined : label}

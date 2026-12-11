@@ -263,7 +263,7 @@
 }
 
 /* Avatars and badges */
-.avatar {
+.ui-avatar {
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -273,32 +273,32 @@
   letter-spacing: 0.02em;
   line-height: 1;
 }
-.avatar-sm {
+.ui-avatar-sm {
   width: 24px;
   height: 24px;
   font-size: 10px;
 }
-.avatar-md {
+.ui-avatar-md {
   width: 32px;
   height: 32px;
   font-size: var(--text-small);
 }
-.avatar-color-1 {
+.ui-avatar-color-1 {
   background: var(--chart-1);
 }
-.avatar-color-2 {
+.ui-avatar-color-2 {
   background: var(--chart-2);
 }
-.avatar-color-3 {
+.ui-avatar-color-3 {
   background: var(--chart-3);
 }
-.avatar-color-4 {
+.ui-avatar-color-4 {
   background: var(--chart-4);
 }
-.avatar-color-5 {
+.ui-avatar-color-5 {
   background: var(--chart-5);
 }
-[data-theme='dark'] .avatar {
+[data-theme='dark'] .ui-avatar {
   color: var(--canvas);
 }
 .person {
