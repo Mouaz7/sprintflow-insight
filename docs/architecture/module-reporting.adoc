@@ -1,0 +1,45 @@
+[%autowidth.stretch, cols="h,a"]
+|===
+|Base package
+|`com.sprintflowinsight.reporting`
+|Spring components
+|_Controllers_
+
+* `c.s.r.FlowController`
+* `c.s.r.ForecastController`
+* `c.s.r.MetricsController`
+* `c.s.r.SharedReportController`
+
+_Services_
+
+* `c.s.r.FlowService`
+* `c.s.r.ForecastService`
+* `c.s.r.MetricsExportService`
+* `c.s.r.MetricsService`
+* `c.s.r.SharedReportService`
+
+_Repositories_
+
+* `c.s.r.SharedReportRepository`
+
+_Others_
+
+* `c.s.r.PdfReportWriter`
+|Bean references
+|* `c.s.w.project.ProjectRepository` (in Workspace)
+* `c.s.w.activity.ActivityService` (in Workspace)
+* `c.s.w.task.TaskRepository` (in Workspace)
+* `c.s.w.project.ProjectAccessService` (in Workspace)
+* `c.s.w.project.ProjectMutationService` (in Workspace)
+* `c.s.w.sprint.SprintRepository` (in Workspace)
+* `c.s.w.task.TaskStatusHistoryRepository` (in Workspace)
+* `c.s.w.story.UserStoryRepository` (in Workspace)
+* `c.s.w.roadmap.EpicService` (in Workspace)
+* `c.s.w.customfield.CustomFieldService` (in Workspace)
+|Aggregate roots
+|* `c.s.r.SharedReport`
+|Events listened to
+|* `c.s.a.AccountDeleting`
+* `c.s.w.events.ProjectDeleting`
+* `c.s.a.UserEmailChanged`
+|===

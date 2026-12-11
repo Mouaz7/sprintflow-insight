@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-11-23T19:30:22.869Z",
+  "sourceCommit": "2a4254b251956679539782baea2fbacef03a1fa4",
+  "images": [
+    {
+      "file": "sign-in.webp",
+      "bytes": 35902,
+      "sha256": "aba6bcbfbe0fb11366ff527cbe5b6d0f497ebb5c6838d9c2347faa4263635b99"
+    },
+    {
+      "file": "shared-report.webp",
+      "bytes": 28196,
+      "sha256": "6131fa090940d26daf75f21bbbfdb286b8b0a51c2be146a04519f341fe4d0ffb"
+    },
+    {
+      "file": "overview.webp",
+      "bytes": 58122,
+      "sha256": "a50b4e9450a999697cd89b0196c90ff990c4897ba7ba2657f3769d6c3147b376"
+    },
+    {
+      "file": "projects.webp",
+      "bytes": 56550,
+      "sha256": "f475d05ba65b794bb312e41a893f4210445b2971586f01d8deb141299d47423a"
+    },
+    {
+      "file": "board.webp",
+      "bytes": 63306,
+      "sha256": "4b7ae817fed5148746ab4d9c40231fc3ed32be6d2dbad3d0227f747b659e56b7"
+    },
+    {
+      "file": "backlog.webp",
+      "bytes": 50776,
+      "sha256": "008a6d555b4111ac0797e2616a1f4933fd140f3a1ab57608bd2693063070ebd9"
+    },
+    {
+      "file": "sprints.webp",
+      "bytes": 46918,
+      "sha256": "13ee6a86bef8c9c09532e780cca94c19f5e536c373cf38b239eb5dcc4c375e63"
+    },
+    {
+      "file": "roadmap.webp",
+      "bytes": 48554,
+      "sha256": "b8273108a45f3ae13a276ac3a9522ecfab16c1fa030e14d858c2af60543f7d9a"
+    },
+    {
+      "file": "metrics.webp",
+      "bytes": 57778,
+      "sha256": "07dda9ad4bafa695111ced0b0604fa0e7212769294430206cbd5d4152e6055e3"
+    },
+    {
+      "file": "flow.webp",
+      "bytes": 57086,
+      "sha256": "3e2f959f414d6dd5b134daeab09719a5b3c1ab925cd8718f7f030161f0db65b5"
+    },
+    {
+      "file": "forecast.webp",
+      "bytes": 58036,
+      "sha256": "ccb992167e5dacb1718c58e650ce9418ad352615f9b5a11f839ef7fe83364816"
+    },
+    {
+      "file": "dashboard.webp",
+      "bytes": 42078,
+      "sha256": "fe285a8835547993e84d827e21934213dc4992a03ba22ff075410b0434079588"
+    },
+    {
+      "file": "poker.webp",
+      "bytes": 55706,
+      "sha256": "0e0bcf3e9e50bf765072d7e2b970e1a8fa6ff9de1d89edd65d1a2113b588c827"
+    },
+    {
+      "file": "time.webp",
+      "bytes": 60830,
+      "sha256": "fa8356796b5c06a66cabf6a7dc41ccdc06cc819942892d7b873c0deb861e8afa"
+    },
+    {
+      "file": "custom-fields.webp",
+      "bytes": 39630,
+      "sha256": "313a8f3f1c519b5fcd8fafe3f5823b39cb45df9d5603ead1fa92dfc43a228e90"
+    },
+    {
+      "file": "import-audit.webp",
+      "bytes": 55748,
+      "sha256": "c60ba13561921a502081e24f1ba3bf9efd01c9959a9ed6f956507b6361c7904c"
+    },
+    {
+      "file": "calendar.webp",
+      "bytes": 47842,
+      "sha256": "4a5e2070ab43d0290a14b4bd4b6f7f1401fefcf95b0802a7be424b7c4a58185e"
+    },
+    {
+      "file": "retrospective.webp",
+      "bytes": 52192,
+      "sha256": "08382693c0238762619f9a580607407673d00f06b8019d838ccd9bded0af0007"
+    },
+    {
+      "file": "activity.webp",
+      "bytes": 46054,
+      "sha256": "4f660b844db168d8957cb5654979c072187a3071224e4488ae160a8b39962c50"
+    },
+    {
+      "file": "trash.webp",
+      "bytes": 35616,
+      "sha256": "12a58b7ba5eb4cb5c596075b8bfc782dfc9ca57679414228e076a33718d25a10"
+    },
+    {
+      "file": "profile.webp",
+      "bytes": 43160,
+      "sha256": "e746cce5c4858a7531a4fcea2a12368065f2abf14951babc8be3da1a0d7ced78"
+    },
+    {
+      "file": "email-preferences.webp",
+      "bytes": 42632,
+      "sha256": "a0adfb3aa3de9e0d604002e2850453a7d4f6d24041a535743f03fb2d82c51edd"
+    },
+    {
+      "file": "task-comments.webp",
+      "bytes": 80144,
+      "sha256": "b3dc133964426581673dc22941ea8cda98aa42676ab7bf938d591bd252ef3523"
+    },
+    {
+      "file": "search-palette.webp",
+      "bytes": 52766,
+      "sha256": "3da39cb2d9499b6aa6f3aead0511e09acd1c6acf602160e0590f2861c2484d82"
+    },
+    {
+      "file": "board-dark.webp",
+      "bytes": 62400,
+      "sha256": "1f1c6007b086766ee2357c167619f62450770debefe713e311c6d88bd00385d6"
+    },
+    {
+      "file": "metrics-dark.webp",
+      "bytes": 56774,
+      "sha256": "6b0ae2601e7becd95c9493a15338e6875baf56b0fc76f14d5bcfa87557967f2a"
+    },
+    {
+      "file": "mobile-overview.webp",
+      "bytes": 22584,
+      "sha256": "a7e724f33c4f75158406d753c4aa60228c6564a92f191bd53433196a06804d8a"
+    },
+    {
+      "file": "mobile-board.webp",
+      "bytes": 19110,
+      "sha256": "a995db4928bc16f3416a79f63e4d46f1006894795e2b4bf0128da9577358b38b"
+    },
+    {
+      "file": "mobile-board-filtered.webp",
+      "bytes": 20874,
+      "sha256": "8313ef8637a86fd841766ffe61ba5a140a5a30443573b47f6e132b90e541330f"
+    },
+    {
+      "file": "mobile-navigation.webp",
+      "bytes": 14770,
+      "sha256": "53feef01b828c8f7810beac3e3cfe39501b1666e3a5d480786f836d0e41c48b2"
+    }
+  ]
+}

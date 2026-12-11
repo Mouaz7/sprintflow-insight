@@ -1,0 +1,11 @@
+dist
+coverage
+node_modules
+package-lock.json
+e2e/playwright-report
+e2e/test-results
+
+
+src/shared/i18n/icu.generated.ts
+
+storybook-static/

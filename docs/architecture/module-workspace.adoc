@@ -1,0 +1,72 @@
+[%autowidth.stretch, cols="h,a"]
+|===
+|Base package
+|`com.sprintflowinsight.workspace`
+|Spring components
+|_Controllers_
+
+* `c.s.w.customfield.CustomFieldController`
+* `c.s.w.project.ProjectController`
+* `c.s.w.project.ProjectTemplateController`
+* `c.s.w.roadmap.EpicController`
+* `c.s.w.roadmap.RoadmapController`
+* `c.s.w.sprint.SprintController`
+* `c.s.w.story.UserStoryController`
+* `c.s.w.task.TaskController`
+
+_Services_
+
+* `c.s.w.NotificationRequests`
+* `c.s.w.WorkspaceEmailListener`
+* `c.s.w.activity.ActivityService`
+* `c.s.w.customfield.CustomFieldService`
+* `c.s.w.project.ProjectAccessService`
+* `c.s.w.project.ProjectDeletionService`
+* `c.s.w.project.ProjectFactory`
+* `c.s.w.project.ProjectMutationService`
+* `c.s.w.project.ProjectService`
+* `c.s.w.project.ProjectTemplateService`
+* `c.s.w.roadmap.DependencyService`
+* `c.s.w.roadmap.EpicService`
+* `c.s.w.roadmap.RoadmapService`
+* `c.s.w.sprint.SprintApplicationService`
+* `c.s.w.sprint.SprintService`
+* `c.s.w.story.UserStoryService`
+* `c.s.w.task.TaskApplicationService`
+* `c.s.w.task.TaskService`
+
+_Repositories_
+
+* `c.s.w.activity.ActivityEventRepository`
+* `c.s.w.project.ProjectMemberRepository`
+* `c.s.w.project.ProjectRepository`
+* `c.s.w.sprint.SprintRepository`
+* `c.s.w.story.UserStoryRepository`
+* `c.s.w.task.TaskRepository`
+* `c.s.w.task.TaskStatusHistoryRepository`
+
+_Event listeners_
+
+* `c.s.w.WorkspaceAccountListener`
+
+_Others_
+
+* `c.s.w.task.TaskNumberAllocator`
+|Bean references
+|* `c.s.a.UserRepository` (in Auth)
+* `c.s.a.SessionUser` (in Auth)
+|Aggregate roots
+|* `c.s.w.activity.ActivityEvent`
+* `c.s.w.project.Project`
+* `c.s.w.project.ProjectMember`
+* `c.s.w.roadmap.Epic`
+* `c.s.w.roadmap.TaskDependency`
+* `c.s.w.roadmap.TaskEstimate`
+* `c.s.w.sprint.Sprint`
+* `c.s.w.story.UserStory`
+* `c.s.w.task.Task`
+* `c.s.w.task.TaskStatusHistory`
+|Events listened to
+|* `c.s.a.AccountDeleting` 
+* `c.s.a.UserEmailChanged` 
+|===

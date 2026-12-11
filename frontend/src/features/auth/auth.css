@@ -1,0 +1,122 @@
+.auth-page {
+  display: grid;
+  place-items: center;
+  padding: 24px var(--inline-space);
+}
+.auth-frame {
+  display: grid;
+  grid-template-columns: 1.05fr minmax(0, 1fr);
+  width: min(1024px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--surface-shadow);
+}
+.auth-story {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: clamp(32px, 5vw, 64px);
+  color: var(--nav-text);
+  background:
+    linear-gradient(155deg, #243047f5 10%, #243047b8 35%, #24304726 80%),
+    url('/images/sign-in-staircase.webp') center / cover var(--sidebar);
+  background-blend-mode: normal, luminosity;
+}
+.auth-story-title {
+  font:
+    800 clamp(32px, 4vw, 50px)/1.14 'Manrope Variable',
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.auth-story > p + p {
+  max-width: 32ch;
+  color: var(--nav-muted);
+  line-height: 1.65;
+}
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+  padding: clamp(28px, 4vw, 56px);
+  background: var(--surface);
+}
+.auth-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.auth-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-card {
+  padding-block: 12px 4px;
+}
+.auth-card h1 {
+  margin-block: 10px 12px;
+  font-size: var(--text-heading);
+  font-weight: 800;
+}
+.auth-subtitle {
+  color: var(--muted);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+.auth-card form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.auth-card fieldset {
+  gap: 16px;
+}
+.auth-card .primary-action,
+.google-action {
+  width: 100%;
+  min-height: var(--control-height);
+}
+.forgot-link {
+  justify-self: end;
+  margin-top: -12px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 16px;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.divider::before,
+.divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.google-action {
+  gap: 12px;
+}
+.google-action span {
+  font-size: var(--text-section);
+  font-weight: 700;
+}
+.auth-switch {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: var(--text-body);
+  text-align: center;
+}
+.back-link {
+  display: block;
+  margin-top: 16px;
+}
+.auth-page input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  box-shadow: 0 0 0 1000px var(--input-bg) inset;
+}
