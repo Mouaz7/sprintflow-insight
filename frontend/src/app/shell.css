@@ -158,7 +158,7 @@
 }
 .nav-group a:is(.active, :hover) {
   background: var(--nav-active);
-  color: #ffffff;
+  color: var(--nav-text);
 }
 .nav-group a.active {
   box-shadow: inset 3px 0 var(--nav-accent);
@@ -186,25 +186,6 @@
   width: min(1600px, 100%);
   margin-inline: auto;
   padding: var(--block-space) var(--inline-space) 32px;
-}
-.project-context {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  width: min(1800px, 100%);
-  margin-inline: auto;
-  padding: 12px var(--inline-space) 0;
-  color: var(--muted);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.workspace-shell .project-context select {
-  width: min(320px, 100%);
-  min-height: var(--compact-control-height);
-  padding: 5px 8px;
-  font-size: var(--field-font);
-  line-height: 20px;
 }
 .page-heading {
   display: flex;

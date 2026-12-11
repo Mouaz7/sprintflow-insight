@@ -16,6 +16,9 @@
   --danger-text: #ad3044;
   --danger-soft: #fff0f2;
   --danger-line: #e8bac4;
+  --danger: #ad3044;
+  --danger-hover: #952b3c;
+  --on-danger: #ffffff;
   --success-text: #315765;
   --success-soft: #edf4f6;
   --chart: #476179;
@@ -30,6 +33,9 @@
   --nav-control: #303c52;
   --nav-active: #3c485e;
   --nav-accent: #e77d59;
+  --nav-accent-hover: #f09b7c;
+  --nav-live: #bdd6df;
+  --backdrop: #10182678;
   --inline-space: 16px;
   --block-space: 20px;
   --card-space: 16px;
@@ -62,6 +68,9 @@
   --danger-text: #ffb4c0;
   --danger-soft: #482d39;
   --danger-line: #805062;
+  --danger: #f08a9b;
+  --danger-hover: #f5a3b0;
+  --on-danger: #151d2a;
   --success-text: #bdd6df;
   --success-soft: #2a404c;
   --chart: #becddb;

@@ -85,8 +85,9 @@ textarea {
   left: 8px;
   padding: 12px 20px;
   z-index: 150;
-  background: #ffffff;
-  color: #243047;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--accent);
   border-radius: 8px;
   transform: translateY(-200%);
 }
@@ -110,8 +111,8 @@ button {
   display: grid;
   min-height: 100dvh;
   place-items: center;
-  color: #faf8f5;
-  background: #151d2a;
+  color: var(--text);
+  background: var(--canvas);
 }
 
 .date-input-control {

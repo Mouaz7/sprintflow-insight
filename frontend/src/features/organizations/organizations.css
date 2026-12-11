@@ -1,32 +1,35 @@
-.organization-picker {
-  max-width: 28rem;
-}
+/* Imported by its component, not styles.css; still part of the shared design layer (ADR 0018). */
+@layer design {
+  .organization-picker {
+    max-width: 28rem;
+  }
 
-.organization-tabs,
-.organization-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
+  .organization-tabs,
+  .organization-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
 
-.organization-tabs a {
-  padding: 0.45rem 0.65rem;
-}
+  .organization-tabs a {
+    padding: 0.45rem 0.65rem;
+  }
 
-.organization-tabs .active {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
+  .organization-tabs .active {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 
-.organization-list {
-  display: grid;
-  gap: 0.5rem;
-  padding: 0;
-  list-style: none;
-}
+  .organization-list {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
 
-.organization-list li {
-  justify-content: space-between;
+  .organization-list li {
+    justify-content: space-between;
+  }
 }

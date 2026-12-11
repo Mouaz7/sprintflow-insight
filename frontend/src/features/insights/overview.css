@@ -102,7 +102,7 @@
   height: 10px;
   flex: 0 0 10px;
   border-radius: 50%;
-  background: #a0a7b0;
+  background: var(--input-line);
 }
 .state-in-progress {
   background: var(--chart);

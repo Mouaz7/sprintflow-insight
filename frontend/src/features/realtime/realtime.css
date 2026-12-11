@@ -10,7 +10,7 @@
   background: var(--nav-muted);
 }
 .presence-live .presence-dot {
-  background: #bdd6df;
+  background: var(--nav-live);
 }
 .presence-avatar {
   flex-basis: 26px;
