@@ -56,6 +56,21 @@ class ProjectFlowTest extends HttpFlowTest {
                   .getStatusCode())
           .isEqualTo(HttpStatus.OK);
     }
+    var listed =
+        rest.exchange(
+                "/api/projects/" + first + "/members",
+                HttpMethod.GET,
+                new HttpEntity<>(cookieHeaders()),
+                Map[].class)
+            .getBody();
+    assertThat(listed)
+        .anySatisfy(
+            row -> {
+              assertThat(row.get("email")).isEqualTo(member);
+              assertThat(row.get("displayName")).isEqualTo("Test User");
+              assertThat(row.get("role")).isEqualTo("Member");
+              assertThat(row).doesNotContainKey("userId");
+            });
     var before = taskRepository.findByProjectId(first).get(0);
     assertThat(
             request(HttpMethod.DELETE, "/api/projects/" + first + "/members/" + member, null)

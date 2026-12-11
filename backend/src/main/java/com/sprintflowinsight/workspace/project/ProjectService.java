@@ -103,7 +103,22 @@ public class ProjectService {
 
   public ResponseEntity<?> listMembers(Long id, HttpSession session) {
     access.read(id, session);
-    return ResponseEntity.ok(members.findByProjectId(id));
+    var rows = members.findByProjectId(id);
+    var names = new java.util.HashMap<Long, String>();
+    users
+        .findAllById(rows.stream().map(ProjectMember::getUserId).toList())
+        .forEach(user -> names.put(user.getId(), user.getDisplayName()));
+    return ResponseEntity.ok(
+        rows.stream()
+            .map(
+                member ->
+                    new MemberView(
+                        member.getId(),
+                        member.getProjectId(),
+                        member.getEmail(),
+                        member.getRole(),
+                        names.get(member.getUserId())))
+            .toList());
   }
 
   @Transactional

@@ -929,7 +929,7 @@ paths:
     get:
       summary: List project members
       parameters: [{ $ref: '#/components/parameters/id' }]
-      responses: { '200': { description: Project members } }
+      responses: { '200': { description: 'Project members: id, projectId, email, role and displayName (null when the account has none)' } }
     post:
       summary: Add or update a registered member as Admin, Member or Viewer
       parameters: [{ $ref: '#/components/parameters/id' }]
