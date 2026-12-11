@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">SprintFlow Insight</title>
+  <desc id="desc">Plan sprints, move work and see how delivery is going. A small task board with four columns and a falling burndown line.</desc>
+  <defs>
+    <radialGradient id="glow" cx="0.82" cy="0.1" r="0.75">
+      <stop offset="0" stop-color="#3a4a68"/>
+      <stop offset="1" stop-color="#243047"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e77d59" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#e77d59" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0b1220" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="420" rx="24" fill="url(#glow)"/>
+  <g stroke="#faf8f5" stroke-opacity="0.04">
+    <path d="M0 105H1280M0 210H1280M0 315H1280"/>
+    <path d="M320 0V420M640 0V420M960 0V420"/>
+  </g>
+
+  <!-- Brand and pitch -->
+  <g font-family="Manrope, Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="72" y="84" width="56" height="56" rx="14" fill="#faf8f5"/>
+    <rect x="86" y="98" width="28" height="28" rx="7" fill="none" stroke="#243047" stroke-width="3"/>
+    <path d="M93 112l5 5 10-11" fill="none" stroke="#bf4b2b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="146" y="124" fill="#cbd3df" font-size="22" font-weight="600" letter-spacing="3">TEAM WORKSPACE</text>
+
+    <text x="72" y="214" fill="#faf8f5" font-size="58" font-weight="800" letter-spacing="-1.5">SprintFlow Insight</text>
+    <text x="72" y="262" fill="#cbd3df" font-size="23">Plan sprints, move work and see how</text>
+    <text x="72" y="294" fill="#cbd3df" font-size="23">delivery is going, in one calm workspace.</text>
+
+    <g font-size="16" font-weight="700">
+      <rect x="72" y="326" width="86" height="34" rx="17" fill="#e77d59"/>
+      <text x="115" y="348" fill="#241510" text-anchor="middle">Plan</text>
+      <rect x="168" y="326" width="96" height="34" rx="17" fill="none" stroke="#cbd3df" stroke-opacity="0.5"/>
+      <text x="216" y="348" fill="#faf8f5" text-anchor="middle">Track</text>
+      <rect x="274" y="326" width="108" height="34" rx="17" fill="none" stroke="#cbd3df" stroke-opacity="0.5"/>
+      <text x="328" y="348" fill="#faf8f5" text-anchor="middle">Deliver</text>
+    </g>
+  </g>
+
+  <!-- Mini task board -->
+  <g transform="translate(700 64)" filter="url(#lift)">
+    <rect width="512" height="292" rx="18" fill="#1b2536"/>
+    <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#cbd3df">
+      <circle cx="28" cy="30" r="4" fill="#8a93a0"/><text x="38" y="34">To Do</text>
+      <circle cx="152" cy="30" r="4" fill="#a9d2f0"/><text x="162" y="34">In Progress</text>
+      <circle cx="276" cy="30" r="4" fill="#ddbbf3"/><text x="286" y="34">Review</text>
+      <circle cx="400" cy="30" r="4" fill="#b6d9a5"/><text x="410" y="34">Done</text>
+    </g>
+
+    <g fill="#222d3e">
+      <rect x="16" y="48" width="112" height="228" rx="12"/>
+      <rect x="140" y="48" width="112" height="228" rx="12"/>
+      <rect x="264" y="48" width="112" height="228" rx="12"/>
+      <rect x="388" y="48" width="108" height="228" rx="12"/>
+    </g>
+
+    <!-- Cards: title bars, meta bar and an avatar -->
+    <g>
+      <rect x="26" y="60" width="92" height="64" rx="9" fill="#2d3a50"/>
+      <rect x="36" y="72" width="66" height="7" rx="3.5" fill="#faf8f5" fill-opacity="0.85"/>
+      <rect x="36" y="85" width="46" height="7" rx="3.5" fill="#faf8f5" fill-opacity="0.5"/>
+      <circle cx="43" cy="108" r="7" fill="#ddbbf3"/>
+      <rect x="56" y="104" width="30" height="8" rx="4" fill="#f5a58b" fill-opacity="0.35"/>
+
+      <rect x="26" y="134" width="92" height="56" rx="9" fill="#2d3a50"/>
+      <rect x="36" y="146" width="58" height="7" rx="3.5" fill="#faf8f5" fill-opacity="0.85"/>
+      <circle cx="43" cy="172" r="7" fill="#a9d2f0"/>
+      <rect x="56" y="168" width="22" height="8" rx="4" fill="#cbd3df" fill-opacity="0.3"/>
+
+      <rect x="150" y="60" width="92" height="64" rx="9" fill="#2d3a50" stroke="#e77d59" stroke-width="2"/>
+      <rect x="160" y="72" width="70" height="7" rx="3.5" fill="#faf8f5" fill-opacity="0.85"/>
+      <rect x="160" y="85" width="40" height="7" rx="3.5" fill="#faf8f5" fill-opacity="0.5"/>
+      <circle cx="167" cy="108" r="7" fill="#f2d387"/>
+      <rect x="180" y="104" width="22" height="8" rx="4" fill="#cbd3df" fill-opacity="0.3"/>
+
+      <rect x="274" y="60" width="92" height="56" rx="9" fill="#2d3a50"/>
+      <rect x="284" y="72" width="62" height="7" rx="3.5" fill="#faf8f5" fill-opacity="0.85"/>
+      <circle cx="291" cy="98" r="7" fill="#b6d9a5"/>
+      <rect x="304" y="94" width="22" height="8" rx="4" fill="#cbd3df" fill-opacity="0.3"/>
+
+      <rect x="398" y="60" width="88" height="56" rx="9" fill="#2d3a50"/>
+      <rect x="408" y="72" width="60" height="7" rx="3.5" fill="#faf8f5" fill-opacity="0.6"/>
+      <circle cx="415" cy="98" r="7" fill="#a9d2f0"/>
+      <rect x="398" y="126" width="88" height="56" rx="9" fill="#2d3a50"/>
+      <rect x="408" y="138" width="52" height="7" rx="3.5" fill="#faf8f5" fill-opacity="0.6"/>
+      <circle cx="415" cy="164" r="7" fill="#ddbbf3"/>
+    </g>
+
+    <!-- Burndown across the lower board -->
+    <path d="M140 196 L190 204 L230 222 L270 226 L310 242 L350 248 L376 258 L376 276 L140 276 Z" fill="url(#fade)"/>
+    <path d="M140 196 L190 204 L230 222 L270 226 L310 242 L350 248 L376 258" fill="none" stroke="#e77d59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 196 L376 266" fill="none" stroke="#cbd3df" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>
+    <circle cx="376" cy="258" r="5" fill="#e77d59" stroke="#1b2536" stroke-width="2"/>
+  </g>
+</svg>

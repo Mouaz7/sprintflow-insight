@@ -10,7 +10,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--surface-shadow);
+  box-shadow: var(--shadow-raised);
 }
 .auth-story {
   display: grid;

@@ -107,7 +107,7 @@
     {
       "name": "Application CSS (gzip)",
       "path": "dist/assets/*.css",
-      "limit": "17 kB",
+      "limit": "18 kB",
       "gzip": true
     },
     {

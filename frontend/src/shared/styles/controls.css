@@ -25,6 +25,18 @@ textarea:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
+select:not([multiple], [size], .language-control) {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238a93a0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+}
+@media (forced-colors: active) {
+  select:not([multiple], [size], .language-control) {
+    appearance: auto;
+  }
+}
 input[readonly] {
   color: var(--muted);
   background: var(--surface-raised);
@@ -195,6 +207,7 @@ input[type='file']::file-selector-button {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--surface-shadow);
 }
 .brand {
   display: flex;

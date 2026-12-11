@@ -58,10 +58,10 @@ export function Board({
     if (limit == null) return null;
     const count = tasks.filter((task) => task.status === column).length;
     return (
-      <p className={count > limit ? 'board-wip-over' : 'board-wip-count'}>
+      <span className={count > limit ? 'board-wip-over' : 'board-wip-count'}>
         {t('wipCount', { count, limit })}
         {count > limit ? ` · ${t('wipOver')}` : ''}
-      </p>
+      </span>
     );
   };
   const renderCard = (task: Task) => (
@@ -103,6 +103,7 @@ export function Board({
             <section
               key={column}
               aria-labelledby={`${hintId}-${column}`}
+              data-status={column}
               data-empty={!items.length && wip === null ? true : undefined}
               data-drop-target={dropTarget === column ? true : undefined}
               onDragOver={(event) => {
@@ -123,12 +124,12 @@ export function Board({
             >
               <header>
                 <h2 id={`${hintId}-${column}`}>{labels[column]}</h2>
+                {wip}
                 <b aria-hidden="true">{items.length}</b>
                 <span className="sr-only">
                   {t('columnCount', { count: items.length })}
                 </span>
               </header>
-              {wip}
               {items.length > VIRTUALIZE_AFTER ? (
                 <VirtualList
                   items={items}

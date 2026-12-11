@@ -442,8 +442,14 @@ export function localizeMessage(message: string, language: Language): string {
     return `${field} ${(importText[2] ?? '').startsWith('contains') ? 'innehåller nulltecken.' : (importText[2] ?? '').startsWith('exceeds') ? 'överstiger 255 tecken. Korta den eller tillåt uttryckligen förkortning.' : 'kortades uttryckligen till 255 tecken. Originaltexten finns kvar i importhistoriken.'}`;
   }
 
-  const blocked = message.match(/^(\d+) blocked task\(s\) need attention\.$/);
-  if (blocked) return `${blocked[1]} blockerade uppgifter behöver åtgärdas.`;
+  // Older servers sent "task(s) need"; current ones use the right number.
+  const blocked = message.match(
+    /^(\d+) blocked (?:task\(s\) need|tasks? needs?) attention\.$/,
+  );
+  if (blocked)
+    return blocked[1] === '1'
+      ? '1 blockerad uppgift behöver åtgärdas.'
+      : `${blocked[1]} blockerade uppgifter behöver åtgärdas.`;
   const assignment = message.match(/^You were assigned task “(.+)”\.$/);
   if (assignment) return `Du har tilldelats uppgiften “${assignment[1]}”.`;
   const mention = message.match(/^Mentioned you in a comment on “(.+)”\.$/);

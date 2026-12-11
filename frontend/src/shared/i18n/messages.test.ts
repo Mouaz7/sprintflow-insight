@@ -24,6 +24,14 @@ describe('Message language', () => {
       '3 blocked task(s) need attention.',
       '3 blockerade uppgifter behöver åtgärdas.',
     ],
+    [
+      '3 blocked tasks need attention.',
+      '3 blockerade uppgifter behöver åtgärdas.',
+    ],
+    [
+      '1 blocked task needs attention.',
+      '1 blockerad uppgift behöver åtgärdas.',
+    ],
   ])('translates %s and preserves the original English', (english, swedish) => {
     expect(localizeMessage(english, 'SV')).toBe(swedish);
     expect(localizeMessage(english, 'EN')).toBe(english);

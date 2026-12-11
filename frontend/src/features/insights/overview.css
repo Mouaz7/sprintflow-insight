@@ -91,6 +91,7 @@
   display: grid;
 }
 .dashboard-task-list > :is(a, button) {
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -107,6 +108,11 @@
   flex: 1;
   min-width: 0;
   gap: 8px;
+}
+.dashboard-task-list > a:is(:hover, :focus-visible) strong {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .dashboard-task-list strong {
   font-size: var(--text-body);

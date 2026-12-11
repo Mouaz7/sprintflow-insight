@@ -22,7 +22,9 @@
 }
 .metric-grid article {
   display: grid;
+  align-content: start;
   gap: 12px;
+  box-shadow: var(--surface-shadow);
   min-width: 0;
   padding: 16px;
   border: 1px solid var(--line);
@@ -39,6 +41,7 @@
   font:
     800 var(--text-heading)/1.2 Manrope,
     sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 .metric-grid span {
   color: var(--muted);

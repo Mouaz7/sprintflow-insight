@@ -175,7 +175,15 @@ export function Chart({
                     : g.x(i)
               }
               y="226"
-              textAnchor="middle"
+              textAnchor={
+                kind === 'bar' || data.length < 2
+                  ? 'middle'
+                  : i === 0
+                    ? 'start'
+                    : i === data.length - 1
+                      ? 'end'
+                      : 'middle'
+              }
             >
               {data[i]?.label}
             </text>

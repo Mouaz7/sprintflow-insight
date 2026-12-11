@@ -43,7 +43,7 @@
   height: var(--control-height);
   color: var(--nav-text);
   border-color: var(--nav-muted);
-  background: var(--nav-control);
+  background-color: var(--nav-control);
   outline-color: var(--nav-accent);
 }
 .header-controls .project-control select {
