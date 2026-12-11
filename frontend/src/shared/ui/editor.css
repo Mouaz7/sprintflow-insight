@@ -2,7 +2,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-drawer);
   background: var(--backdrop);
 }
 .drawer-backdrop {
@@ -17,7 +17,7 @@
   min-height: 0;
   color: var(--text);
   background: var(--surface);
-  box-shadow: -12px 0 40px #00000012;
+  box-shadow: var(--shadow-drawer);
 }
 .editor-drawer > header {
   display: flex;
@@ -30,7 +30,7 @@
 }
 .editor-drawer > header h2 {
   margin-top: 8px;
-  font-size: 20px;
+  font-size: var(--text-title);
 }
 .drawer-body {
   min-height: 0;
@@ -46,7 +46,7 @@
   margin-bottom: 16px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--surface-raised);
   font-size: var(--text-body);
   overflow-wrap: anywhere;
@@ -86,7 +86,7 @@
 .confirmation-backdrop {
   display: grid;
   place-items: center;
-  z-index: 120;
+  z-index: var(--z-confirm);
   padding: 12px;
 }
 .confirmation-card {
@@ -95,14 +95,14 @@
   overflow: auto;
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   color: var(--text);
   background: var(--surface);
-  box-shadow: 0 16px 50px #00000020;
+  box-shadow: var(--shadow-modal);
 }
 .confirmation-card h2 {
   margin-block: 12px 12px;
-  font-size: 20px;
+  font-size: var(--text-title);
 }
 .confirmation-card p {
   color: var(--muted);

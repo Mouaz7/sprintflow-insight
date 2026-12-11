@@ -54,6 +54,6 @@
 }
 .timeline-event-content small {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
   overflow-wrap: anywhere;
 }

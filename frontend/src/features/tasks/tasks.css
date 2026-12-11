@@ -30,7 +30,7 @@
   min-width: 0;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--surface-raised);
 }
 .task-board > section > header {
@@ -50,7 +50,7 @@
   height: 26px;
   padding-inline: 6px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: var(--text-small);
   background: var(--surface);
 }
@@ -64,7 +64,7 @@
   margin-bottom: 12px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   color: var(--text);
   background: var(--surface);
 }
@@ -112,7 +112,7 @@
   margin-inline-end: 8px;
   padding: 1px 6px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--surface-raised);
   vertical-align: middle;
 }
@@ -171,7 +171,7 @@
   min-height: var(--control-height);
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--text);
   background: var(--surface-raised);
   font-size: var(--text-small);
@@ -203,7 +203,7 @@
 }
 .mention-hint {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 .mention-suggestions {
   display: grid;

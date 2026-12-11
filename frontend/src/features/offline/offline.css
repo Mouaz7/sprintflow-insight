@@ -5,7 +5,7 @@
     padding: 12px 16px;
     background: var(--surface-raised);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
   }
 
   .offline-banner p {

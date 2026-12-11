@@ -5,7 +5,7 @@
 }
 .forecast-panel {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: var(--space-section);
   background: var(--surface);
   min-width: 0;
@@ -54,7 +54,7 @@
 }
 .forecast-stats dd {
   margin: 8px 0 0;
-  font-size: 24px;
+  font-size: var(--text-display);
   font-weight: 700;
   overflow-wrap: anywhere;
 }

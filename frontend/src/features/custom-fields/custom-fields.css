@@ -19,7 +19,7 @@
 }
 .custom-field-definitions > li {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   padding: var(--card-space);
   display: flex;

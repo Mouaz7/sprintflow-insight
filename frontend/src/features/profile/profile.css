@@ -34,7 +34,7 @@
   min-width: 0;
 }
 .profile-identity h2 {
-  font-size: 20px;
+  font-size: var(--text-title);
 }
 .profile-identity p {
   margin-top: 8px;
@@ -72,7 +72,7 @@
   min-width: 0;
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 .profile-card-heading {
@@ -97,7 +97,7 @@
   height: var(--control-height);
   flex: 0 0 var(--control-height);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   color: var(--muted);
   background: var(--surface-raised);
 }
@@ -120,7 +120,7 @@
   gap: 16px;
   padding: 16px;
   margin-bottom: 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--surface-raised);
 }
 .profile-avatar {
@@ -163,7 +163,7 @@
 .profile-field-help {
   margin-top: -12px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
   line-height: 1.8;
 }
 .profile-character-count {
@@ -207,7 +207,7 @@
   margin-top: 16px;
   max-width: 700px;
   border: 1px solid var(--danger-line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--surface);
 }
 .profile-delete-section > summary {

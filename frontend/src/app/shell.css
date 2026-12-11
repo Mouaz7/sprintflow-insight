@@ -37,7 +37,7 @@
 }
 .header-controls .project-control > span {
   color: var(--nav-muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
 }
 .header-controls
   :is(.project-control > select, .language-control, .theme-toggle) {
@@ -151,9 +151,9 @@
   gap: 9px;
   min-height: var(--control-height);
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--nav-muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
   font-weight: 500;
 }
 .nav-group a:is(.active, :hover) {
@@ -223,7 +223,7 @@
   margin-top: 12px;
   padding: 32px 16px;
   border: 1px dashed var(--input-line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   color: var(--muted);
   background: var(--surface);
   text-align: center;

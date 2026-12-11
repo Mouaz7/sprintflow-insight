@@ -20,7 +20,7 @@
   gap: 16px;
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--surface);
   overflow-wrap: anywhere;
 }
@@ -29,7 +29,7 @@
 }
 .dashboard-hint {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 .dashboard-tasks,
 .dashboard-wip {
@@ -46,7 +46,7 @@
 }
 .dashboard-dates dd {
   margin: 4px 0 0;
-  font-size: 20px;
+  font-size: var(--text-title);
   font-weight: 600;
 }
 .dashboard-warning {

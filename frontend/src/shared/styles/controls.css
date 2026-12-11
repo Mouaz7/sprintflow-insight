@@ -7,7 +7,7 @@
   min-height: var(--control-height);
   padding: 7px 10px;
   border: 1px solid var(--input-line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--input-bg);
   color: var(--text);
   font-size: var(--field-font);
@@ -19,11 +19,11 @@ textarea::placeholder {
   color: var(--muted);
   opacity: 1;
 }
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 input[readonly] {
   color: var(--muted);
@@ -44,7 +44,7 @@ input[type='file']::file-selector-button {
   margin-right: 8px;
   padding: 6px 8px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   color: var(--text);
   background: var(--surface-raised);
   font: inherit;
@@ -62,7 +62,7 @@ input[type='file']::file-selector-button {
   min-height: var(--control-height);
   padding: 7px 12px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: var(--text-body);
   font-weight: 600;
   line-height: 20px;
@@ -133,7 +133,7 @@ input[type='file']::file-selector-button {
   height: var(--control-height);
   flex: 0 0 var(--control-height);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--text);
   background: var(--surface);
 }
@@ -143,7 +143,7 @@ input[type='file']::file-selector-button {
 }
 .form-message {
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: var(--text-body);
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -182,7 +182,7 @@ input[type='file']::file-selector-button {
   gap: 6px;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   background: var(--surface-raised);
   font-size: var(--text-small);
@@ -193,7 +193,7 @@ input[type='file']::file-selector-button {
   min-width: 0;
   padding: var(--card-space);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 .brand {
@@ -214,7 +214,7 @@ input[type='file']::file-selector-button {
   width: 30px;
   height: 30px;
   flex: 0 0 30px;
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   color: var(--nav-text);
   background: var(--sidebar);
 }

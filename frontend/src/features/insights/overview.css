@@ -3,7 +3,7 @@
   padding: var(--card-space);
   margin-bottom: 0;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--surface-raised);
 }
 .overview-grid {
@@ -16,7 +16,7 @@
   overflow-wrap: anywhere;
   padding: var(--card-space);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--surface-shadow);
 }
@@ -33,7 +33,7 @@
   flex: 0 0 32px;
   height: 32px;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--accent-text);
   background: var(--accent-soft);
 }
@@ -47,7 +47,7 @@
 }
 .overview-grid small {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
 }
 .dashboard-layout {
   display: grid;
@@ -94,7 +94,7 @@
 }
 .dashboard-task-list small {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
   overflow-wrap: anywhere;
 }
 .task-state-dot {
@@ -130,12 +130,12 @@
   border-top: 1px solid var(--line);
 }
 .sprint-summary-foot strong {
-  font-size: 20px;
+  font-size: var(--text-title);
 }
 .sprint-summary-foot small,
 .sprint-summary-foot > span {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-meta);
   font-weight: 400;
 }
 .dashboard-activity {

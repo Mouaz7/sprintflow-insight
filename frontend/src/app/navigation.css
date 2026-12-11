@@ -2,7 +2,7 @@
 .mobile-menu-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: var(--z-menu);
   background: var(--backdrop);
 }
 .mobile-menu {
@@ -283,7 +283,7 @@
     width: 56px;
     height: 56px;
     flex-basis: 56px;
-    font-size: 20px;
+    font-size: var(--text-title);
   }
   .profile-card-footer {
     align-items: flex-start;
