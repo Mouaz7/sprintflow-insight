@@ -867,7 +867,15 @@ async function main(): Promise<void> {
     const card = page
       .locator(".task-board article")
       .filter({ hasText: data.commentedTask });
-    await card.getByRole("button", { name: "Comments", exact: true }).click();
+    // Cards stay compact; the detail panel holds everything else.
+    await card.locator(".task-card-open").click();
+    const detail = page.getByRole("dialog", {
+      name: data.commentedTask,
+      exact: true,
+    });
+    await detail.waitFor();
+    await capture(page, "task-detail");
+    await detail.getByRole("button", { name: "Comments", exact: true }).click();
     await page
       .getByRole("dialog")
       .getByText("Copy updated in both languages.", { exact: true })

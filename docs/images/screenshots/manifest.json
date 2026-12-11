@@ -1,156 +1,161 @@
 {
-  "generatedAt": "2026-11-23T19:30:22.869Z",
-  "sourceCommit": "2a4254b251956679539782baea2fbacef03a1fa4",
+  "generatedAt": "2026-12-11T12:50:03.789Z",
+  "sourceCommit": "9634956e112e0400394d380081be1c1e5a1842a9",
   "images": [
     {
       "file": "sign-in.webp",
-      "bytes": 35902,
-      "sha256": "aba6bcbfbe0fb11366ff527cbe5b6d0f497ebb5c6838d9c2347faa4263635b99"
+      "bytes": 35798,
+      "sha256": "703182d66b59f37752ed7879d33df82f94b3a3ec7f994591cf6b7d77db2b7062"
     },
     {
       "file": "shared-report.webp",
-      "bytes": 28196,
-      "sha256": "6131fa090940d26daf75f21bbbfdb286b8b0a51c2be146a04519f341fe4d0ffb"
+      "bytes": 28134,
+      "sha256": "0f75bbcae24a2406c200e51d4df4648d533d0a2584280a7ca4d8e6de32068607"
     },
     {
       "file": "overview.webp",
-      "bytes": 58122,
-      "sha256": "a50b4e9450a999697cd89b0196c90ff990c4897ba7ba2657f3769d6c3147b376"
+      "bytes": 55072,
+      "sha256": "80467d239ad7c957472c179bc4ce334c9465708b15ccd2eb36b6a9f495632d50"
     },
     {
       "file": "projects.webp",
-      "bytes": 56550,
-      "sha256": "f475d05ba65b794bb312e41a893f4210445b2971586f01d8deb141299d47423a"
+      "bytes": 54100,
+      "sha256": "19b58612ba97879e861115d6da44e653deae404ae9b8c21aec44167368351453"
     },
     {
       "file": "board.webp",
-      "bytes": 63306,
-      "sha256": "4b7ae817fed5148746ab4d9c40231fc3ed32be6d2dbad3d0227f747b659e56b7"
+      "bytes": 58900,
+      "sha256": "1a99cd92acaba6bccdb4e26019937161e92e31a5cd75914118b88e8204798b80"
     },
     {
       "file": "backlog.webp",
-      "bytes": 50776,
-      "sha256": "008a6d555b4111ac0797e2616a1f4933fd140f3a1ab57608bd2693063070ebd9"
+      "bytes": 49968,
+      "sha256": "57cb4d1566b0d0fd1c77430133071d378c43cf6703e0ea132ebf92a42717c3d7"
     },
     {
       "file": "sprints.webp",
-      "bytes": 46918,
-      "sha256": "13ee6a86bef8c9c09532e780cca94c19f5e536c373cf38b239eb5dcc4c375e63"
+      "bytes": 46124,
+      "sha256": "c77613ba85b58b839a34785052a333416c0ec4decc25a7ce9edc2e61eb867722"
     },
     {
       "file": "roadmap.webp",
-      "bytes": 48554,
-      "sha256": "b8273108a45f3ae13a276ac3a9522ecfab16c1fa030e14d858c2af60543f7d9a"
+      "bytes": 47716,
+      "sha256": "d1b5df635aae9db5ee1572995ba1e38f644feba2477be2c026f6148dad0ff2ef"
     },
     {
       "file": "metrics.webp",
-      "bytes": 57778,
-      "sha256": "07dda9ad4bafa695111ced0b0604fa0e7212769294430206cbd5d4152e6055e3"
+      "bytes": 58464,
+      "sha256": "02454af60cb954a003dec14151c3bfc33f1af8389b9f5fef957dd926fa793cd3"
     },
     {
       "file": "flow.webp",
-      "bytes": 57086,
-      "sha256": "3e2f959f414d6dd5b134daeab09719a5b3c1ab925cd8718f7f030161f0db65b5"
+      "bytes": 56722,
+      "sha256": "c24c13ed8e08a1f47f78dc48ec27d650336fefde82b0d7db9c8d5db45f59965f"
     },
     {
       "file": "forecast.webp",
-      "bytes": 58036,
-      "sha256": "ccb992167e5dacb1718c58e650ce9418ad352615f9b5a11f839ef7fe83364816"
+      "bytes": 60680,
+      "sha256": "2a4bd44fd93692de255805b22b9cc84c0d1e7f3e01acbbddc1f923522cb6db89"
     },
     {
       "file": "dashboard.webp",
-      "bytes": 42078,
-      "sha256": "fe285a8835547993e84d827e21934213dc4992a03ba22ff075410b0434079588"
+      "bytes": 42272,
+      "sha256": "bf0b7c9e9c9ac11c53a81afe5a609655c7f19b87a4651c9709ab2d4e0c844889"
     },
     {
       "file": "poker.webp",
-      "bytes": 55706,
-      "sha256": "0e0bcf3e9e50bf765072d7e2b970e1a8fa6ff9de1d89edd65d1a2113b588c827"
+      "bytes": 55010,
+      "sha256": "21a225dc3f2a66d6a54feafd3cc6a5ad7a36b006d3c02592618a075abed0b09f"
     },
     {
       "file": "time.webp",
-      "bytes": 60830,
-      "sha256": "fa8356796b5c06a66cabf6a7dc41ccdc06cc819942892d7b873c0deb861e8afa"
+      "bytes": 59954,
+      "sha256": "1b1a07ec79f219a8f0fa3ba9f4c5bfcd0533dcc9f9ff4d919f4eb2bb59e9ab24"
     },
     {
       "file": "custom-fields.webp",
-      "bytes": 39630,
-      "sha256": "313a8f3f1c519b5fcd8fafe3f5823b39cb45df9d5603ead1fa92dfc43a228e90"
+      "bytes": 38756,
+      "sha256": "e399c770215e4fff71185db5af673c217658e1b90dc47e13899474a7024075a9"
     },
     {
       "file": "import-audit.webp",
-      "bytes": 55748,
-      "sha256": "c60ba13561921a502081e24f1ba3bf9efd01c9959a9ed6f956507b6361c7904c"
+      "bytes": 54970,
+      "sha256": "5d4d989d8723d3d5c8ea6bea3e317781ec41fca8febce8e6535ed233099e8df9"
     },
     {
       "file": "calendar.webp",
-      "bytes": 47842,
-      "sha256": "4a5e2070ab43d0290a14b4bd4b6f7f1401fefcf95b0802a7be424b7c4a58185e"
+      "bytes": 49406,
+      "sha256": "d1190d905c3b23eb27cf2bb5e6a47149dee9ecb1d16632c46aee3ba642e85625"
     },
     {
       "file": "retrospective.webp",
-      "bytes": 52192,
-      "sha256": "08382693c0238762619f9a580607407673d00f06b8019d838ccd9bded0af0007"
+      "bytes": 51368,
+      "sha256": "190741c3677f194ca3d424bc536cff082ffe955bdd5df70186a0c9fffc21f74d"
     },
     {
       "file": "activity.webp",
-      "bytes": 46054,
-      "sha256": "4f660b844db168d8957cb5654979c072187a3071224e4488ae160a8b39962c50"
+      "bytes": 45056,
+      "sha256": "7943e2028d06a2115358619083c61c516f12cd9544bf843cf9a829ed764fe482"
     },
     {
       "file": "trash.webp",
-      "bytes": 35616,
-      "sha256": "12a58b7ba5eb4cb5c596075b8bfc782dfc9ca57679414228e076a33718d25a10"
+      "bytes": 34722,
+      "sha256": "1f61472e846b0fa9408b1f3292639ad89c9f89e227b5c08afc07012b7ce88fe6"
     },
     {
       "file": "profile.webp",
-      "bytes": 43160,
-      "sha256": "e746cce5c4858a7531a4fcea2a12368065f2abf14951babc8be3da1a0d7ced78"
+      "bytes": 42332,
+      "sha256": "041e62334f2fcf68c53718d3c61bd4d5b6379b69c49da92a10aace922e8ce507"
     },
     {
       "file": "email-preferences.webp",
-      "bytes": 42632,
-      "sha256": "a0adfb3aa3de9e0d604002e2850453a7d4f6d24041a535743f03fb2d82c51edd"
+      "bytes": 41928,
+      "sha256": "cf7bc7f1d8958e15a43a959059001996906f0cbb80c21fb507928081c13bde77"
+    },
+    {
+      "file": "task-detail.webp",
+      "bytes": 47918,
+      "sha256": "1c92c4ec6a6e7fde78c41233bdb1854d010ebb1dd04bb9ce89e9cb812a7e67b7"
     },
     {
       "file": "task-comments.webp",
-      "bytes": 80144,
-      "sha256": "b3dc133964426581673dc22941ea8cda98aa42676ab7bf938d591bd252ef3523"
+      "bytes": 67774,
+      "sha256": "d4cfff41ab056e14848edae93bfbb6531844d10c90826a88bffe4bbc52c8ae07"
     },
     {
       "file": "search-palette.webp",
-      "bytes": 52766,
-      "sha256": "3da39cb2d9499b6aa6f3aead0511e09acd1c6acf602160e0590f2861c2484d82"
+      "bytes": 50062,
+      "sha256": "dbb144e8c0046149d9a2a2b4c40e63d02ee59375af3522222b68c2ef13d49dfc"
     },
     {
       "file": "board-dark.webp",
-      "bytes": 62400,
-      "sha256": "1f1c6007b086766ee2357c167619f62450770debefe713e311c6d88bd00385d6"
+      "bytes": 58082,
+      "sha256": "8dbd536271641f214ae7cf1006e519f8131e2f2b3322856dcbe2c07d3828efbd"
     },
     {
       "file": "metrics-dark.webp",
-      "bytes": 56774,
-      "sha256": "6b0ae2601e7becd95c9493a15338e6875baf56b0fc76f14d5bcfa87557967f2a"
+      "bytes": 57438,
+      "sha256": "b6ae86c00524582f9a75e2e6d21b59b26d5b798ed664433acb9070668c260c45"
     },
     {
       "file": "mobile-overview.webp",
-      "bytes": 22584,
-      "sha256": "a7e724f33c4f75158406d753c4aa60228c6564a92f191bd53433196a06804d8a"
+      "bytes": 22470,
+      "sha256": "36468a385eb2b19c92df370e082da8c656741d68bae993aa584d92dc4349edf4"
     },
     {
       "file": "mobile-board.webp",
-      "bytes": 19110,
-      "sha256": "a995db4928bc16f3416a79f63e4d46f1006894795e2b4bf0128da9577358b38b"
+      "bytes": 17830,
+      "sha256": "b698590042e66501dcaf637f38affe344c1e166028c5d07005ef8988d277b328"
     },
     {
       "file": "mobile-board-filtered.webp",
-      "bytes": 20874,
-      "sha256": "8313ef8637a86fd841766ffe61ba5a140a5a30443573b47f6e132b90e541330f"
+      "bytes": 19966,
+      "sha256": "84c54407441728b6490d3157585c74ad9207071d4890ac41cbd82360b3665273"
     },
     {
       "file": "mobile-navigation.webp",
-      "bytes": 14770,
-      "sha256": "53feef01b828c8f7810beac3e3cfe39501b1666e3a5d480786f836d0e41c48b2"
+      "bytes": 14298,
+      "sha256": "0841604c6da9ecc3edbacdf3350c625a6e890fc4215bd638f0754f35b032cfd2"
     }
   ]
 }

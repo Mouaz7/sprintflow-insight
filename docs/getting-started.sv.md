@@ -19,7 +19,7 @@ Första gången skapas `.env` med ett slumpmässigt databaslösenord. Docker hä
 
 ## 3. Skapa ditt första konto
 
-Välj **Create account**, registrera dig och skapa ett projekt. Du behöver inte konfigurera Google eller Gmail för att använda vanliga konton. Du kan byta språk och tema i toppmenyn.
+Välj **Create account**, registrera dig och skapa ett projekt. Du behöver inte konfigurera Google eller Gmail för att använda vanliga konton. Språk, tema och utloggning finns i kontomenyn uppe till höger, där ditt namn står. Översikten visar en kort checklista för att komma igång: skapa ett projekt, lägg till en uppgift, bjud in en kollega och starta en sprint.
 
 ### Arbeta i rätt projekt
 
@@ -28,6 +28,14 @@ valda projektet. I backloggen väljer du **Manuell ordning** och flyttar berätt
 med upp-/nedknapparna; ordningen sparas. Sprintfiltret visar en viss sprintbacklog
 eller oplanerade berättelser. Under Uppgifter exporterar **Exportera filtrerade
 uppgifter** precis det aktuella urvalet till CSV eller PDF, med filtren angivna i filen.
+
+### Arbeta på tavlan
+
+Korten under **Uppgifter** visar bara det viktigaste: nyckel, titel, ansvarig, poäng, förfallodatum och etiketter. Klicka på ett kort, eller tryck Enter, för att öppna detaljpanelen med beskrivning, kommentarer, bilagor, egna fält och åtgärder. Flytta ett kort genom att dra det till en annan kolumn, med Alt+pil när kortet har fokus, eller med **Flytta till** i panelen. Aktiva filter visas som chips som du tar bort med ett klick.
+
+### Om du lämnar datorn
+
+Efter 30 minuter utan aktivitet loggas du ut. Två minuter innan visas **Är du kvar?** med knappen **Fortsätt vara inloggad**. Det du har skrivit i uppgiftseditorn sparas i fliken och kommer tillbaka när du har loggat in igen.
 
 ### Installera appen och använd den offline
 

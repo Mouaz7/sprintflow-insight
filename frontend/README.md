@@ -16,6 +16,21 @@ The development server proxies API requests to Spring Boot on port 8081. `npm ru
 
 Every workspace view has a URL (`/tasks`, `/backlog`, …), `/report/:token` opens a shared report and `/reset-password?token=…` the new-password form; old `?report=`/`?resetToken=` links redirect. Views are lazy chunks. Read server data with TanStack Query hooks (`src/api/queries.ts`, `features/<name>/queries.ts`) and refresh after writes with `afterProjectWrite` or `setQueryData`; do not fetch in effects (`react-hooks/set-state-in-effect` is on). Put user-facing text in the feature's typed lexicon (`features/<name>/i18n.ts`, `defineLexicon({ EN, SV })`) and read it with `useT`; a key missing from either language does not compile. Plurals and dates use the lexicon formatter (`f.plural`, `f.date`). Tests answer API calls through MSW (`mockApi` in `src/test/api.ts`) and render with `renderWithProviders`. See [ADR 0013](../docs/adr/0013-router-query-and-typed-lexicon.md).
 
+### Building blocks
+
+Reuse the shared pieces in `src/shared/ui` before writing new markup. They keep the same tokens (`src/shared/styles/tokens.css`), focus ring and dark mode everywhere:
+
+| Piece | Use it for |
+| --- | --- |
+| `Button`, `Field` | Actions in five variants, and labelled inputs whose hint and error are linked with `aria-describedby` |
+| `Drawer`, `useConfirm` | Side panels that trap focus and keep it while saving; confirmations with their own title and action text |
+| `Menu`, `Tabs` | Overflow and account menus with arrow keys; tab lists with roving focus |
+| `Toast` | Short success and info messages that do not move focus |
+| `Avatar`, `Badge` | People shown by name and initials, never by email; small status labels |
+| `EmptyState`, `Skeleton`, `ErrorState` | The loading, empty and failed states of a view, with a next step or a retry |
+
+Unsaved form input that should survive an ended session goes through `shared/lib/formDraft.ts`. The API client marks requests as activity only after real keyboard, pointer or touch use (`src/api/activity.ts`), so polling never keeps an idle session alive.
+
 The checks below that use API fixtures can also run against the production build without a backend: `npm run build && npx vite preview --port 4173`, then set `SPRINTFLOW_QA_URL=http://127.0.0.1:4173`.
 
 ### Responsive layout verification
