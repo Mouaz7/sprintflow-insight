@@ -113,3 +113,34 @@ it('labels the current project in Swedish inside a project-scoped panel', () => 
     screen.getByRole('dialog').querySelector('.editor-project'),
   ).toHaveTextContent('Projekt:Test');
 });
+
+function SavingDrawer({ busy }: { busy: boolean }) {
+  return (
+    <ConfirmProvider>
+      <Drawer title="Task" onClose={() => {}} busy={busy}>
+        <label>
+          Move to
+          <select disabled={busy} defaultValue="To Do">
+            <option>To Do</option>
+            <option>Done</option>
+          </select>
+        </label>
+      </Drawer>
+    </ConfirmProvider>
+  );
+}
+
+describe('Drawer focus while saving', () => {
+  it('keeps focus in the panel when saving disables the control, then returns it', async () => {
+    const { rerender } = render(<SavingDrawer busy={false} />);
+    const select = screen.getByRole('combobox', { name: 'Move to' });
+    select.focus();
+    // Browsers drop focus from a control as it becomes disabled.
+    select.blur();
+    rerender(<SavingDrawer busy />);
+    const dialog = screen.getByRole('dialog', { name: 'Task' });
+    await waitFor(() => expect(dialog).toHaveFocus());
+    rerender(<SavingDrawer busy={false} />);
+    await waitFor(() => expect(select).toHaveFocus());
+  });
+});

@@ -290,6 +290,24 @@ export function Drawer({
     }
   }
   useModalFocus(close, root);
+  // Saving disables the control that started it, which drops focus to the
+  // page; keep it in the panel so Escape and Tab still work, then restore it.
+  const lastFocus = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== node) return;
+    const previous = lastFocus.current;
+    if (
+      !busy &&
+      previous?.isConnected &&
+      node.contains(previous) &&
+      !previous.matches(':disabled')
+    )
+      previous.focus();
+    else if (active !== node) node.focus();
+  }, [busy]);
   return (
     <div
       role="presentation"
@@ -301,6 +319,10 @@ export function Drawer({
       <div
         ref={root}
         className="editor-drawer"
+        onFocus={(event) => {
+          if (event.target !== event.currentTarget)
+            lastFocus.current = event.target;
+        }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
