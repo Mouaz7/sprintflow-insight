@@ -133,6 +133,15 @@ export async function responsiveFixture(page: Page, options: Options) {
     };
     else if (pathname.endsWith('/dependencies')) body = { dependencies: [], blockedTaskIds: [], externalBlocks: [] };
     else if (pathname.endsWith('/estimates')) body = [];
+    else if (pathname.endsWith('/dashboard')) body = { version: 0, widgets: [] };
+    else if (pathname.endsWith('/timer')) body = null;
+    else if (pathname.endsWith('/time-entries')) body = { items: [], nextBefore: null };
+    else if (pathname.endsWith('/time-report')) body = { sprintId: null, rows: [], estimatedMinutes: 0, loggedMinutes: 0, loggedOnEstimatedMinutes: 0, unestimatedTasks: 0, varianceMinutes: 0, variancePercent: null };
+    else if (pathname.endsWith('/capacity')) body = {
+      sprintId: 1, sprintName: 'Sprint 04', startDate: null, endDate: null, workingDays: 0, members: [],
+      team: { availableMinutes: 0, effectivePoints: null, committedMinutes: 0, committedPoints: 0, unassignedMinutes: 0, unassignedPoints: 0, loggedMinutes: 0, loadPercent: null, overbooked: false, pointsLoadPercent: null, pointsOverbooked: false },
+      warnings: [{ code: 'SPRINT_DATES_MISSING', userId: null }],
+    };
     else if (pathname.endsWith('/role')) body = { role: 'Owner' };
     else if (pathname.endsWith('/metrics')) body = metrics;
     else if (pathname.endsWith('/activity')) body = activity;
