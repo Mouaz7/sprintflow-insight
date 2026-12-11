@@ -20,14 +20,14 @@ Every workspace view has a URL (`/tasks`, `/backlog`, …), `/report/:token` ope
 
 Reuse the shared pieces in `src/shared/ui` before writing new markup. They keep the same tokens (`src/shared/styles/tokens.css`), focus ring and dark mode everywhere:
 
-| Piece | Use it for |
-| --- | --- |
-| `Button`, `Field` | Actions in five variants, and labelled inputs whose hint and error are linked with `aria-describedby` |
-| `Drawer`, `useConfirm` | Side panels that trap focus and keep it while saving; confirmations with their own title and action text |
-| `Menu`, `Tabs` | Overflow and account menus with arrow keys; tab lists with roving focus |
-| `Toast` | Short success and info messages that do not move focus |
-| `Avatar`, `Badge` | People shown by name and initials, never by email; small status labels |
-| `EmptyState`, `Skeleton`, `ErrorState` | The loading, empty and failed states of a view, with a next step or a retry |
+| Piece                                  | Use it for                                                                                               |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `Button`, `Field`                      | Actions in five variants, and labelled inputs whose hint and error are linked with `aria-describedby`    |
+| `Drawer`, `useConfirm`                 | Side panels that trap focus and keep it while saving; confirmations with their own title and action text |
+| `Menu`, `Tabs`                         | Overflow and account menus with arrow keys; tab lists with roving focus                                  |
+| `Toast`                                | Short success and info messages that do not move focus                                                   |
+| `Avatar`, `Badge`                      | People shown by name and initials, never by email; small status labels                                   |
+| `EmptyState`, `Skeleton`, `ErrorState` | The loading, empty and failed states of a view, with a next step or a retry                              |
 
 Unsaved form input that should survive an ended session goes through `shared/lib/formDraft.ts`. The API client marks requests as activity only after real keyboard, pointer or touch use (`src/api/activity.ts`), so polling never keeps an idle session alive.
 
