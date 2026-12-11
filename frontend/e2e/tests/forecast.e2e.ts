@@ -5,7 +5,12 @@ import {
   type HistoricalTask,
   type HistoricalSprint,
 } from '../support/forecast-history.ts';
-import { expect, test, isoDate } from '../support/fixtures.ts';
+import {
+  expect,
+  test,
+  isoDate,
+  chooseAccountItem,
+} from '../support/fixtures.ts';
 
 test.use({ actionTimeout: 10_000 });
 
@@ -235,10 +240,8 @@ test('forecasts real project and epic work from historical throughput and sprint
   expect(points.remaining).toBe(6);
   expect(points.history).toHaveLength(4);
   await expect(page.getByText(/Fewer than 6 complete periods/)).toBeVisible();
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-  await page
-    .getByRole('combobox', { name: 'Language', exact: true })
-    .selectOption('SV');
+  await chooseAccountItem(page, 'Switch to dark mode');
+  await chooseAccountItem(page, 'Svenska');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
     page.getByRole('heading', { name: 'Prognoser', exact: true }),

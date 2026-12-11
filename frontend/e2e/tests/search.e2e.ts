@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test } from '../support/fixtures.ts';
+import { expect, test, chooseAccountItem } from '../support/fixtures.ts';
 
 interface Project {
   id: number;
@@ -95,14 +95,14 @@ test('searches from the command palette, jumps to a task key and shows the short
   // The same palette in dark mode.
   await page.keyboard.press('Escape');
   await expect(palette).toBeHidden();
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await chooseAccountItem(page, 'Switch to dark mode');
   await page.keyboard.press('Control+K');
   await input.fill(word);
   await expect(option).toBeVisible();
   await expectFilterContrast(palette);
   await expectAccessible(page, 'search-palette-dark');
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await chooseAccountItem(page, 'Switch to light mode');
   await page.keyboard.press('Control+K');
   await input.fill(word);
   await expect(option).toHaveAttribute('aria-selected', 'true');

@@ -19,6 +19,8 @@ export type MenuItem =
       /** Makes the item a radio choice, for example a language. */
       checked?: boolean;
       description?: string;
+      /** Language of the label when it differs from the page, e.g. "Svenska". */
+      lang?: string;
     }
   | { key: string; separator: true }
   | { key: string; heading: string };
@@ -166,6 +168,7 @@ export function Menu({
                 type="button"
                 role={item.checked === undefined ? 'menuitem' : 'menuitemradio'}
                 aria-checked={item.checked}
+                lang={item.lang}
                 tabIndex={index === focusIndex ? 0 : -1}
                 disabled={item.disabled}
                 className={

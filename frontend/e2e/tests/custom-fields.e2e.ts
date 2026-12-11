@@ -1,6 +1,6 @@
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test } from '../support/fixtures.ts';
+import { expect, test, chooseAccountItem } from '../support/fixtures.ts';
 
 test.use({ actionTimeout: 10_000 });
 
@@ -234,12 +234,8 @@ test('edits all five field types, filters board and search, exports exact values
   await expect(
     page.getByText('Precise delivery', { exact: true }),
   ).toBeVisible();
-  await page
-    .getByRole('button', { name: 'Switch to dark mode', exact: true })
-    .click();
-  await page
-    .getByRole('combobox', { name: 'Language', exact: true })
-    .selectOption('SV');
+  await chooseAccountItem(page, 'Switch to dark mode');
+  await chooseAccountItem(page, 'Svenska');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('link', { name: 'Anpassade fält', exact: true }).click();
   await expect(

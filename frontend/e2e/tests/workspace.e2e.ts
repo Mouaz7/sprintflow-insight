@@ -1,5 +1,11 @@
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, isoDate, openView, test } from '../support/fixtures.ts';
+import {
+  expect,
+  isoDate,
+  openView,
+  test,
+  chooseAccountItem,
+} from '../support/fixtures.ts';
 
 interface Project {
   id: number;
@@ -140,9 +146,9 @@ test('creates a project, sprint, story and task, then plans the story into the s
     sprintId,
   );
 
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await chooseAccountItem(page, 'Switch to dark mode');
   await expectAccessible(page, 'backlog-dark');
-  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await chooseAccountItem(page, 'Switch to light mode');
 });
 
 test('keeps Swedish overview cards within their columns on a phone', async ({

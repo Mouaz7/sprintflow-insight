@@ -23,7 +23,8 @@
 ## Var hittar jag funktionerna?
 
 - **Uppgifter:** öppna Etiketter och checklista, eller Kommentarer på ett uppgiftskort.
-- **Toppmenyn:** notisklockan visar dina personliga notiser.
+- **Toppmenyn:** notisklockan visar dina personliga notiser. Kontomenyn (ditt namn längst till höger) samlar profil, språk, ljust eller mörkt tema och utloggning.
+- **Sidomenyn:** klicka på en grupprubrik, till exempel Insikter, för att fälla ihop eller öppna gruppen. Valet sparas i webbläsaren, och gruppen med sidan du står på öppnas alltid.
 - **Projekt:** välj en mall vid skapande, eller öppna Arkiverade projekt.
 - **Papperskorg:** återställ ett objekt, eller välj permanent radering efter bekräftelse.
 - **Kalender/Retrospektiv:** välj ett projekt och, för retrospektivet, en sprint.
@@ -81,7 +82,7 @@ Tryck **Ctrl+K** (**⌘K** på Mac) eller **/**, eller klicka på **Sök** i sid
 - **Sökningen** förstår svenska och engelska böjningar ("inloggning" hittar "Inloggningen", "redirect" hittar "redirected"), räcker med början av ett ord och tål små stavfel i titlar. De ord som matchade markeras. Bästa träff kommer först, och **Visa fler träffar** hämtar nästa sida.
 - **Uppgifts-id:** skriv `SF-123` och tryck Enter för att hoppa direkt till uppgiften, även innan träfflistan har laddats.
 - **Navigering:** en uppgift eller kommentar öppnar tavlan i rätt projekt, filtrerad på uppgiftens id. En story öppnar projektets backlog, en epic öppnar roadmapen med epicen vald, en sprint sprintvyn och ett projekt översikten.
-- **Kommandon:** utan sökord visar paletten kommandon som "Gå till tavlan", "Ny uppgift" och "Kortkommandon". Skriver du något filtreras även kommandona.
+- **Kommandon:** utan sökord visar paletten kommandon som "Gå till tavlan", "Ny uppgift" och "Kortkommandon". Varje vy i arbetsytan har ett "Gå till"-kommando. Skriver du något filtreras även kommandona.
 - **Tangentbord:** piltangenterna flyttar mellan träffar, Enter öppnar och Esc stänger. Paletten följer WAI-ARIA-mönstret combobox med lista, så skärmläsare läser upp vald träff och antalet träffar.
 
 ### Kortkommandon
@@ -185,7 +186,7 @@ Burndown uses the shared line chart. The chart catalogue also includes bars, sca
 
 Tavlan, öppna kommentarstrådar och notisklockan uppdateras när andra arbetar i samma projekt. Du behöver inte ladda om sidan. Egna osparade utkast behålls när nya data hämtas. Även ändringar som berör flera uppgifter, exempelvis när en story flyttas till papperskorgen, uppdaterar projektets vyer.
 
-Välj **Pausa projektets liveuppdateringar** i sidhuvudet för att pausa projektflödet i den öppna fliken. Välj **Återuppta projektets liveuppdateringar** för att hämta aktuella projektdata. Navigation och egna ändringar kan fortfarande hämta data. Delad text har en egen anslutning.
+Knappen **Live** i sidhuvudet visar att projektflödet är igång. Klicka på den för att pausa flödet i den öppna fliken; knappen visar då **Pausad**. Klicka igen för att återuppta och hämta aktuella projektdata. Navigation och egna ändringar kan fortfarande hämta data. Delad text har en egen anslutning.
 
 Sidhuvudet visar andra projektmedlemmars initialer. Håll pekaren över närvaron för namn och vilken uppgift de har öppen; skärmläsare får samma information. Flera flikar sammanförs till en person. Indikatorn visar om liveuppdateringarna är anslutna eller återansluter. Efter ett avbrott hämtas missade händelser automatiskt; om historiken har gallrats uppdateras projektets data i stället.
 

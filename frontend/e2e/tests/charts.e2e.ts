@@ -1,5 +1,5 @@
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test } from '../support/fixtures.ts';
+import { expect, test, chooseAccountItem } from '../support/fixtures.ts';
 
 test('reads real burndown data with keyboard and table alternatives in both themes', async ({
   page,
@@ -33,6 +33,6 @@ test('reads real burndown data with keyboard and table alternatives in both them
   expect(await table.getByRole('row').count()).toBeGreaterThan(2);
   await expect(table.getByRole('row').last()).toContainText('3');
   await expectAccessible(page, 'metrics-shared-chart-light');
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await chooseAccountItem(page, 'Switch to dark mode');
   await expectAccessible(page, 'metrics-shared-chart-dark');
 });

@@ -97,6 +97,20 @@ export async function openView(page: Page, name: string): Promise<void> {
   ).toBeVisible();
 }
 
+/** Opens the header's account menu and picks an entry, e.g. a theme or language. */
+export async function chooseAccountItem(
+  page: Page,
+  name: string,
+): Promise<void> {
+  await page.getByRole('button', { name: /(account menu|kontomeny)$/ }).click();
+  const menu = page.getByRole('menu');
+  await menu
+    .getByRole('menuitem', { name, exact: true })
+    .or(menu.getByRole('menuitemradio', { name, exact: true }))
+    .click();
+  await expect(menu).toBeHidden();
+}
+
 export function isoDate(offsetDays: number): string {
   return new Date(Date.now() + offsetDays * 86_400_000)
     .toISOString()

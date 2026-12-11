@@ -14,11 +14,14 @@ describe('App.workspace', () => {
     sessionStorage.clear();
     vi.unstubAllGlobals();
   });
-  it('keeps log out inside the profile instead of the sidebar', async () => {
+  it('opens the profile from the account menu and keeps log out out of the sidebar', async () => {
     mockSignedIn([]);
     render(<App />);
 
-    fireEvent.click(await screen.findByRole('link', { name: /Leo.*Profile/i }));
+    fireEvent.click(
+      await screen.findByRole('button', { name: /Leo.*account menu$/ }),
+    );
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Profile' }));
 
     expect(document.querySelector('.workspace-online')).toBeNull();
     expect(
@@ -56,7 +59,7 @@ describe('App.workspace', () => {
       screen.getByRole('combobox', { name: 'Project' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('combobox', { name: 'Language' }),
+      screen.getByRole('button', { name: /account menu$/ }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('link', { name: 'Sprints' }));

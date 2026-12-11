@@ -108,7 +108,8 @@ describe('App.projects', () => {
       ).toBe(true),
     );
 
-    fireEvent.click(screen.getByRole('link', { name: /Leo.*Profile/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Leo.*account menu$/ }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Profile' }));
     fireEvent.click(await screen.findByRole('tab', { name: 'Security' }));
     fireEvent.change(screen.getByLabelText('Current password'), {
       target: { value: 'old-password' },

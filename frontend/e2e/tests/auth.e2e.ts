@@ -1,6 +1,11 @@
 import { expectAccessible } from '../support/a11y.ts';
 import { Api, newAccount, removeAccount } from '../support/api.ts';
-import { expect, navigationItem, test } from '../support/fixtures.ts';
+import {
+  expect,
+  navigationItem,
+  test,
+  chooseAccountItem,
+} from '../support/fixtures.ts';
 
 test('registers, signs out and signs in again through the UI', async ({
   page,
@@ -32,8 +37,8 @@ test('registers, signs out and signs in again through the UI', async ({
     registered = true;
     await expectAccessible(page, 'overview-empty');
 
-    // Since A6 the account entry is a link to /profile.
-    await page.getByRole('link', { name: /· Profile$/ }).click();
+    // The account menu in the header leads to the profile.
+    await chooseAccountItem(page, 'Profile');
     await page.getByRole('button', { name: 'Log out', exact: true }).click();
     await expect(
       page.getByRole('button', { name: 'Log in', exact: true }),

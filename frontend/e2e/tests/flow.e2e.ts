@@ -1,6 +1,6 @@
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test } from '../support/fixtures.ts';
+import { expect, test, chooseAccountItem } from '../support/fixtures.ts';
 
 test.use({ actionTimeout: 10_000 });
 
@@ -106,10 +106,8 @@ test('analyses real history, keeps WIP advisory and reads the same report on a S
     path: testInfo.outputPath('flow-desktop.png'),
     fullPage: true,
   });
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-  await page
-    .getByRole('combobox', { name: 'Language', exact: true })
-    .selectOption('SV');
+  await chooseAccountItem(page, 'Switch to dark mode');
+  await chooseAccountItem(page, 'Svenska');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
     page.getByRole('heading', { name: 'Flödesanalys', exact: true }),

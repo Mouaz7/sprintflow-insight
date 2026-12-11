@@ -17,6 +17,26 @@ export const GO_TO = [
   label: SearchTextKey;
 }[];
 
+/** Every other workspace view, reachable from the palette without a key. */
+export const PALETTE_VIEWS = [
+  { view: 'dashboard', label: 'goDashboard' },
+  { view: 'calendar', label: 'goCalendar' },
+  { view: 'poker', label: 'goPoker' },
+  { view: 'flow', label: 'goFlow' },
+  { view: 'forecast', label: 'goForecast' },
+  { view: 'time', label: 'goTime' },
+  { view: 'updates', label: 'goUpdates' },
+  { view: 'retrospective', label: 'goRetrospective' },
+  { view: 'fields', label: 'goFields' },
+  { view: 'automation', label: 'goAutomation' },
+  { view: 'data', label: 'goData' },
+  { view: 'profile', label: 'goProfile' },
+  { view: 'trash', label: 'goTrash' },
+] as const satisfies readonly {
+  view: WorkspaceView;
+  label: SearchTextKey;
+}[];
+
 export const SEQUENCE_TIMEOUT_MS = 1000;
 
 export type ShortcutHandlers = {

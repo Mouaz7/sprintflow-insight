@@ -1,7 +1,12 @@
 import type { Locator } from '@playwright/test';
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test, openView } from '../support/fixtures.ts';
+import {
+  expect,
+  test,
+  openView,
+  chooseAccountItem,
+} from '../support/fixtures.ts';
 
 async function choose(dialog: Locator, name: string, id: number) {
   await dialog
@@ -207,10 +212,8 @@ test('plans epics, rejects dependency cycles and updates blocked work and PERT i
     'value',
     '1',
   );
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-  await page
-    .getByRole('combobox', { name: 'Language', exact: true })
-    .selectOption('SV');
+  await chooseAccountItem(page, 'Switch to dark mode');
+  await chooseAccountItem(page, 'Svenska');
   await expect(
     page.getByRole('heading', { name: 'Färdplan', exact: true }),
   ).toBeVisible();

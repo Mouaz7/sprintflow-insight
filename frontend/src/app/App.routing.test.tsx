@@ -114,9 +114,8 @@ describe('App.routing', () => {
     });
     await waitFor(() => expect(heading).toHaveFocus());
     expect(document.title).toBe('Projects · SprintFlow');
-    fireEvent.change(screen.getByRole('combobox', { name: 'Language' }), {
-      target: { value: 'SV' },
-    });
+    fireEvent.click(screen.getByRole('button', { name: /account menu$/ }));
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Svenska' }));
     await waitFor(() => expect(document.title).toBe('Projekt · SprintFlow'));
   });
 
