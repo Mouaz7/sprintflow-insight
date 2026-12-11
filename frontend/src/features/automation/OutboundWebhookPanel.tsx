@@ -143,6 +143,7 @@ export default function OutboundWebhookPanel({
             <input readOnly value={issued.secret} autoComplete="off" />
           </label>
           <button
+            className="secondary-action"
             type="button"
             onClick={() => {
               setIssued(undefined);

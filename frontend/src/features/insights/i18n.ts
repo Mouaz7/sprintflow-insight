@@ -7,6 +7,8 @@ export const insightsText = defineLexicon({
     // Overview
     yourWorkspace: 'YOUR WORKSPACE',
     chooseProject: 'Choose a project',
+    exportCsv: 'Export CSV',
+    exportPdf: 'Export PDF',
     sharedSpace: 'Start with a shared space for your team.',
     nextInitiative: 'Your next initiative starts here',
     createProjectHint: 'Create a project for tasks, sprints and delivery data.',
@@ -197,6 +199,8 @@ export const insightsText = defineLexicon({
   SV: {
     yourWorkspace: 'DIN ARBETSYTA',
     chooseProject: 'Välj ett projekt',
+    exportCsv: 'Exportera CSV',
+    exportPdf: 'Exportera PDF',
     sharedSpace: 'Börja med en gemensam plats för ditt team.',
     nextInitiative: 'Ditt nästa initiativ börjar här',
     createProjectHint:

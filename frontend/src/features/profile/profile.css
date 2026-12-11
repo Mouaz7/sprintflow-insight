@@ -17,11 +17,11 @@
   color: var(--text);
   background: var(--surface-raised);
   font:
-    800 28px Manrope,
+    800 28px 'Manrope Variable',
     sans-serif;
   overflow: hidden;
   font:
-    800 22px Manrope,
+    800 22px 'Manrope Variable',
     sans-serif;
 }
 .profile-identity-avatar img {
@@ -133,7 +133,7 @@
   background: var(--surface);
   color: var(--text);
   font:
-    800 30px Manrope,
+    800 30px 'Manrope Variable',
     sans-serif;
   overflow: hidden;
 }

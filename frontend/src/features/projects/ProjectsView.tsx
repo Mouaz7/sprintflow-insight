@@ -89,7 +89,8 @@ export function ProjectsView({
             className="primary-action"
             onClick={() => setEditor({})}
           >
-            + {t('createProject')}
+            <InterfaceIcon name="plus" size={16} />
+            {t('createProject')}
           </button>
         }
       />

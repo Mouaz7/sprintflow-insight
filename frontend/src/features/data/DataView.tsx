@@ -468,6 +468,7 @@ function ProjectData({ project }: { project: Project }) {
             error={localizeMessage(audit.error?.message ?? '', language)}
           />
           <button
+            className="secondary-action"
             type="button"
             disabled={verification.isPending}
             onClick={() => verification.mutate()}

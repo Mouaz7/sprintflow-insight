@@ -127,7 +127,7 @@ export const dataText = defineLexicon({
     failure: 'Begäran kunde inte slutföras. Ditt utkast finns kvar.',
     titleField: 'Titel',
     descriptionField: 'Beskrivning',
-    storyPoints: 'Berättelsepoäng',
+    storyPoints: 'Storypoäng',
     assigneeEmail: 'Ansvarigs e-post',
     labels: 'Etiketter (semikolonseparerade)',
     dueAt: 'Förfallodatum',

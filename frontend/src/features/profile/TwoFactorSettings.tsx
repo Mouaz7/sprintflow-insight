@@ -159,7 +159,11 @@ export default function TwoFactorSettings() {
               </li>
             ))}
           </ul>
-          <button type="button" onClick={() => setRecovery([])}>
+          <button
+            className="secondary-action"
+            type="button"
+            onClick={() => setRecovery([])}
+          >
             {t('mfaHideCodes')}
           </button>
         </div>

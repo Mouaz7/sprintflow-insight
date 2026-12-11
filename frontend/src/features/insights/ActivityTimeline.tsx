@@ -1,4 +1,7 @@
+import { useQuery } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
+import { membersQuery } from '../../api/queries';
+import { memberName } from '../../shared/ui/Identity';
 import { api } from '../../api/client';
 import type { Activity } from '../../api/contracts';
 import { useLanguage, useT } from '../../shared/i18n/LanguageProvider';
@@ -22,6 +25,7 @@ export function ActivityTimeline({
   const t = useT(insightsText);
   const { language, format } = useLanguage();
   const confirm = useConfirm();
+  const members = useQuery(membersQuery(projectId)).data;
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<Activity>();
@@ -94,7 +98,7 @@ export function ActivityTimeline({
                         )}
                       </time>
                       <h3>{activitySummary(item, language)}</h3>
-                      <small>{item.actorEmail}</small>
+                      <small>{memberName(members, item.actorEmail)}</small>
                     </div>
                     {canManage && (
                       <div className="card-actions">

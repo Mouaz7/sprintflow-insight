@@ -13,6 +13,7 @@ export type ChartGeometry = {
 export function geometry(
   data: readonly ChartRow[],
   stacked: boolean,
+  width = 720,
 ): ChartGeometry {
   const values = data.flatMap((row) =>
     stacked ? [row.values.reduce((sum, n) => sum + n, 0)] : [...row.values],
@@ -25,7 +26,7 @@ export function geometry(
   const minimum = Math.min(0, ...values);
   const maximum = Math.max(1, ...values);
   const left = 56,
-    right = 704,
+    right = width - 16,
     top = 20,
     bottom = 194;
   return {

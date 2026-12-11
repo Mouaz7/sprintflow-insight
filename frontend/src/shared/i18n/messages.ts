@@ -67,7 +67,7 @@ const swedish: Record<string, string> = {
   'Map the workflow state to an application state.':
     'Koppla arbetsflödets status till en status i appen.',
   'Story points must be an integer from 0 to 1000.':
-    'Berättelsepoäng måste vara ett heltal mellan 0 och 1000.',
+    'Storypoäng måste vara ett heltal mellan 0 och 1000.',
   'Assignee must be a current project member.':
     'Ansvarig måste vara en nuvarande projektmedlem.',
   'Use at most 12 labels of 1–32 characters, separated by semicolons.':

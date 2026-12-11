@@ -35,6 +35,7 @@
   overflow-wrap: anywhere;
 }
 .roadmap-help {
+  max-width: 80ch;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -46,6 +47,7 @@
   display: block;
   width: 100%;
   min-width: 960px;
+  max-width: 1120px;
   fill: var(--text);
   font-size: var(--text-meta);
 }

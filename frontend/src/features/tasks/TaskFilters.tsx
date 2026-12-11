@@ -295,6 +295,7 @@ export function TaskFilters({ controller }: { controller: UseTaskBoardState }) {
         <p role="alert">
           {localizeMessage(customMatches.error.message, language)}{' '}
           <button
+            className="text-button"
             type="button"
             onClick={() => {
               void customMatches.refetch();

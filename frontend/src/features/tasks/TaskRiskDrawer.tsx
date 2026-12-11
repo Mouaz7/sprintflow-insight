@@ -13,7 +13,7 @@ const features = {
     'Comments in the last seven days',
     'Kommentarer de senaste sju dagarna',
   ],
-  STORY_POINTS: ['Story points', 'Berättelsepoäng'],
+  STORY_POINTS: ['Story points', 'Storypoäng'],
   DEPENDENCY_DEPTH: [
     'Unfinished dependency chain',
     'Kedja av oavslutade beroenden',
@@ -71,7 +71,11 @@ export default function TaskRiskDrawer({
           {sv
             ? 'Sprintrisken kunde inte hämtas.'
             : 'Could not load sprint risk.'}{' '}
-          <button type="button" onClick={() => void risk.refetch()}>
+          <button
+            className="text-button"
+            type="button"
+            onClick={() => void risk.refetch()}
+          >
             {sv ? 'Försök igen' : 'Retry'}
           </button>
         </p>

@@ -227,6 +227,9 @@
   border-radius: var(--radius-md);
   background: var(--surface-raised);
 }
+.task-detail-facts > * {
+  min-width: 0;
+}
 .task-detail-facts dt {
   color: var(--muted);
   font-size: var(--text-small);

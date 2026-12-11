@@ -26,6 +26,7 @@
   margin: 0 0 12px;
 }
 .flow-help {
+  max-width: 80ch;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -81,6 +82,8 @@
   overflow-wrap: anywhere;
 }
 .flow-work-list a {
+  display: inline-block;
+  padding-block: 4px;
   color: var(--accent-text);
   text-underline-offset: 3px;
 }

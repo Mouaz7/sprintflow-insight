@@ -171,13 +171,13 @@ function LiveToggle({
   return (
     <button
       type="button"
-      className={`live-toggle live-${state}`}
+      className={`theme-toggle live-toggle live-${state}`}
       aria-label={t(paused ? 'pausedAction' : 'liveAction')}
       title={t(paused ? 'resumeLiveUpdates' : 'pauseLiveUpdates')}
       onClick={onToggle}
     >
+      <InterfaceIcon name={paused ? 'pause' : 'live'} />
       <span className="live-dot" aria-hidden="true" />
-      <span>{t(paused ? 'paused' : 'live')}</span>
     </button>
   );
 }

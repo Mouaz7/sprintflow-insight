@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router';
@@ -108,6 +109,7 @@ function ProjectPoker({ project }: { project: Project }) {
             aria-expanded={starting}
             onClick={() => setStarting(!starting)}
           >
+            <InterfaceIcon name="plus" size={16} />
             {t('newSession')}
           </button>
         )}

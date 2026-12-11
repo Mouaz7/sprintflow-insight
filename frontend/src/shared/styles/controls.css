@@ -2,7 +2,8 @@
 .workspace-shell select,
 .workspace-shell textarea,
 .auth-page input,
-.auth-page select {
+.auth-page select,
+.unsubscribe-page select {
   width: 100%;
   min-height: var(--control-height);
   padding: 7px 10px;
@@ -113,6 +114,32 @@ input[type='file']::file-selector-button {
 .card-actions .danger-action {
   color: var(--danger-text);
   border-color: var(--danger-line);
+}
+.card-actions .primary-action {
+  color: var(--on-accent);
+  border-color: transparent;
+  background: var(--accent);
+}
+.card-actions .primary-action:not(:disabled):hover {
+  background: var(--accent-hover);
+}
+/* Links without their own class read as links in the app's accent color. */
+:where(.workspace-shell, .unsubscribe-page) a:where(:not([class])) {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+/* A checkbox or radio sits on the same line as its text. */
+:where(.workspace-shell, .auth-page)
+  label:has(> input:is([type='checkbox'], [type='radio']):first-child) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+:where(.workspace-shell, .auth-page)
+  label
+  > input:is([type='checkbox'], [type='radio']):first-child {
+  flex: none;
+  margin-top: 1px;
 }
 .danger-button {
   color: var(--on-danger);

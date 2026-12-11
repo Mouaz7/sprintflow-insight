@@ -75,15 +75,21 @@ describe('Workspace feature components', () => {
     );
   });
   it('retains a failed comment, then persists it and shows moderation controls', async () => {
-    vi.mocked(api)
-      .mockResolvedValueOnce([])
-      .mockRejectedValueOnce(new Error('Connection unavailable'))
-      .mockResolvedValueOnce({
+    const replies: (() => Promise<unknown>)[] = [
+      async () => [],
+      async () => {
+        throw new Error('Connection unavailable');
+      },
+      async () => ({
         id: 9,
         message: 'Keep this draft',
         authorEmail: 'qa@example.com',
         createdAt: '2026-10-12T00:00:00Z',
-      });
+      }),
+    ];
+    vi.mocked(api).mockImplementation(async (path: string) =>
+      path.endsWith('/members') ? [] : replies.shift()?.(),
+    );
     render(
       <TaskDiscussion
         task={task}

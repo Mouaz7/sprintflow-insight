@@ -1,7 +1,18 @@
 /* Imported by its component, not styles.css; still part of the shared design layer (ADR 0018). */
 @layer design {
-  .automation-page > .primary-action {
-    margin-bottom: var(--space-section);
+  .automation-page {
+    display: grid;
+    align-content: start;
+    gap: var(--space-section);
+  }
+  .automation-page > :is(button, p),
+  .automation-page :is(fieldset, details, form) > button {
+    justify-self: start;
+    width: auto;
+  }
+  .automation-page fieldset {
+    display: grid;
+    gap: 8px;
   }
   .automation-rules,
   .automation-page .editor-form {

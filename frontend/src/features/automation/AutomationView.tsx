@@ -1,3 +1,4 @@
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
@@ -90,6 +91,7 @@ function ProjectAutomation({ project }: { project: Project }) {
           className="primary-action"
           onClick={() => edit('new')}
         >
+          <InterfaceIcon name="plus" size={16} />
           {t('newRule')}
         </button>
       )}
@@ -273,6 +275,7 @@ function GithubPanel({
           </label>
           <p>{t('secretHelp')}</p>
           <button
+            className="secondary-action"
             type="button"
             onClick={() => {
               setIssued(undefined);
@@ -395,7 +398,11 @@ function GithubPanel({
               />{' '}
               {t('doneOnMerge')}
             </label>
-            <button type="submit" disabled={!draftRules}>
+            <button
+              className="secondary-action"
+              type="submit"
+              disabled={!draftRules}
+            >
               {t('saveGithubStatusRules')}
             </button>
           </fieldset>

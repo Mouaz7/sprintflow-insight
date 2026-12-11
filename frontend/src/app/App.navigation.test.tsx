@@ -157,9 +157,7 @@ describe('App.navigation', () => {
     const live = await screen.findByRole('button', {
       name: 'Live, pause live project updates',
     });
-    expect(live).toHaveTextContent('Live');
     fireEvent.click(live);
     expect(live).toHaveAccessibleName('Paused, resume live project updates');
-    expect(live).toHaveTextContent('Paused');
   });
 });

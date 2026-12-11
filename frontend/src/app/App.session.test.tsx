@@ -148,7 +148,7 @@ describe('ended sessions keep the task draft', () => {
     mockWorkspace(() => signedIn);
     const first = render(<App />);
     fireEvent.click(await screen.findByRole('link', { name: 'Tasks' }));
-    fireEvent.click(await screen.findByRole('button', { name: '+ New task' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'New task' }));
     fireEvent.change(await screen.findByLabelText('Title'), {
       target: { value: 'Half-written idea' },
     });
@@ -170,7 +170,7 @@ describe('ended sessions keep the task draft', () => {
     signedIn = true;
     render(<App />);
     fireEvent.click(await screen.findByRole('link', { name: 'Tasks' }));
-    fireEvent.click(await screen.findByRole('button', { name: '+ New task' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'New task' }));
     expect(await screen.findByLabelText('Title')).toHaveValue(
       'Half-written idea',
     );

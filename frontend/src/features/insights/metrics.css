@@ -39,7 +39,7 @@
 }
 .metric-grid strong {
   font:
-    800 var(--text-heading)/1.2 Manrope,
+    800 var(--text-heading)/1.2 'Manrope Variable',
     sans-serif;
   font-variant-numeric: tabular-nums;
 }
