@@ -33,14 +33,14 @@ class SessionTimeoutFlowTest extends HttpFlowTest {
     registerTestUser();
     idleFor(Duration.ofMinutes(20));
 
-    assertThat(request(HttpMethod.GET, "/api/projects", null).getStatusCode())
+    assertThat(request(HttpMethod.GET, "/api/auth/me", null).getStatusCode())
         .isEqualTo(HttpStatus.OK);
     assertThat(remaining()).isBetween(590L, 600L);
 
     var headers = cookieHeaders();
     headers.set(SessionActivity.ACTIVITY_HEADER, "1");
     assertThat(
-            rest.exchange("/api/projects", HttpMethod.GET, new HttpEntity<>(headers), Map.class)
+            rest.exchange("/api/auth/me", HttpMethod.GET, new HttpEntity<>(headers), Map.class)
                 .getStatusCode())
         .isEqualTo(HttpStatus.OK);
     assertThat(remaining()).isBetween(1790L, 1800L);
