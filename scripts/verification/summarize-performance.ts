@@ -26,7 +26,7 @@ const result = {
     reads_per_iteration: 3, think_time_seconds: 0.1,
     dataset: 'one Scrum project, one sprint, one story, 23 tasks',
     jvm_flags: process.env.K6_JVM_FLAGS ?? '-Xms256m -Xmx512m -XX:ActiveProcessorCount=2',
-    postgres: process.env.K6_DATABASE_LABEL ?? '16.10-alpine, Docker cpus=2,memory=512m',
+    postgres: process.env.K6_DATABASE_LABEL ?? '16.16-alpine, Docker cpus=2,memory=512m',
     endpoints: ['GET /api/projects', 'GET /api/tasks?projectId=<fixture>', 'GET /api/projects/<fixture>/metrics'],
   },
   metrics: {

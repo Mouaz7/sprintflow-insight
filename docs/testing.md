@@ -17,7 +17,7 @@ The frontend build is needed to package the UI; backend-only tests can run with 
 
 ## Database and feature suites
 
-`PostgresTestContainer` starts one `postgres:16.10-alpine` instance per JVM, wired to Spring through container-backed `JdbcConnectionDetails`. Override the image explicitly with `-Dpostgres.test.image=postgres:16.x-alpine` when testing an upgrade; CI uses the pinned default. Testcontainers cleans up disposable containers when the JVM exits. PostgreSQL durability settings are relaxed only in the shared throwaway test container.
+`PostgresTestContainer` starts one `postgres:16.16-alpine` instance per JVM, wired to Spring through container-backed `JdbcConnectionDetails`. Override the image explicitly with `-Dpostgres.test.image=postgres:16.x-alpine` when testing an upgrade; CI uses the pinned default. Testcontainers cleans up disposable containers when the JVM exits. PostgreSQL durability settings are relaxed only in the shared throwaway test container.
 
 Eight HTTP suites extend `HttpFlowTest`: accounts, projects, backlog, sprints, tasks, collaboration, metrics and recycle bin. Common authentication, CSRF and fixture helpers live in the base. Existing account-security tests cover Google verification, recovery-code reset and password changes invalidating other JDBC sessions; request-contract tests cover typed preferences. Spring contexts share a database, so fixtures must use unique names and must not assume empty tables. Do not enable parallel suite execution without isolating these shared fixtures.
 

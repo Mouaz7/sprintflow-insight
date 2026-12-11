@@ -34,7 +34,7 @@
         <!-- Slow, opt-in JUnit tags; run with -Dtest.excludedGroups=none. -->
         <test.excludedGroups>benchmark</test.excludedGroups>
         <!-- Pinned PostgreSQL image for tests; keep in step with compose.yaml. -->
-        <postgres.test.image>postgres:16.10-alpine</postgres.test.image>
+        <postgres.test.image>postgres:16.16-alpine</postgres.test.image>
     </properties>
 
     <dependencies>
