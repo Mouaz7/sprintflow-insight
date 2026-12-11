@@ -257,9 +257,7 @@ test('forecasts real project and epic work from historical throughput and sprint
     fullPage: true,
   });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page
-    .getByRole('combobox', { name: 'Språk', exact: true })
-    .selectOption('EN');
+  await chooseAccountItem(page, 'English');
   const empty = await api.json<{ id: number }>('/projects', 'POST', {
     name: 'A second forecast project',
   });
