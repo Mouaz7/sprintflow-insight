@@ -1,6 +1,11 @@
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test, chooseAccountItem } from '../support/fixtures.ts';
+import {
+  expect,
+  test,
+  chooseAccountItem,
+  taskAction,
+} from '../support/fixtures.ts';
 
 test.use({ actionTimeout: 10_000 });
 
@@ -71,9 +76,7 @@ test('edits all five field types, filters board and search, exports exact values
   const card = page
     .locator('.task-board article')
     .filter({ has: page.getByText('Precise delivery', { exact: true }) });
-  await card
-    .getByRole('button', { name: 'Custom fields', exact: true })
-    .click();
+  await taskAction(card, 'Custom fields');
   const drawer = page.getByRole('dialog');
   await drawer
     .getByRole('textbox', { name: 'Reference', exact: true })
@@ -103,6 +106,8 @@ test('edits all five field types, filters board and search, exports exact values
   expect(snapshot.values.map((value) => value.value)).toContain(
     '9007199254740993.123456',
   );
+  // Filter options are folded away until opened.
+  await page.getByText('Filters and export', { exact: true }).click();
   await page
     .getByRole('combobox', { name: 'Custom field', exact: true })
     .selectOption({ label: 'Budget' });
@@ -161,9 +166,7 @@ test('edits all five field types, filters board and search, exports exact values
   await page
     .getByRole('button', { name: 'Clear field filter', exact: true })
     .click();
-  await card
-    .getByRole('button', { name: 'Custom fields', exact: true })
-    .click();
+  await taskAction(card, 'Custom fields');
   await drawer
     .getByRole('textbox', { name: 'Budget', exact: true })
     .fill('777');
@@ -287,10 +290,7 @@ test('allows viewer inspection, clears removed memberships and keeps archived va
       storyPoints: 1,
     });
     await page.goto('/tasks');
-    await page
-      .locator('.task-board article')
-      .getByRole('button', { name: 'Custom fields', exact: true })
-      .click();
+    await taskAction(page.locator('.task-board article'), 'Custom fields');
     const drawer = page.getByRole('dialog');
     await drawer
       .getByRole('combobox', { name: 'Reviewer', exact: true })
@@ -307,10 +307,7 @@ test('allows viewer inspection, clears removed memberships and keeps archived va
     await peer
       .getByRole('link', { name: 'Back to tasks', exact: true })
       .click();
-    await peer
-      .locator('.task-board article')
-      .getByRole('button', { name: 'Custom fields', exact: true })
-      .click();
+    await taskAction(peer.locator('.task-board article'), 'Custom fields');
     await expect(
       peer.getByRole('dialog').getByText(viewer.email, { exact: true }),
     ).toBeVisible();
@@ -332,10 +329,7 @@ test('allows viewer inspection, clears removed memberships and keeps archived va
       archived: true,
     });
     await page.reload();
-    await page
-      .locator('.task-board article')
-      .getByRole('button', { name: 'Custom fields', exact: true })
-      .click();
+    await taskAction(page.locator('.task-board article'), 'Custom fields');
     await expect(
       page.getByRole('dialog').getByText('Not set', { exact: true }),
     ).toBeVisible();

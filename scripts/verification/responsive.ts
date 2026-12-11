@@ -18,7 +18,7 @@ async function checkLayout(page: Page, label: string, workspace = true) {
     return {
       width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth,
       scrollHeight: document.documentElement.scrollHeight,
-      clipped: [...document.querySelectorAll('button:not(.notification-bell),h1,h2,h3,p')].filter(el => visible(el) && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2).map(el => ({ tag: el.tagName, class: el.className, text: el.textContent?.slice(0, 70) })),
+      clipped: [...document.querySelectorAll('button:not(.notification-bell),h1,h2,h3,p')].filter(el => visible(el) && !el.closest('.sr-only') && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2).map(el => ({ tag: el.tagName, class: el.className, text: el.textContent?.slice(0, 70) })),
       smallTargets: matchMedia('(pointer: coarse)').matches || innerWidth < 768
         ? [...document.querySelectorAll('button,summary,.export-actions a,nav a,.account-profile')].filter(el => visible(el) && (el.getBoundingClientRect().height < 43.9 || el.getBoundingClientRect().width < 43.9)).map(el => el.textContent?.slice(0, 50)) : [],
       tinyFields: innerWidth < 768 ? [...document.querySelectorAll('input:not([type=checkbox]):not([type=hidden]),select,textarea')].filter(el => visible(el) && getComputedStyle(el).opacity !== '0' && parseFloat(getComputedStyle(el).fontSize) < 16).map(el => el.className) : [],

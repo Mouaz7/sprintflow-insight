@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Story, Task } from '../api/contracts';
 import { BacklogManager } from '../features/planning/BacklogView';
@@ -73,8 +73,8 @@ describe('Virtualized board and backlog (5,000 items)', () => {
     // Every column header still counts all of its 1,250 tasks.
     expect(screen.getAllByText('1250')).toHaveLength(4);
     expect(container.querySelectorAll('*').length).toBeLessThan(3000);
-    await waitFor(() => expect(attachmentReads.length).toBeGreaterThan(0));
-    expect(attachmentReads.length).toBeLessThanOrEqual(cards.length);
+    // Compact cards load nothing per task; attachments load in the detail panel.
+    expect(attachmentReads).toHaveLength(0);
   });
 
   it('renders a 5,000-story backlog as a bounded window of table rows', async () => {

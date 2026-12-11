@@ -1,5 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { localizeMessage } from '../../shared/i18n/messages';
+import { personLabel } from '../../shared/ui/Identity';
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { emptyTaskFilters } from './filterCriteria';
 import type { UseTaskBoardState } from './useTaskBoard';
 
@@ -46,9 +48,64 @@ export function TaskFilters({ controller }: { controller: UseTaskBoardState }) {
     loadError,
   } = controller;
   const search = useRef<HTMLInputElement>(null);
-  const [initiallyOpen] = useState(
-    () => window.matchMedia?.('(min-width: 768px)').matches ?? true,
-  );
+  const dueText = {
+    overdue: t('overdue'),
+    'has-date': t('hasDueDate'),
+    'no-date': t('noDueDate'),
+  } as Record<string, string>;
+  const assigneeName = (email: string) => {
+    const member = members.find((item) => item.email === email);
+    return personLabel(member?.displayName, email);
+  };
+  // Each active filter, shown as a chip that removes it.
+  const chips = [
+    labelFilter && {
+      key: 'label',
+      text: `${t('chipLabel')}: ${labelFilter}`,
+      clear: () => setLabelFilter(''),
+    },
+    statusFilter && {
+      key: 'status',
+      text: `${t('chipStatus')}: ${labels[statusFilter as keyof typeof labels] ?? statusFilter}`,
+      clear: () => setStatusFilter(''),
+    },
+    sprintFilter && {
+      key: 'sprint',
+      text: `${t('sprint')}: ${
+        sprintFilter === 'unassigned'
+          ? t('productBacklogFilter')
+          : (sprints.find((sprint) => String(sprint.id) === sprintFilter)
+              ?.name ?? sprintFilter)
+      }`,
+      clear: () => setSprintFilter(''),
+    },
+    assigneeFilter && {
+      key: 'assignee',
+      text: `${t('assignee')}: ${
+        assigneeFilter === 'unassigned'
+          ? t('noAssignee')
+          : assigneeName(assigneeFilter)
+      }`,
+      clear: () => setAssigneeFilter(''),
+    },
+    dueFilter && {
+      key: 'due',
+      text: `${t('chipDue')}: ${dueText[dueFilter] ?? dueFilter}`,
+      clear: () => setDueFilter(''),
+    },
+    blockedOnly && {
+      key: 'blocked',
+      text: t('blocked'),
+      clear: () => setBlockedOnly(false),
+    },
+    customCondition && {
+      key: 'custom',
+      text: t('customFieldChip'),
+      clear: () => setCustomCondition(null),
+    },
+  ].filter((chip) => !!chip);
+  // The options stay folded away unless a filter is already active.
+  const [initiallyOpen] = useState(() => chips.length > 0);
   const [optionsVisited, setOptionsVisited] = useState(initiallyOpen);
   if (projectId === undefined) return null;
   const exportsUnavailable =
@@ -77,6 +134,26 @@ export function TaskFilters({ controller }: { controller: UseTaskBoardState }) {
           </button>
         )}
       </div>
+      {!!chips.length && (
+        <ul className="filter-chips" aria-label={t('activeFilters')}>
+          {chips.map((chip) => (
+            <li key={chip.key}>
+              <button
+                type="button"
+                className="filter-chip"
+                aria-label={t('removeFilter', { name: chip.text })}
+                onClick={() => {
+                  chip.clear();
+                  search.current?.focus();
+                }}
+              >
+                <span>{chip.text}</span>
+                <InterfaceIcon name="close" size={12} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="form-guide" role="status">
         {exportQuery &&
           !loading &&
@@ -162,7 +239,7 @@ export function TaskFilters({ controller }: { controller: UseTaskBoardState }) {
             <option value="unassigned">{t('noAssignee')}</option>
             {members.map((member) => (
               <option key={member.id} value={member.email}>
-                {member.email}
+                {personLabel(member.displayName, member.email)}
               </option>
             ))}
           </select>

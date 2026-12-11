@@ -1,6 +1,6 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 // Feature components need the query client and language providers.
-import { renderWithProviders as render } from '../test/render';
+import { openTask, renderWithProviders as render } from '../test/render';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../api/client';
 import { ActivityTimeline } from '../features/insights/ActivityTimeline';
@@ -113,7 +113,8 @@ it('closes an unchanged task without a false dirty warning when the local date d
   );
   try {
     render(<TasksView projectId={1} hasProjects />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    const panel = await openTask('Timezone task');
+    fireEvent.click(within(panel).getByRole('button', { name: 'Edit' }));
     expect(screen.getByLabelText('Due date')).toHaveValue('2026-10-24');
     fireEvent.click(screen.getByRole('button', { name: 'Close panel' }));
     await waitFor(() =>
@@ -200,15 +201,16 @@ it('waits for a status update before blocking with the returned task version', a
     return path === '/tasks?projectId=1' ? [task] : [];
   });
   render(<TasksView projectId={1} hasProjects />);
-  const status = await screen.findByRole('combobox', { name: 'Move to' });
+  const panel = await openTask('Rapid changes');
+  const status = within(panel).getByRole('combobox', { name: 'Move to' });
   fireEvent.change(status, { target: { value: 'In Progress' } });
-  expect(screen.getByRole('button', { name: 'Block' })).toBeDisabled();
-  expect(screen.getByRole('button', { name: 'Edit' })).toBeDisabled();
+  expect(within(panel).getByRole('button', { name: 'Block' })).toBeDisabled();
+  expect(within(panel).getByRole('button', { name: 'Edit' })).toBeDisabled();
   finish({ ...task, version: 1, status: 'In Progress' });
   await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'Block' })).toBeEnabled(),
+    expect(within(panel).getByRole('button', { name: 'Block' })).toBeEnabled(),
   );
-  fireEvent.click(screen.getByRole('button', { name: 'Block' }));
+  fireEvent.click(within(panel).getByRole('button', { name: 'Block' }));
   fireEvent.change(screen.getByLabelText('Block reason'), {
     target: { value: 'Waiting' },
   });

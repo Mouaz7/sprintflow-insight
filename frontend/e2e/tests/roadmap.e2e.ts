@@ -6,6 +6,7 @@ import {
   test,
   openView,
   chooseAccountItem,
+  moveTask,
 } from '../support/fixtures.ts';
 
 async function choose(dialog: Locator, name: string, id: number) {
@@ -204,7 +205,7 @@ test('plans epics, rejects dependency cycles and updates blocked work and PERT i
   const blocker = page
     .locator('.task-board article')
     .filter({ hasText: first.key });
-  await blocker.getByRole('combobox', { name: 'Move to' }).selectOption('Done');
+  await moveTask(blocker, 'Done');
   await expect(waiting.getByText('WAITING ON DEPENDENCIES')).toHaveCount(0);
   await openView(page, 'Roadmap');
   await page.getByLabel('Focus on an epic').selectOption(String(platform.id));

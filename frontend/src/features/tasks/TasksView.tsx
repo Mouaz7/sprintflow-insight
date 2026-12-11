@@ -21,6 +21,10 @@ const TaskCustomFieldsDrawer = lazy(() =>
   })),
 );
 const TaskRiskDrawer = lazy(() => import('./TaskRiskDrawer'));
+// Loaded on the first card opened, so the board itself stays light.
+const TaskDetail = lazy(() =>
+  import('./TaskDetail').then((m) => ({ default: m.TaskDetail })),
+);
 export function TasksView(props: TasksViewProps) {
   const controller = useTaskBoard(props);
   const {
@@ -52,6 +56,9 @@ export function TasksView(props: TasksViewProps) {
   const [customTask, setCustomTask] = useState<Task>();
   const [sharedTask, setSharedTask] = useState<Task>();
   const [riskTask, setRiskTask] = useState<Task>();
+  const [detailId, setDetailId] = useState<number>();
+  // Read the task from the board so the panel follows saves and live updates.
+  const detailTask = controller.tasks.find((task) => task.id === detailId);
   const [fieldsSaved, setFieldsSaved] = useState(false);
   useTaskPresence(
     projectId,
@@ -59,6 +66,7 @@ export function TasksView(props: TasksViewProps) {
       blocking?.id ??
       customTask?.id ??
       sharedTask?.id ??
+      detailTask?.id ??
       (panelOpen ? controller.editing?.id : undefined),
   );
   return (
@@ -137,17 +145,28 @@ export function TasksView(props: TasksViewProps) {
           {loading && <p role="status">{t('loadingTasks')}</p>}
           <Board
             controller={controller}
-            onRisk={setRiskTask}
-            onSharedText={setSharedTask}
-            onCustomFields={
-              customFields.data?.length
-                ? (task) => {
-                    setFieldsSaved(false);
-                    setCustomTask(task);
-                  }
-                : undefined
-            }
+            onOpen={(task) => setDetailId(task.id)}
           />
+          {detailTask && (
+            <Suspense fallback={null}>
+              <TaskDetail
+                key={detailTask.id}
+                task={detailTask}
+                controller={controller}
+                onClose={() => setDetailId(undefined)}
+                onRisk={setRiskTask}
+                onSharedText={setSharedTask}
+                onCustomFields={
+                  customFields.data?.length
+                    ? (task) => {
+                        setFieldsSaved(false);
+                        setCustomTask(task);
+                      }
+                    : undefined
+                }
+              />
+            </Suspense>
+          )}
           {sharedTask && sharedTask.projectId === projectId && (
             <Suspense fallback={<p role="status">{t('loadingTasks')}</p>}>
               <SharedTextDrawer

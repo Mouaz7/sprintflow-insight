@@ -87,6 +87,8 @@ try {
       [12, /Ny anteckning|New note/, 'retro'],
     ] as const) {
       await nav(view);
+      // Task actions live in the detail panel that a board card opens.
+      if (topic === 'customFieldValues') await page.locator('.task-card-open').first().click();
       const button = page.getByRole('button', { name: trigger }).first();
       await button.waitFor();
       await button.click();

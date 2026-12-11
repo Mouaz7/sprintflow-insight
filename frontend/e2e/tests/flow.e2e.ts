@@ -1,6 +1,11 @@
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test, chooseAccountItem } from '../support/fixtures.ts';
+import {
+  expect,
+  test,
+  chooseAccountItem,
+  moveTask,
+} from '../support/fixtures.ts';
 
 test.use({ actionTimeout: 10_000 });
 
@@ -93,10 +98,7 @@ test('analyses real history, keeps WIP advisory and reads the same report on a S
   ).toBeVisible();
   await expect(page.locator('.task-board article')).toHaveCount(1);
   // The advisory limit must never prevent an authorised task transition.
-  await page
-    .locator('.task-board article')
-    .getByRole('combobox', { name: 'Move to' })
-    .selectOption('Review');
+  await moveTask(page.locator('.task-board article'), 'Review');
   await expect(page.getByText('WIP: 1 / 1', { exact: true })).toBeVisible();
   await page.goto('/flow?days=7');
   await expect(

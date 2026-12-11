@@ -59,8 +59,9 @@
   letter-spacing: normal;
 }
 .task-board article {
+  position: relative;
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 12px;
   padding: 12px;
   border: 1px solid var(--line);
@@ -71,8 +72,64 @@
 .task-board article:last-child {
   margin-bottom: 0;
 }
-.task-board article:focus-within {
+.task-board article:is(:hover, :focus-within) {
+  border-color: var(--input-line);
   box-shadow: var(--surface-shadow);
+}
+/* The whole card opens the detail panel; the title button carries the name. */
+.task-card-open {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.task-card-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.task-card-open:focus-visible {
+  outline: none;
+}
+.task-board article:has(.task-card-open:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+.task-card-open > strong {
+  font-size: var(--text-body);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.task-board article.is-overdue .task-card-open > strong {
+  color: var(--danger-text);
+}
+.task-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.task-card-meta .is-overdue {
+  color: var(--danger-text);
+  font-weight: 650;
+}
+.task-card-unassigned {
+  font-style: italic;
+}
+.task-board[data-dragging] > section {
+  border-style: dashed;
+}
+.task-board > section[data-drop-target] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .task-board article[draggable='true'] {
   cursor: grab;
@@ -94,12 +151,15 @@
 .task-board article.is-overdue {
   border-color: var(--danger-line);
 }
-.task-board .blocked-label,
-.task-board article.is-overdue > strong {
+.blocked-label {
   color: var(--danger-text);
+  font-size: var(--text-small);
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 /* B0: task identifiers (SF-123) and project keys use tabular monospace so they align and scan. */
 .task-board .task-key,
+.task-detail .task-key,
 .project-key {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: var(--text-small);
@@ -125,15 +185,45 @@
   min-height: var(--compact-control-height);
   padding: 5px 8px;
 }
-.task-board .card-actions {
+.task-detail {
+  display: grid;
+  gap: 16px;
+}
+.task-detail-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 6px;
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
 }
-.task-board .card-actions button {
-  padding: 5px 8px;
+.task-detail-facts dt {
+  color: var(--muted);
   font-size: var(--text-small);
+}
+.task-detail-facts dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.task-detail-facts dd.is-overdue {
+  color: var(--danger-text);
+  font-weight: 650;
+}
+.task-detail-description {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.task-detail .task-status-control {
+  display: grid;
+  gap: 4px;
+}
+.task-detail .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .empty-column {
   padding: 16px 8px;
@@ -213,4 +303,29 @@
   text-align: start;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 8px 4px 12px;
+  border: 1px solid var(--accent-line, var(--line));
+  border-radius: var(--radius-pill);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  font-size: var(--text-small);
+  font-weight: 650;
+  cursor: pointer;
+}
+.filter-chip:hover {
+  border-color: var(--accent);
 }

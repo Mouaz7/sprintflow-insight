@@ -1,5 +1,13 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, type RenderOptions } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+  type RenderOptions,
+} from '@testing-library/react';
+import { expect } from 'vitest';
 import type { ReactElement, ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import type { Language } from '../api/contracts';
@@ -44,4 +52,19 @@ export function renderWithProviders(
     </TestProviders>
   );
   return { client, ...render(ui, { wrapper, ...options }) };
+}
+
+/** Opens a task's detail panel from its board card and returns the panel. */
+export async function openTask(title: string): Promise<HTMLElement> {
+  const card = (await screen.findByText(title)).closest('article');
+  const open = card?.querySelector<HTMLButtonElement>('.task-card-open');
+  if (!open) throw new Error(`No card for ${title}`);
+  fireEvent.click(open);
+  return screen.findByRole('dialog', { name: title });
+}
+
+/** Closes the open task panel with its close button. */
+export async function closeTask(panel: HTMLElement): Promise<void> {
+  fireEvent.click(within(panel).getByRole('button', { name: 'Close panel' }));
+  await waitFor(() => expect(panel).not.toBeInTheDocument());
 }

@@ -1,6 +1,12 @@
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test } from '../support/fixtures.ts';
+import {
+  expect,
+  test,
+  moveTask,
+  taskAction,
+  boardColumn,
+} from '../support/fixtures.ts';
 
 test.use({ actionTimeout: 10_000 });
 
@@ -87,26 +93,22 @@ test('updates two browsers, preserves comment drafts and recovers a dropped conn
     const peerCard = peer
       .locator('.task-board article')
       .filter({ hasText: 'Shared live task' });
-    await peerCard
-      .getByRole('combobox', { name: 'Move to' })
-      .selectOption('In Progress');
+    await moveTask(peerCard, 'In Progress');
     const ownerCard = page
       .locator('.task-board article')
       .filter({ hasText: 'Shared live task' });
     await expect(
-      ownerCard.getByRole('combobox', { name: 'Move to' }),
-    ).toHaveValue('In Progress');
+      boardColumn(page, 'In Progress').locator('article', {
+        hasText: 'Shared live task',
+      }),
+    ).toBeVisible();
     // Ten-second assertion excludes the bell's sixty-second polling fallback.
     await expect(
       page.getByRole('button', { name: /Notifications/ }),
     ).toHaveAccessibleName(/1/);
 
-    await ownerCard
-      .getByRole('button', { name: 'Comments', exact: true })
-      .click();
-    await peerCard
-      .getByRole('button', { name: 'Comments', exact: true })
-      .click();
+    await taskAction(ownerCard, 'Comments');
+    await taskAction(peerCard, 'Comments');
     const ownerThread = page.getByRole('dialog', {
       name: 'Comments · Shared live task',
       exact: true,
@@ -210,22 +212,19 @@ test('updates two browsers, preserves comment drafts and recovers a dropped conn
     await paused;
     await expectAccessible(page, 'realtime-updates-paused');
 
-    const peerStatus = peer
+    const recovered = 'Recovered after a dropped connection';
+    const peerRecovered = peer
       .locator('.task-board article')
-      .filter({ hasText: 'Recovered after a dropped connection' })
-      .getByRole('combobox', { name: 'Move to' });
-    const ownerStatus = page
-      .locator('.task-board article')
-      .filter({ hasText: 'Recovered after a dropped connection' })
-      .getByRole('combobox', { name: 'Move to' });
-    await peerStatus.selectOption('Review');
-    await expect(peerStatus).toHaveValue('Review');
-    await expect(ownerStatus).toHaveValue('In Progress');
+      .filter({ hasText: recovered });
+    const ownerIn = (column: string) =>
+      boardColumn(page, column).locator('article', { hasText: recovered });
+    await moveTask(peerRecovered, 'Review');
+    await expect(ownerIn('In Progress')).toBeVisible();
     await resumeUpdates.press('Enter');
     await expect(pauseUpdates).toBeFocused();
-    await expect(ownerStatus).toHaveValue('Review');
-    await peerStatus.selectOption('Done');
-    await expect(ownerStatus).toHaveValue('Done');
+    await expect(ownerIn('Review')).toBeVisible();
+    await moveTask(peerRecovered, 'Done');
+    await expect(ownerIn('Done')).toBeVisible();
     expect(peerErrors).toEqual([]);
   } finally {
     await peerContext.setOffline(false);

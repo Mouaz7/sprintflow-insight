@@ -1,4 +1,11 @@
-import { expect, isoDate, test } from '../support/fixtures.ts';
+import type { Locator } from '@playwright/test';
+import {
+  closeTaskPanel,
+  expect,
+  isoDate,
+  openTaskPanel,
+  test,
+} from '../support/fixtures.ts';
 import { expectAccessible } from '../support/a11y.ts';
 
 test('explains the late risk for unfinished work in the active sprint', async ({
@@ -32,9 +39,17 @@ test('explains the late risk for unfinished work in the active sprint', async ({
   await task('Backlog task', 'To Do');
 
   await page.goto('/tasks');
-  const action = page.getByRole('button', { name: 'Sprint risk', exact: true });
-  await expect(action).toHaveCount(1);
-  await action.click();
+  const card = (title: string) =>
+    page.locator('.task-board article').filter({ hasText: title });
+  const riskAction = (panel: Locator) =>
+    panel.getByRole('button', { name: 'Sprint risk', exact: true });
+  // Only open work in the active sprint offers a risk estimate.
+  for (const title of ['Completed sprint task', 'Backlog task']) {
+    const panel = await openTaskPanel(card(title));
+    await expect(riskAction(panel)).toHaveCount(0);
+    await closeTaskPanel(panel);
+  }
+  await riskAction(await openTaskPanel(card('Open sprint task'))).click();
   const risk = page.getByRole('dialog', {
     name: 'Sprint risk · Open sprint task',
   });

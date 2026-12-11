@@ -1,4 +1,4 @@
-import { expect, test } from '../support/fixtures.ts';
+import { expect, test, moveTask } from '../support/fixtures.ts';
 import { expectAccessible } from '../support/a11y.ts';
 
 test.use({ actionTimeout: 10_000 });
@@ -36,7 +36,7 @@ test('builds a move rule and reads the applied action in the run log', async ({
 
   await page.goto('/tasks');
   const task = page.getByRole('article').filter({ hasText: 'Review contract' });
-  await task.getByLabel('Move to', { exact: true }).selectOption('Review');
+  await moveTask(task, 'Review');
   await expect
     .poll(async () => {
       const current = await api.json<{ labels: string[] }>(`/tasks/${id}`);

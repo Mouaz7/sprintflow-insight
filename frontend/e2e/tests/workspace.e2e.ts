@@ -5,6 +5,8 @@ import {
   openView,
   test,
   chooseAccountItem,
+  moveTask,
+  boardColumn,
 } from '../support/fixtures.ts';
 
 interface Project {
@@ -226,11 +228,14 @@ test('finds, combines and clears board filters on a phone', async ({
     .locator('.task-board > section')
     .filter({ has: toDo })
     .dispatchEvent('drop');
-  const moveTo = calendarCard.getByRole('combobox', { name: 'Flytta till' });
-  await expect(moveTo).toHaveValue('To Do');
-  await moveTo.selectOption('Review');
+  await expect(
+    boardColumn(page, 'Att göra').locator('article', { has: calendarTask }),
+  ).toBeVisible();
+  await moveTask(calendarCard, 'Review');
   await expect(toDo).toBeHidden();
-  await expect(moveTo).toHaveValue('Review');
+  await expect(
+    boardColumn(page, 'Granskning').locator('article', { has: calendarTask }),
+  ).toBeVisible();
 
   await search.fill('släpp');
   await expect(page.getByText('Visar 1 av 2 uppgifter')).toBeVisible();

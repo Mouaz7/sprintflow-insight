@@ -24,6 +24,8 @@ The theme colors stay as they are. `tokens.css` adds scales for radius, text siz
 
 The page guide copy ("How this page works") moved to `pageGuides.ts`, which loads when a guide is opened, hovered or focused. That also took the form guide copy out of the entry chunk: the entry chunk fell from 127.67 kB to 116.96 kB gzip. CSS for the primitives raises the CSS total from about 15 kB to 16.1 kB gzip, so the CSS budget moves from 15 kB to 17 kB. The all-JavaScript total counts every lazy chunk; the new primitives and the separate guide chunks bring it to 430.61 kB, so that budget moves from 430 kB to 440 kB. The entry and per-route budgets do not change.
 
+Phase 3 of the usability work adds the compact task card and the task detail panel. The panel loads on the first card opened, so the Tasks route chunk fell from 20.3 kB to 18.4 kB gzip, but the extra chunk and new components bring the all-JavaScript total to 443.6 kB. That budget moves from 440 kB to 450 kB.
+
 ## Verification
 
 `primitives.test.tsx` covers keyboard use, focus return, timers, translation and axe for each primitive. Storybook stories under Design system/Primitives have light and dark visual baselines with axe checks.

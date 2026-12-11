@@ -22,7 +22,7 @@
 
 ## Var hittar jag funktionerna?
 
-- **Uppgifter:** öppna Etiketter och checklista, eller Kommentarer på ett uppgiftskort.
+- **Uppgifter:** korten visar nyckel, titel, ansvarig, poäng, förfallodatum och etiketter. Klicka på ett kort, eller tryck Enter, för att öppna uppgiftens panel med status, redigering, kommentarer, blockering, etiketter och checklista, bilagor och GitHub-länkar. Dra ett kort till en annan kolumn, eller flytta det med Alt+vänsterpil och Alt+högerpil; flytten läses upp för skärmläsare. Aktiva filter visas som knappar ovanför tavlan, och ett klick tar bort filtret.
 - **Toppmenyn:** notisklockan visar dina personliga notiser. Kontomenyn (ditt namn längst till höger) samlar profil, språk, ljust eller mörkt tema och utloggning.
 - **Sidomenyn:** klicka på en grupprubrik, till exempel Insikter, för att fälla ihop eller öppna gruppen. Valet sparas i webbläsaren, och gruppen med sidan du står på öppnas alltid.
 - **Projekt:** välj en mall vid skapande, eller öppna Arkiverade projekt.

@@ -1,7 +1,7 @@
 import type { APIRequestContext } from '@playwright/test';
 import { Api, newAccount, register, removeAccount } from '../support/api.ts';
 import { expectAccessible } from '../support/a11y.ts';
-import { expect, test } from '../support/fixtures.ts';
+import { expect, test, taskAction } from '../support/fixtures.ts';
 test.use({ actionTimeout: 10_000 });
 
 type Digest = {
@@ -71,11 +71,10 @@ test('inserts an unambiguous mention with the keyboard and delivers a real-time 
     await peer.goto('/tasks');
     await page.goto('/tasks');
     await expect(peer.locator('.presence')).toHaveClass(/presence-live/);
-    await page
-      .locator('.task-board article')
-      .filter({ hasText: 'Mention target' })
-      .getByRole('button', { name: 'Comments', exact: true })
-      .click();
+    await taskAction(
+      page.locator('.task-board article').filter({ hasText: 'Mention target' }),
+      'Comments',
+    );
     const discussion = page.getByRole('dialog', {
       name: 'Comments · Mention target',
     });
