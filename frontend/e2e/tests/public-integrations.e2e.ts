@@ -36,7 +36,7 @@ test('creates a scoped personal token and revokes its public API access', async 
   await tokens.getByRole('button', { name: 'Revoke token' }).click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Confirm' })
+    .getByRole('button', { name: 'Revoke' })
     .click();
   await expect(tokens.getByText('No access tokens yet.')).toBeVisible();
   expect(
@@ -68,7 +68,7 @@ test('configures an outgoing webhook and reads its delivery history', async ({
   await page.getByRole('button', { name: 'Remove webhook' }).click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Confirm' })
+    .getByRole('button', { name: 'Remove' })
     .click();
   await expect(page.getByText('No outgoing webhooks yet.')).toBeVisible();
 });

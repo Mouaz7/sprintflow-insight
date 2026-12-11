@@ -202,7 +202,7 @@ test('preserves a stale administrator draft and makes archived and viewer settin
     await peerPanel.getByRole('button', { name: 'Close panel' }).click();
     await peer
       .getByRole('alertdialog')
-      .getByRole('button', { name: 'Confirm', exact: true })
+      .getByRole('button', { name: 'Discard changes', exact: true })
       .click();
     await peer
       .getByRole('button', { name: 'Set WIP limits', exact: true })

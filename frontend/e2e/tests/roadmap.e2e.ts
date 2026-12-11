@@ -120,7 +120,7 @@ test('plans epics, rejects dependency cycles and updates blocked work and PERT i
   await cycle.getByRole('button', { name: 'Close panel' }).click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Confirm', exact: true })
+    .getByRole('button', { name: 'Discard changes', exact: true })
     .click();
   for (const task of [first, last]) {
     await page
@@ -164,7 +164,7 @@ test('plans epics, rejects dependency cycles and updates blocked work and PERT i
     .click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Confirm', exact: true })
+    .getByRole('button', { name: 'Remove', exact: true })
     .click();
   await expect(
     page.getByText('1 of 2 remaining tasks estimated', { exact: true }),

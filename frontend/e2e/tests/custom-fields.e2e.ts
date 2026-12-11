@@ -185,7 +185,7 @@ test('edits all five field types, filters board and search, exports exact values
     .click();
   await page
     .getByRole('alertdialog')
-    .getByRole('button', { name: 'Confirm', exact: true })
+    .getByRole('button', { name: 'Discard changes', exact: true })
     .click();
   await expect(
     drawer.getByRole('textbox', { name: 'Budget', exact: true }),

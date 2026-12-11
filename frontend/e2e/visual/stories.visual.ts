@@ -11,6 +11,12 @@ const stories = [
   'states--empty',
   'states--loading',
   'states--failure',
+  'primitives--buttons',
+  'primitives--fields',
+  'primitives--menu-open',
+  'primitives--tab-set',
+  'primitives--people',
+  'primitives--toasts',
 ];
 for (const theme of ['light', 'dark'])
   for (const story of stories) {

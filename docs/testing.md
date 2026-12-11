@@ -116,7 +116,7 @@ The fixture cleans up its own account/project on normal completion. Local measur
 
 ## Frontend checks (A5)
 
-`npm run check` in `frontend` runs, in order: ESLint (`typescript-eslint` strict, `react-hooks` including the React Compiler rules, `jsx-a11y`, feature import boundaries; zero warnings) plus the boundary probe `scripts/check-boundaries.ts`, Prettier `--check`, `tsc --noEmit` (with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`), Vitest, the Vite production build and `size-limit` (150 kB gzip JavaScript, 15 kB gzip CSS). `npm run format` rewrites formatting. The structure and rules are described in [ADR 0008](adr/0008-frontend-feature-folders-and-lint.md).
+`npm run check` in `frontend` runs, in order: ESLint (`typescript-eslint` strict, `react-hooks` including the React Compiler rules, `jsx-a11y`, feature import boundaries; zero warnings) plus the boundary probe `scripts/check-boundaries.ts`, Prettier `--check`, `tsc --noEmit` (with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`), Vitest, the Vite production build and `size-limit` (gzip budgets for the entry chunk, each lazy route, all JavaScript and all CSS; the current limits are in `frontend/package.json`). `npm run format` rewrites formatting. The structure and rules are described in [ADR 0008](adr/0008-frontend-feature-folders-and-lint.md).
 
 Tests sit next to the code they cover. Feature tests live in `src/features/<name>/`; App-level flows are split per area in `src/app/App.<area>.test.tsx` and share fixtures from `src/app/appTestFixtures.ts`. A5 moved and split files without behaviour changes: the existing tests only had their imports adapted.
 
