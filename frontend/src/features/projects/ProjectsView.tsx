@@ -84,7 +84,11 @@ export function ProjectsView({
         title={t('title')}
         description={t('description')}
         action={
-          <button className="primary-action" onClick={() => setEditor({})}>
+          <button
+            type="button"
+            className="primary-action"
+            onClick={() => setEditor({})}
+          >
             + {t('createProject')}
           </button>
         }
@@ -92,12 +96,14 @@ export function ProjectsView({
       <Notice error={error} />
       <div className="collection-actions">
         <button
+          type="button"
           aria-pressed={!showArchived}
           onClick={() => setShowArchived(false)}
         >
           {t('activeProjects')}
         </button>
         <button
+          type="button"
           aria-pressed={showArchived}
           onClick={() => setShowArchived(true)}
         >
@@ -139,7 +145,7 @@ export function ProjectsView({
               </small>
             </div>
             <div className="card-actions">
-              <button onClick={() => archive(item)}>
+              <button type="button" onClick={() => archive(item)}>
                 {t(item.archivedAt ? 'unarchive' : 'archive')}
               </button>
               <button type="button" onClick={() => onSelect(item.id)}>
@@ -382,7 +388,7 @@ function ProjectEditor({
         </fieldset>
         <Notice error={error} />
         <div className="editor-footer">
-          <button className="primary-action" disabled={busy}>
+          <button type="submit" className="primary-action" disabled={busy}>
             {t(busy ? 'saving' : project ? 'saveProject' : 'createProject')}
           </button>
         </div>

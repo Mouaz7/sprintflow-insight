@@ -170,6 +170,7 @@ export default function ApiTokenSettings() {
             ))}
           </fieldset>
           <button
+            type="submit"
             className="primary-action"
             disabled={create.isPending || !selected.length}
           >

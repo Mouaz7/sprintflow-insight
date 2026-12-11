@@ -400,6 +400,29 @@ const swedish: Record<string, string> = {
   'Too much work is active at once.': 'För många uppgifter pågår samtidigt.',
   'No current delivery risk was detected.':
     'Ingen aktuell leveransrisk upptäcktes.',
+  // Client-side fallbacks used when a request fails without a server message.
+  'Could not add link.': 'Länken kunde inte läggas till. Försök igen.',
+  'Could not upload file.': 'Filen kunde inte laddas upp. Försök igen.',
+  'Could not remove attachment.': 'Bilagan kunde inte tas bort. Försök igen.',
+  'Could not save task.': 'Uppgiften kunde inte sparas. Försök igen.',
+  'Could not update task.': 'Uppgiften kunde inte uppdateras. Försök igen.',
+  'Could not unblock task.': 'Spärren kunde inte tas bort. Försök igen.',
+  'Could not delete task.': 'Uppgiften kunde inte tas bort. Försök igen.',
+  'Could not save the story.': 'Berättelsen kunde inte sparas. Försök igen.',
+  'Could not delete this story.':
+    'Berättelsen kunde inte tas bort. Försök igen.',
+  'Could not save backlog order.':
+    'Backloggens ordning kunde inte sparas. Försök igen.',
+  'Could not save the sprint.': 'Sprinten kunde inte sparas. Försök igen.',
+  'Could not delete this sprint.': 'Sprinten kunde inte tas bort. Försök igen.',
+  'Could not save comment.': 'Kommentaren kunde inte sparas. Försök igen.',
+  'Could not update membership.':
+    'Medlemskapet kunde inte uppdateras. Försök igen.',
+  'Could not remove member.': 'Medlemmen kunde inte tas bort. Försök igen.',
+  'Could not transfer ownership.':
+    'Ägarskapet kunde inte överlåtas. Försök igen.',
+  'Could not save this update.':
+    'Uppdateringen kunde inte sparas. Försök igen.',
 };
 
 export function localizeMessage(message: string, language: Language): string {

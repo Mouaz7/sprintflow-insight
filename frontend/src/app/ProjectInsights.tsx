@@ -95,7 +95,11 @@ export function ProjectInsightView({
               <p className="form-message error" role="alert">
                 {localizeMessage(error, language)}
               </p>
-              <button className="secondary-action" onClick={onChanged}>
+              <button
+                type="button"
+                className="secondary-action"
+                onClick={onChanged}
+              >
                 {t('tryAgain')}
               </button>
             </div>

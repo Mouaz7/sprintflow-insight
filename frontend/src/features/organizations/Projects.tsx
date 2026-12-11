@@ -32,7 +32,11 @@ export function Projects({
     <section className="analysis-card">
       <h2>{t('projects')}</h2>
       {organization.role !== 'Viewer' && (
-        <button className="primary-action" onClick={() => setNewProject(true)}>
+        <button
+          type="button"
+          className="primary-action"
+          onClick={() => setNewProject(true)}
+        >
           {t('newProject')}
         </button>
       )}
@@ -44,7 +48,7 @@ export function Projects({
               {project.name}
               {project.key && <small> · {project.key}</small>}
             </span>
-            <button onClick={() => onOpenProject(project.id)}>
+            <button type="button" onClick={() => onOpenProject(project.id)}>
               {t('openProject')}
             </button>
           </li>
@@ -129,7 +133,11 @@ function ProjectForm({
           />
         </label>
         <Notice error={action.error?.message} />
-        <button className="primary-action" disabled={action.isPending}>
+        <button
+          type="submit"
+          className="primary-action"
+          disabled={action.isPending}
+        >
           {t('create')}
         </button>
       </form>
@@ -159,7 +167,11 @@ export function Templates({
       <Notice error={query.error?.message ?? remove.error?.message} />
       {query.isPending && <p role="status">{t('loading')}</p>}
       {manage && (
-        <button className="primary-action" onClick={() => setNewTemplate(true)}>
+        <button
+          type="button"
+          className="primary-action"
+          onClick={() => setNewTemplate(true)}
+        >
           {t('createTemplate')}
         </button>
       )}
@@ -172,12 +184,13 @@ export function Templates({
             </span>
             <div className="card-actions">
               {organization.role !== 'Viewer' && (
-                <button onClick={() => setSelected(template)}>
+                <button type="button" onClick={() => setSelected(template)}>
                   {t('useTemplate')}
                 </button>
               )}
               {manage && (
                 <button
+                  type="button"
                   className="danger-action"
                   disabled={remove.isPending}
                   onClick={async () => {
@@ -269,7 +282,11 @@ function NewTemplate({
           />
         </label>
         <Notice error={action.error?.message} />
-        <button className="primary-action" disabled={action.isPending}>
+        <button
+          type="submit"
+          className="primary-action"
+          disabled={action.isPending}
+        >
           {t('create')}
         </button>
       </form>

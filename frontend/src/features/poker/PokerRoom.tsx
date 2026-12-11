@@ -122,6 +122,7 @@ function SessionRoom({
           <div className="poker-actions">
             {data.status === 'VOTING' && (
               <button
+                type="button"
                 className="primary-action"
                 disabled={command.isPending || !data.voters.length}
                 onClick={() => run('reveal')}
@@ -131,6 +132,7 @@ function SessionRoom({
             )}
             {data.status === 'REVEALED' && (
               <button
+                type="button"
                 className="secondary-action"
                 disabled={command.isPending || data.round >= 50}
                 onClick={() => run('revote')}
@@ -139,6 +141,7 @@ function SessionRoom({
               </button>
             )}
             <button
+              type="button"
               className="secondary-action"
               disabled={command.isPending}
               onClick={() => {

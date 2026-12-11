@@ -245,6 +245,7 @@ export function TaskEditor({ controller }: { controller: UseTaskBoardState }) {
         )}
         <div className="form-actions">
           <button
+            type="submit"
             className="primary-action"
             disabled={
               saving || (!editing && (draft.blocked || draftLinksLoading))

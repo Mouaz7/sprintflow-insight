@@ -171,6 +171,7 @@ export function ProfileDetails({
             </button>
           )}
           <button
+            type="submit"
             className="primary-action"
             disabled={saving || readingImage || !dirty}
           >

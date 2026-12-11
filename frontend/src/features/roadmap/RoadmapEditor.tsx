@@ -176,7 +176,7 @@ function EpicForm({
         </label>
       </div>
       <Notice error={error} />
-      <button className="primary-action" disabled={busy}>
+      <button type="submit" className="primary-action" disabled={busy}>
         {t(busy ? 'saving' : 'save')}
       </button>
     </form>
@@ -348,6 +348,7 @@ function WorkForm({
       )}
       <Notice error={error} />
       <button
+        type="submit"
         className="primary-action"
         disabled={
           busy ||

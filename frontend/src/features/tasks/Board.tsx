@@ -175,7 +175,11 @@ export function Board({
         editable={canWrite && !busyTasks.has(task.id)}
         onChange={(changes) => updateTask(task, changes)}
       />
-      <button className="secondary-action" onClick={() => setDiscussion(task)}>
+      <button
+        type="button"
+        className="secondary-action"
+        onClick={() => setDiscussion(task)}
+      >
         {t('comments')}
       </button>
       <TaskAttachments taskId={task.id} />

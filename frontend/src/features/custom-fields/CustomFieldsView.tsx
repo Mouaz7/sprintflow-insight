@@ -91,6 +91,7 @@ function ProjectFields({ project }: { project: Project }) {
         description={t('description')}
         action={
           <button
+            type="button"
             className="primary-action"
             disabled={!canManage || !query.data || query.data.length >= 20}
             onClick={() => {
@@ -146,6 +147,7 @@ function ProjectFields({ project }: { project: Project }) {
                   {canManage && (
                     <div className="custom-field-actions">
                       <button
+                        type="button"
                         className="secondary-action"
                         disabled={deleting !== undefined}
                         onClick={() => {
@@ -156,6 +158,7 @@ function ProjectFields({ project }: { project: Project }) {
                         {t('edit')}
                       </button>
                       <button
+                        type="button"
                         className="secondary-action"
                         disabled={deleting !== undefined}
                         onClick={() => {
@@ -317,7 +320,11 @@ function DefinitionEditor({
         )}
         {!canManage && <p>{t('readonly')}</p>}
         <div className="editor-actions">
-          <button className="primary-action" disabled={saving || !canManage}>
+          <button
+            type="submit"
+            className="primary-action"
+            disabled={saving || !canManage}
+          >
             {t(saving ? 'saving' : 'save')}
           </button>
           <button

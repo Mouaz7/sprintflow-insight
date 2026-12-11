@@ -167,7 +167,9 @@ function ProjectForecast({
         </div>
         <p className="forecast-help">{t('formHint')}</p>
         <div className="forecast-actions">
-          <button className="primary-action">{t('apply')}</button>
+          <button type="submit" className="primary-action">
+            {t('apply')}
+          </button>
           <button
             type="button"
             className="secondary-action"

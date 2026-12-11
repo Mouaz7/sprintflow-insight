@@ -125,7 +125,7 @@ export function PasswordSettings({ email }: { email: string }) {
       </fieldset>
       <Feedback error={error} message={message} />
       <div className="profile-card-footer">
-        <button className="primary-action" disabled={busy}>
+        <button type="submit" className="primary-action" disabled={busy}>
           {t(busy ? 'updating' : 'updatePassword')}
         </button>
       </div>
@@ -191,7 +191,7 @@ export function DeleteAccountSettings({
           />
         </label>
         <Feedback error={error} />
-        <button className="danger-button" disabled={busy}>
+        <button type="submit" className="danger-button" disabled={busy}>
           {t(busy ? 'deletingAccount' : 'deleteMyAccount')}
         </button>
       </form>

@@ -80,6 +80,7 @@ function ProjectPoker({ project }: { project: Project }) {
       {!canWrite && <p className="poker-hint">{t('readonly')}</p>}
       <div className="poker-actions">
         <button
+          type="button"
           className="secondary-action"
           aria-pressed={!closed}
           onClick={() => {
@@ -90,6 +91,7 @@ function ProjectPoker({ project }: { project: Project }) {
           {t('open')}
         </button>
         <button
+          type="button"
           className="secondary-action"
           aria-pressed={closed}
           onClick={() => {
@@ -101,6 +103,7 @@ function ProjectPoker({ project }: { project: Project }) {
         </button>
         {canWrite && (
           <button
+            type="button"
             className="primary-action"
             aria-expanded={starting}
             onClick={() => setStarting(!starting)}

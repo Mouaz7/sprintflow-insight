@@ -122,7 +122,7 @@ function LimitForm({
           />
         </label>
       ))}
-      <button className="primary-action" disabled={busy}>
+      <button type="submit" className="primary-action" disabled={busy}>
         {t(busy ? 'saving' : 'save')}
       </button>
     </form>

@@ -75,6 +75,7 @@ export function TasksView(props: TasksViewProps) {
                 {t('customFields')}
               </Link>
               <button
+                type="button"
                 className="primary-action"
                 disabled={!canWrite}
                 onClick={() => {
@@ -114,6 +115,7 @@ export function TasksView(props: TasksViewProps) {
             <p role="alert">
               {t('fieldsLoadFailed')}{' '}
               <button
+                type="button"
                 onClick={() => {
                   void customFields.refetch();
                 }}

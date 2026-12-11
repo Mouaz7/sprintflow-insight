@@ -162,6 +162,7 @@ export function SavedFilters({
         </select>
       </label>
       <button
+        type="button"
         disabled={busy || items.length >= 30}
         onClick={() => {
           setName('');
@@ -173,6 +174,7 @@ export function SavedFilters({
       {items.some((item) => item.id === selectedValue) && (
         <>
           <button
+            type="button"
             disabled={busy}
             onClick={() => {
               const item = items.find((value) => value.id === selectedValue);
@@ -183,7 +185,12 @@ export function SavedFilters({
           >
             {t('renameFilter')}
           </button>
-          <button disabled={busy} className="danger-action" onClick={remove}>
+          <button
+            type="button"
+            disabled={busy}
+            className="danger-action"
+            onClick={remove}
+          >
             {t('deleteFilter')}
           </button>
         </>
@@ -209,7 +216,11 @@ export function SavedFilters({
               />
             </label>
             <Notice error={error} />
-            <button className="primary-action" disabled={busy || !name.trim()}>
+            <button
+              type="submit"
+              className="primary-action"
+              disabled={busy || !name.trim()}
+            >
               {t('save')}
             </button>
           </form>

@@ -146,7 +146,9 @@ export function MemberManager({
             <option value="Viewer">{roleLabel('Viewer', language)}</option>
           </select>
         </label>
-        <button className="primary-action">{t('addMember')}</button>
+        <button type="submit" className="primary-action">
+          {t('addMember')}
+        </button>
       </form>
       {error && (
         <p className="form-message error" role="alert">

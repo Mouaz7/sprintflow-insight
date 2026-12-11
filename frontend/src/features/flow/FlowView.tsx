@@ -64,7 +64,11 @@ function ProjectFlow({ project }: { project: Project }) {
           </select>
         </label>
         {canManage && (
-          <button className="primary-action" onClick={() => setEditing(true)}>
+          <button
+            type="button"
+            className="primary-action"
+            onClick={() => setEditing(true)}
+          >
             {t('configure')}
           </button>
         )}
@@ -192,6 +196,7 @@ function FlowDetails({ data }: { data: FlowReport }) {
         </ul>
         {data.agingWip.length > limit && (
           <button
+            type="button"
             className="secondary-action"
             onClick={() => setLimit(limit + 50)}
           >

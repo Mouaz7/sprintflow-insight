@@ -499,7 +499,7 @@ function WorkspaceShell() {
               session.projects.length === 0 && (
                 <section className="onboarding-banner">
                   <p>{t('onboardingPrompt')}</p>
-                  <button onClick={() => setGuideOpen(true)}>
+                  <button type="button" onClick={() => setGuideOpen(true)}>
                     {t('showIntroduction')}
                   </button>
                 </section>

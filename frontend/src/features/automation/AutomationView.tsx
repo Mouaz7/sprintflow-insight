@@ -311,6 +311,7 @@ function GithubPanel({
           </label>
           <div className="card-actions">
             <button
+              type="submit"
               className="primary-action"
               disabled={
                 actions.github.isPending || actions.disconnect.isPending

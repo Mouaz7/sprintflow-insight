@@ -161,6 +161,7 @@ function ControlCharts({ data }: { data: FlowReport }) {
           </ul>
           {flagged.length > limit && (
             <button
+              type="button"
               className="secondary-action"
               onClick={() => setLimit(limit + 50)}
             >

@@ -115,7 +115,7 @@ export function DigestSettings() {
             <option key={zone} value={zone} />
           ))}
         </datalist>
-        <button className="primary-action" disabled={conflict}>
+        <button type="submit" className="primary-action" disabled={conflict}>
           {t(mutation.isPending ? 'saving' : 'save')}
         </button>
       </fieldset>

@@ -64,6 +64,7 @@ export function Members({ organization }: { organization: Organization }) {
                     !organization.personal &&
                     member.role !== 'Viewer' && (
                       <button
+                        type="button"
                         disabled={change.isPending}
                         onClick={async () => {
                           if (await confirm(t('transferConfirmation')))
@@ -78,6 +79,7 @@ export function Members({ organization }: { organization: Organization }) {
                       </button>
                     )}
                   <button
+                    type="button"
                     className="danger-action"
                     disabled={change.isPending}
                     onClick={async () => {
@@ -135,7 +137,9 @@ function RoleEditor({
             ))}
         </select>
       </label>
-      <button disabled={busy || selected === role}>{t('saveRole')}</button>
+      <button type="submit" disabled={busy || selected === role}>
+        {t('saveRole')}
+      </button>
     </form>
   );
 }
@@ -154,7 +158,11 @@ export function Teams({ organization }: { organization: Organization }) {
       <Notice error={teams.error?.message ?? change.error?.message} />
       {teams.isPending && <p role="status">{t('loading')}</p>}
       {manage && (
-        <button className="primary-action" onClick={() => edit({})}>
+        <button
+          type="button"
+          className="primary-action"
+          onClick={() => edit({})}
+        >
           {t('newTeam')}
         </button>
       )}
@@ -166,15 +174,16 @@ export function Teams({ organization }: { organization: Organization }) {
               {team.name} <small>· {team.memberCount}</small>
             </span>
             <div className="card-actions">
-              <button onClick={() => setDetails(team)}>
+              <button type="button" onClick={() => setDetails(team)}>
                 {t('teamMembers')}
               </button>
               {manage && (
                 <>
-                  <button onClick={() => edit({ team })}>
+                  <button type="button" onClick={() => edit({ team })}>
                     {t('renameTeam')}
                   </button>
                   <button
+                    type="button"
                     className="danger-action"
                     disabled={change.isPending}
                     onClick={async () => {
@@ -252,7 +261,11 @@ function TeamForm({
           />
         </label>
         <Notice error={change.error?.message} />
-        <button className="primary-action" disabled={change.isPending}>
+        <button
+          type="submit"
+          className="primary-action"
+          disabled={change.isPending}
+        >
           {team ? title : t('create')}
         </button>
       </form>
@@ -308,6 +321,7 @@ function TeamMembers({
             <span>{person.name || person.email}</span>
             {manage && (
               <button
+                type="button"
                 className="danger-action"
                 onClick={() =>
                   action.mutate({
@@ -346,6 +360,7 @@ function TeamMembers({
             </select>
           </label>
           <button
+            type="submit"
             className="primary-action"
             disabled={action.isPending || !member}
           >
@@ -420,7 +435,11 @@ export function Invitations({ organization }: { organization: Organization }) {
               ))}
           </select>
         </label>
-        <button className="primary-action" disabled={issue.isPending}>
+        <button
+          type="submit"
+          className="primary-action"
+          disabled={issue.isPending}
+        >
           {t('createInvite')}
         </button>
       </form>
@@ -461,6 +480,7 @@ export function Invitations({ organization }: { organization: Organization }) {
               {t('expires')} {format.dateTime(invitation.expiresAt)}
             </small>
             <button
+              type="button"
               disabled={revoke.isPending}
               onClick={async () => {
                 if (await confirm(t('revokeConfirmation'))) {

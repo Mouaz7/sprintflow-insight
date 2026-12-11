@@ -193,6 +193,7 @@ export default function OutboundWebhookPanel({
             ))}
           </fieldset>
           <button
+            type="submit"
             className="primary-action"
             disabled={create.isPending || !events.length}
           >

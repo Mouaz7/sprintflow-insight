@@ -174,6 +174,7 @@ export function StoryEditor({ controller }: { controller: UseBacklogState }) {
         )}
         <div className="form-actions">
           <button
+            type="submit"
             className="primary-action"
             disabled={
               saving ||

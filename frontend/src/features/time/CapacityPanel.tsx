@@ -113,6 +113,7 @@ export function CapacityPanel({
             </dl>
             {canWrite && (canManage || member.userId === userId) && (
               <button
+                type="button"
                 className="secondary-action"
                 onClick={() => setEditing(member)}
               >
