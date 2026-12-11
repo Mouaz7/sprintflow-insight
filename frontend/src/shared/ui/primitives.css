@@ -347,3 +347,28 @@
     background-position: 0% 0;
   }
 }
+/* Two or more pressed-state buttons shown as one control. */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+.segmented > button {
+  min-height: var(--compact-control-height);
+  padding: 4px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented > button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+}

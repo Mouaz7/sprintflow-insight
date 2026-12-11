@@ -154,7 +154,6 @@ function WorkspaceShell() {
     document.title = viewTitle ? `${viewTitle} · SprintFlow` : 'SprintFlow';
   }, [viewTitle]);
   const [guideOpen, setGuideOpen] = useState(false);
-  const [guideDismissed, setGuideDismissed] = useState(false);
   const [preferenceError, setPreferenceError] = useState('');
   const [selectedProjectId, setSelectedProjectId] = useState<
     number | undefined
@@ -192,8 +191,6 @@ function WorkspaceShell() {
   const canCreateTask =
     !activeProject?.archivedAt &&
     ['Owner', 'Admin', 'Member'].includes(projectRole.data?.role ?? '');
-  const guideAvailable =
-    !guideDismissed && preferences.data?.onboardingCompleted === false;
 
   useEffect(() => {
     try {
@@ -354,17 +351,6 @@ function WorkspaceShell() {
                 <Link to="/profile">{t('setUpMfa')}</Link>
               </section>
             )}
-            {guideAvailable &&
-              !session.user.mfaEnrollmentRequired &&
-              view === 'overview' &&
-              session.projects.length === 0 && (
-                <section className="onboarding-banner">
-                  <p>{t('onboardingPrompt')}</p>
-                  <button type="button" onClick={() => setGuideOpen(true)}>
-                    {t('showIntroduction')}
-                  </button>
-                </section>
-              )}
             <Outlet context={context} />
           </main>
         </EditorProjectContext>
@@ -373,7 +359,6 @@ function WorkspaceShell() {
         <Onboarding
           onClose={() => {
             setGuideOpen(false);
-            setGuideDismissed(true);
           }}
           onNavigate={selectView}
         />

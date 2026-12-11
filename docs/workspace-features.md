@@ -17,7 +17,7 @@
 | Sparade filter | Personliga filter per projekt, Mina uppgifter/Blockerat, spara/byt namn/radera |
 | Retrospektiv | Det gick bra/Att förbättra/Nästa steg, redigering och moderering per sprint |
 | Tillgänglighet | Namngivna kontroller, tangentbord, fokus, 44 px kontroller, befintligt stöd för minskad rörelse och temakontroller; ett `<main>`, skip-länk, fokus på sidrubriken vid sidbyte och axe-tester (mål WCAG 2.2 AA) |
-| Introduktion | Valfri guide, sparat slutförande och möjlighet att öppna den igen från profilen |
+| Introduktion | Checklistan Kom igång på Översikt (projekt, uppgift, kollega, sprint) bockar av sig själv från riktiga data och kan döljas; guiden kan öppnas igen från profilen |
 | Delade rapporter | Ögonblicksbild, bekräftelse före delning, sju dagars giltighet, återkallelse och utskrift |
 
 ## Var hittar jag funktionerna?
@@ -30,6 +30,7 @@
 - **Kalender/Retrospektiv:** välj ett projekt och, för retrospektivet, en sprint.
 - **Mätvärden:** skapa eller återkalla en delbar rapportlänk.
 - **Profil → Inställningar:** språk, tema, notiser och introduktion.
+- **Översikt:** klicka på ett nyckeltal för att öppna vyn bakom siffran, eller på en uppgift för att öppna dess panel på tavlan. En del som inte laddar har en knapp för att försöka igen.
 
 Den aktuella vyn sparas per konto och webbläsarflik och återställs när sidan laddas om. Aktivt projekt sparas också. Okända sparade vyer öppnar Översikt.
 

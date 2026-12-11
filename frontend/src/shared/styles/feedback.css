@@ -1,6 +1,7 @@
 /* Subtle feedback uses the existing palette and card shapes. */
 @media (hover: hover) {
-  .dashboard-task-list > button:hover {
+  .dashboard-task-list > :is(a, button):hover,
+  .overview-grid article:has(.stat-link:hover) {
     background: var(--surface-raised);
   }
   .account-profile:hover {

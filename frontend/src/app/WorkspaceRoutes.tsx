@@ -14,6 +14,11 @@ const OrganizationView = lazy(
 const DataView = lazy(() =>
   import('../features/data/DataView').then((m) => ({ default: m.DataView })),
 );
+const GettingStarted = lazy(() =>
+  import('../features/onboarding/GettingStarted').then((m) => ({
+    default: m.GettingStarted,
+  })),
+);
 const OverviewView = lazy(() =>
   import('../features/insights/OverviewView').then((m) => ({
     default: m.OverviewView,
@@ -118,6 +123,15 @@ function OverviewRoute() {
       project={activeProject}
       onNavigate={selectView}
       onNewTask={requestTask}
+      intro={
+        <Suspense fallback={null}>
+          <GettingStarted
+            projectId={activeProject?.id}
+            onNavigate={selectView}
+            onNewTask={requestTask}
+          />
+        </Suspense>
+      }
     />
   );
 }
@@ -181,7 +195,10 @@ function AutomationRoute() {
 
 function TasksRoute() {
   const location = useLocation();
-  const taskKey = new URLSearchParams(location.search).get('task') ?? '';
+  const params = new URLSearchParams(location.search);
+  const taskKey = params.get('task') ?? '';
+  // `open=1` also opens the task's panel, e.g. from the overview.
+  const openTask = params.get('open') === '1';
   const {
     session,
     activeProject,
@@ -193,6 +210,7 @@ function TasksRoute() {
     <TasksView
       key={activeProjectId}
       focusTaskKey={taskKey}
+      openFocusTask={openTask}
       focusRequestKey={location.key}
       hasProjects={session.projects.length > 0}
       projectId={activeProjectId}

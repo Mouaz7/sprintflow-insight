@@ -1,6 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 import type { Project, WorkspaceView } from '../../api/contracts';
-import { sprintsQuery, tasksQuery } from '../../api/queries';
+import { membersQuery, sprintsQuery, tasksQuery } from '../../api/queries';
+import { personLabel } from '../../shared/ui/Identity';
 import { useLanguage, useT } from '../../shared/i18n/LanguageProvider';
 import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 import { PageHeader } from '../../shared/ui/ui';
@@ -12,10 +15,13 @@ export function OverviewView({
   project,
   onNavigate,
   onNewTask,
+  intro,
 }: {
   project?: Project | undefined;
   onNavigate: (view: WorkspaceView) => void;
   onNewTask: () => void;
+  /** Shown above the page content, e.g. the getting-started checklist. */
+  intro?: ReactNode;
 }) {
   const t = useT(insightsText);
   const { language, format } = useLanguage();
@@ -29,6 +35,12 @@ export function OverviewView({
   const tasksResult = useQuery({ ...tasksQuery(projectId), enabled });
   const sprintsResult = useQuery({ ...sprintsQuery(projectId), enabled });
   const activityResult = useQuery({ ...activityQuery(projectId), enabled });
+  const membersResult = useQuery({ ...membersQuery(projectId), enabled });
+  const nameOf = (email: string) =>
+    personLabel(
+      membersResult.data?.find((member) => member.email === email)?.displayName,
+      email,
+    );
   const metrics = metricsResult.data;
   const tasks = tasksResult.data;
   const sprints = sprintsResult.data;
@@ -48,6 +60,7 @@ export function OverviewView({
           title={t('chooseProject')}
           description={t('sharedSpace')}
         />
+        {intro}
         <div className="empty-state">
           <InterfaceIcon name="projects" />
           <h2>{t('nextInitiative')}</h2>
@@ -80,7 +93,7 @@ export function OverviewView({
       t('completion'),
       metrics ? `${metrics.completionRate ?? 0}%` : '—',
       t('ofAllWork'),
-      'overview',
+      'metrics',
     ],
     [
       t('throughput'),
@@ -100,9 +113,22 @@ export function OverviewView({
     ],
   ] as const;
   function sectionState(path: string, ready: boolean, empty: string) {
+    const retry = {
+      [`/projects/${id}/metrics`]: metricsResult.refetch,
+      [`/tasks?projectId=${id}`]: tasksResult.refetch,
+      [`/sprints?projectId=${id}`]: sprintsResult.refetch,
+      [`/projects/${id}/activity`]: activityResult.refetch,
+    }[path];
     return failed.includes(path) ? (
       <p className="form-message error" role="alert">
-        {t('sectionFailed')}
+        {t('sectionFailed')}{' '}
+        <button
+          type="button"
+          className="text-button"
+          onClick={() => void retry?.()}
+        >
+          {t('retrySection')}
+        </button>
       </p>
     ) : (
       <p className="quiet-state" role={ready ? undefined : 'status'}>
@@ -123,19 +149,23 @@ export function OverviewView({
           </button>
         }
       />
+      {intro}
       {failed.includes(`/projects/${id}/metrics`) &&
         sectionState(`/projects/${id}/metrics`, false, '')}
       <div className="overview-grid">
-        {cards.map(([label, value, detail, icon]) => (
+        {cards.map(([label, value, detail, view], index) => (
           <article key={label}>
-            <div>
-              <span>{label}</span>
-              <span className="stat-icon">
-                <InterfaceIcon name={icon} />
-              </span>
-            </div>
-            <strong>{value}</strong>
-            <small>{detail}</small>
+            {/* The whole card leads to the view behind the number. */}
+            <Link className="stat-link" to={`/${view}`}>
+              <div>
+                <span>{label}</span>
+                <span className="stat-icon">
+                  <InterfaceIcon name={index === 1 ? 'overview' : view} />
+                </span>
+              </div>
+              <strong>{value}</strong>
+              <small>{detail}</small>
+            </Link>
           </article>
         ))}
       </div>
@@ -157,10 +187,13 @@ export function OverviewView({
           {work?.length ? (
             <div className="dashboard-task-list">
               {work.map((task) => (
-                <button
-                  type="button"
+                <Link
                   key={task.id}
-                  onClick={() => onNavigate('tasks')}
+                  to={
+                    task.key
+                      ? `/tasks?task=${encodeURIComponent(task.key)}&open=1`
+                      : '/tasks'
+                  }
                 >
                   <span
                     className={
@@ -170,12 +203,16 @@ export function OverviewView({
                   />
                   <span>
                     <strong>{task.title}</strong>
-                    <small>{task.assigneeEmail || t('unassigned')}</small>
+                    <small>
+                      {task.assigneeEmail
+                        ? nameOf(task.assigneeEmail)
+                        : t('unassigned')}
+                    </small>
                   </span>
                   <span className="status-badge">
                     {boardStatus(t, task.status)}
                   </span>
-                </button>
+                </Link>
               ))}
             </div>
           ) : (
@@ -244,7 +281,8 @@ export function OverviewView({
                   <div>
                     <strong>{activitySummary(item, language)}</strong>
                     <small>
-                      {item.actorEmail} · {format.dateTime(item.createdAt)}
+                      {nameOf(item.actorEmail)} ·{' '}
+                      {format.dateTime(item.createdAt)}
                     </small>
                   </div>
                 </article>

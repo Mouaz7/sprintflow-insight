@@ -147,3 +147,18 @@ it('shows active filters as chips that remove them', async () => {
     }),
   ).toBeInTheDocument();
 });
+
+it('opens the linked task panel when asked to', async () => {
+  renderWithProviders(
+    <TasksView
+      projectId={1}
+      hasProjects
+      focusTaskKey="SF-5"
+      focusRequestKey="link"
+      openFocusTask
+    />,
+  );
+  expect(
+    await screen.findByRole('dialog', { name: 'Write the release notes' }),
+  ).toBeInTheDocument();
+});

@@ -39,6 +39,8 @@ export type TasksViewProps = {
   /** Opens the board filtered to this task key, e.g. from search. */
   focusTaskKey?: string | undefined;
   focusRequestKey?: string | undefined;
+  /** Also open the focused task's detail panel once the board has it. */
+  openFocusTask?: boolean | undefined;
 };
 export function useTaskBoard({
   hasProjects,

@@ -57,6 +57,20 @@ export function TasksView(props: TasksViewProps) {
   const [sharedTask, setSharedTask] = useState<Task>();
   const [riskTask, setRiskTask] = useState<Task>();
   const [detailId, setDetailId] = useState<number>();
+  // A link such as /tasks?task=SF-3&open=1 opens that task once it loads.
+  const openSource = props.openFocusTask
+    ? `${props.focusRequestKey ?? ''}:${props.focusTaskKey ?? ''}`
+    : '';
+  const [openedSource, setOpenedSource] = useState('');
+  if (openSource && openedSource !== openSource) {
+    const target = controller.tasks.find(
+      (task) => task.key === props.focusTaskKey,
+    );
+    if (target) {
+      setOpenedSource(openSource);
+      setDetailId(target.id);
+    }
+  }
   // Read the task from the board so the panel follows saves and live updates.
   const detailTask = controller.tasks.find((task) => task.id === detailId);
   const [fieldsSaved, setFieldsSaved] = useState(false);
