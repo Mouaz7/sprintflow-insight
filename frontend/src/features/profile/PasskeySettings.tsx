@@ -92,7 +92,7 @@ export default function PasskeySettings() {
               disabled={remove.isPending}
               type="button"
               onClick={async () => {
-                if (await confirm(t('confirmRemovePasskey')))
+                if (await confirm(t('confirmRemovePasskey'), 'remove'))
                   remove.mutate(item.id);
               }}
             >

@@ -123,7 +123,7 @@ function ProjectAutomation({ project }: { project: Project }) {
                     className="danger-action"
                     disabled={actions.remove.isPending}
                     onClick={async () => {
-                      if (await confirm(t('removeRule')))
+                      if (await confirm(t('removeRule'), 'remove'))
                         actions.remove.mutate(rule);
                     }}
                   >
@@ -289,7 +289,8 @@ function GithubPanel({
           onSubmit={async (event) => {
             event.preventDefault();
             const selected = repository ?? current?.repository ?? '';
-            if (current && !(await confirm(t('rotateConfirm')))) return;
+            if (current && !(await confirm(t('rotateConfirm'), 'continue')))
+              return;
             actions.github.mutate(selected, {
               onSuccess: (value) => {
                 setIssued(value);
@@ -327,7 +328,7 @@ function GithubPanel({
                   actions.github.isPending || actions.disconnect.isPending
                 }
                 onClick={async () => {
-                  if (await confirm(t('disconnectConfirm')))
+                  if (await confirm(t('disconnectConfirm'), 'disconnect'))
                     actions.disconnect.mutate(undefined, {
                       onSuccess: () => {
                         setIssued(undefined);

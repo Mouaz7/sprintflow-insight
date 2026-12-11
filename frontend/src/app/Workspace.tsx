@@ -575,7 +575,7 @@ function MobileMenu({
             aria-label={t('closeMenu')}
             onClick={onClose}
           >
-            ✕
+            <InterfaceIcon name="close" size={16} />
           </button>
         </header>
         {children}

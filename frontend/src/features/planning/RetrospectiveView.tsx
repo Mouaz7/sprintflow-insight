@@ -98,7 +98,7 @@ export function RetrospectiveView({
     }
   }
   async function remove(entry: RetrospectiveEntry) {
-    if (!(await confirm(t('confirmDeleteNote')))) return;
+    if (!(await confirm(t('confirmDeleteNote'), 'delete'))) return;
     try {
       await api(`/projects/${projectId}/retrospective/${entry.id}`, {
         method: 'DELETE',

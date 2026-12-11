@@ -230,7 +230,7 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
                     className="secondary-action"
                     disabled={write.isPending}
                     onClick={() => {
-                      void confirm(t('removeConfirm')).then((yes) => {
+                      void confirm(t('removeConfirm'), 'remove').then((yes) => {
                         if (yes)
                           write.mutate({
                             path: `/time-entries/${row.id}`,

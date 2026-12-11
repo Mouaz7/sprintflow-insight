@@ -357,7 +357,8 @@ export function useTaskBoard({
   }
   async function deleteTask(task: Task) {
     if (pendingTasks.current.has(task.id)) return;
-    if (!(await confirm(t('confirmTrash', { title: task.title })))) return;
+    if (!(await confirm(t('confirmTrash', { title: task.title }), 'trash')))
+      return;
     if (!beginTaskChange(task.id)) return;
     try {
       await api<unknown>(`/workspace/trash/task/${task.id}`, {

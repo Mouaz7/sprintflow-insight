@@ -69,7 +69,7 @@ describe('Form panels', () => {
     fireEvent.keyDown(screen.getByLabelText('Title'), { key: 'Escape' });
     fireEvent.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Discard changes',
       }),
     );
     await waitFor(() =>

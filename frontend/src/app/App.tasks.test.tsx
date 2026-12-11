@@ -168,7 +168,7 @@ describe('App.tasks', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
     fireEvent.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Move to recycle bin',
       }),
     );
     await waitFor(() =>

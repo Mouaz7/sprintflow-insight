@@ -111,7 +111,9 @@ describe('Project deletion', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(api).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Move to recycle bin' }),
+    );
     await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1));
     expect(api).toHaveBeenCalledTimes(1);
     expect(api).toHaveBeenCalledWith('/workspace/trash/project/77', {

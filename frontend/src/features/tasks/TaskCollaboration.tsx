@@ -10,6 +10,7 @@ import { tasksText } from './i18n';
 import { Drawer, Notice, useConfirm } from '../../shared/ui/ui';
 import { MentionInput } from './MentionInput';
 import { commentsQuery } from './queries';
+import { InterfaceIcon } from '../../shared/ui/InterfaceIcons';
 
 export function TaskMetadata({
   task,
@@ -65,7 +66,7 @@ export function TaskMetadata({
                   })
                 }
               >
-                ×
+                <InterfaceIcon name="close" size={16} />
               </button>
             )}
           </span>
@@ -139,7 +140,7 @@ export function TaskMetadata({
                   disabled={busy}
                   aria-label={`${t('removeStep')} ${item.label}`}
                   onClick={async () => {
-                    if (await confirm(t('confirmRemoveStep')))
+                    if (await confirm(t('confirmRemoveStep'), 'remove'))
                       await save({
                         checklist: checklist.filter(
                           (value) => value.id !== item.id,
@@ -147,7 +148,7 @@ export function TaskMetadata({
                       });
                   }}
                 >
-                  ×
+                  <InterfaceIcon name="close" size={16} />
                 </button>
               </div>
             )}
@@ -305,7 +306,7 @@ export function TaskDiscussion({
     }
   }
   async function remove(item: TaskComment) {
-    if (busy || !(await confirm(t('confirmDeleteComment')))) return;
+    if (busy || !(await confirm(t('confirmDeleteComment'), 'delete'))) return;
     setBusy(true);
     try {
       await api(`/tasks/${task.id}/comments/${item.id}`, { method: 'DELETE' });
@@ -349,7 +350,7 @@ export function TaskDiscussion({
                       onClick={async () => {
                         if (
                           message.trim() &&
-                          !(await confirm(t('discardDraft')))
+                          !(await confirm(t('discardDraft'), 'discard'))
                         )
                           return;
                         setEditing(item);

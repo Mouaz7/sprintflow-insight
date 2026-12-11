@@ -77,7 +77,7 @@ describe('App.projects', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
     fireEvent.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Remove',
       }),
     );
     await waitFor(() =>
@@ -95,7 +95,7 @@ describe('App.projects', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
     fireEvent.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Move to recycle bin',
       }),
     );
     await waitFor(() =>
@@ -136,7 +136,7 @@ describe('App.projects', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Delete my account' }));
     fireEvent.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Delete',
       }),
     );
     await waitFor(() =>

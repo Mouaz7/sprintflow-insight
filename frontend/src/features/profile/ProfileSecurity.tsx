@@ -147,7 +147,7 @@ export function DeleteAccountSettings({
   const [error, setError] = useState('');
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (busy || !(await confirm(t('confirmDeleteAccount')))) return;
+    if (busy || !(await confirm(t('confirmDeleteAccount'), 'delete'))) return;
     setBusy(true);
     setError('');
     try {

@@ -117,7 +117,12 @@ export function SprintManager({
     }
   }
   async function remove(sprint: Sprint) {
-    if (!(await confirm(t('confirmDeleteSprint', { title: sprint.name }))))
+    if (
+      !(await confirm(
+        t('confirmDeleteSprint', { title: sprint.name }),
+        'delete',
+      ))
+    )
       return;
     try {
       await api<unknown>(`/workspace/trash/sprint/${sprint.id}`, {

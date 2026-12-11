@@ -49,7 +49,7 @@ export function ProjectsView({
   async function remove(item: Project) {
     if (
       removing ||
-      !(await confirm(t('confirmMoveToTrash', { name: item.name })))
+      !(await confirm(t('confirmMoveToTrash', { name: item.name }), 'trash'))
     )
       return;
     setRemoving(item.id);

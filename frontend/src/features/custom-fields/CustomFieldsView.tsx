@@ -57,7 +57,8 @@ function ProjectFields({ project }: { project: Project }) {
   const [message, setMessage] = useState('');
   const [deleting, setDeleting] = useState<number>();
   async function remove(field: CustomFieldDefinition) {
-    if (!(await confirm(t('deleteConfirm', { name: field.name })))) return;
+    if (!(await confirm(t('deleteConfirm', { name: field.name }), 'delete')))
+      return;
     setDeleting(field.id);
     setMessage('');
     try {
@@ -334,9 +335,11 @@ function DefinitionEditor({
             onClick={() => {
               if (!dirty) onClose();
               else
-                void confirm(ui('discardChanges')).then((discard) => {
-                  if (discard) onClose();
-                });
+                void confirm(ui('discardChanges'), 'discard').then(
+                  (discard) => {
+                    if (discard) onClose();
+                  },
+                );
             }}
           >
             {t('cancel')}

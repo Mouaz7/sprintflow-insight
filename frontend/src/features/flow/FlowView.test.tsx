@@ -233,7 +233,7 @@ describe('Flow analysis', () => {
     );
     await user.click(
       within(screen.getByRole('alertdialog')).getByRole('button', {
-        name: 'Confirm',
+        name: 'Discard changes',
       }),
     );
     await user.click(screen.getByRole('button', { name: 'Set WIP limits' }));

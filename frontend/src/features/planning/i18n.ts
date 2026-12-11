@@ -127,7 +127,7 @@ export const planningText = defineLexicon({
     editStory: 'Redigera berättelse',
     createStory: 'Skapa berättelse',
     storySaved: ({ title }) => `Berättelsen ”${title}” har sparats.`,
-    confirmDeleteStory: ({ title }) => `Ta bort “${title}”?`,
+    confirmDeleteStory: ({ title }) => `Flytta “${title}” till papperskorgen?`,
     searchStories: 'Sök berättelser',
     searchBacklog: 'Sök i backloggen…',
     filterBySprint: 'Filtrera backlog efter sprint',

@@ -28,7 +28,10 @@ export function ActivityTimeline({
   async function remove(item?: Activity) {
     if (
       busy ||
-      !(await confirm(t(item ? 'confirmDeleteUpdate' : 'confirmClearHistory')))
+      !(await confirm(
+        t(item ? 'confirmDeleteUpdate' : 'confirmClearHistory'),
+        'delete',
+      ))
     )
       return;
     setBusy(true);

@@ -112,7 +112,7 @@ describe('Import preview and audit', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Import tasks' }));
     const dialog = await screen.findByRole('alertdialog');
-    await user.click(within(dialog).getByRole('button', { name: /confirm/i }));
+    await user.click(within(dialog).getByRole('button', { name: 'Continue' }));
     await screen.findByText(/Import complete/);
     expect(writes.at(-1)).toMatchObject({
       expectedFingerprint: preview.fingerprint,
@@ -137,7 +137,7 @@ describe('Import preview and audit', () => {
     await user.click(screen.getByRole('button', { name: 'Import tasks' }));
     await user.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', {
-        name: /confirm/i,
+        name: 'Continue',
       }),
     );
     await screen.findByText(/Preview this file again/);
