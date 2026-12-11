@@ -25,7 +25,7 @@ for (const file of files) {
   }
 }
 assert.deepEqual(missing, [], 'Broken relative documentation links.');
-// The short-lived picomatch advisory review only applies to development tooling.
+// picomatch parses glob patterns and only handles repository-owned patterns in tooling.
 // Fail if a future lockfile change moves it into any production dependency tree.
 for (const lockfile of ['frontend/package-lock.json', 'frontend/e2e/package-lock.json', 'scripts/package-lock.json']) {
   const lock = JSON.parse(readFileSync(join(root, lockfile), 'utf8')) as {
@@ -33,7 +33,7 @@ for (const lockfile of ['frontend/package-lock.json', 'frontend/e2e/package-lock
   };
   for (const [name, dependency] of Object.entries(lock.packages)) {
     if (/(^|\/)node_modules\/picomatch$/.test(name)) {
-      assert.equal(dependency.dev, true, `picomatch must remain development-only: ${lockfile}:${name}. Reassess GHSA-fc5q-39xc-vjpf before changing the boundary.`);
+      assert.equal(dependency.dev, true, `picomatch must remain development-only: ${lockfile}:${name}. See docs/security-review.md before changing the boundary.`);
     }
   }
 }

@@ -35,6 +35,7 @@ export function UnsubscribeView() {
           <p role="status">{t('stopped')}</p>
         ) : (
           <button
+            type="button"
             className="primary-action"
             disabled={busy}
             onClick={async () => {

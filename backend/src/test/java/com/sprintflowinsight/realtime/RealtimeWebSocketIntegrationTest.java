@@ -64,7 +64,8 @@ class RealtimeWebSocketIntegrationTest extends HttpFlowTest {
           // A denied frame closes the transport between isConnected() and DISCONNECT.
           if (!(closed.getCause() instanceof IllegalStateException cause)
               || cause.getMessage() == null
-              || !cause.getMessage().contains("WebSocket session has been closed")) throw closed;
+              || !cause.getMessage().matches("(?s).*WebSocket session (\\[[^]]*] )?has been closed.*"))
+            throw closed;
         }
       }
     } finally {

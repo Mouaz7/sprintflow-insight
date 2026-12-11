@@ -138,7 +138,11 @@ export function SprintManager({
     <div className="manager-layout">
       <div className="collection-actions">
         <span>{t('sprintCount', { count: items.length })}</span>
-        <button className="primary-action" onClick={() => begin()}>
+        <button
+          type="button"
+          className="primary-action"
+          onClick={() => begin()}
+        >
           + {t('newSprint')}
         </button>
       </div>
@@ -279,6 +283,7 @@ export function SprintManager({
             )}
             <div className="form-actions">
               <button
+                type="submit"
                 className="primary-action"
                 disabled={saving || (!editing && draft.blocked)}
               >

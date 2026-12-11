@@ -37,7 +37,7 @@ export function DataView({ project }: { project: Project | undefined }) {
     <section className="page data-page">
       <PageHeader
         guide="data"
-        eyebrow="DATA"
+        eyebrow={t('eyebrow')}
         title={t('title')}
         description={t('description')}
       />

@@ -67,6 +67,7 @@ export default function PasskeySettings() {
           />
         </label>
         <button
+          type="submit"
           className="primary-action"
           disabled={register.isPending || !label.trim()}
         >

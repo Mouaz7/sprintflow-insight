@@ -9,7 +9,9 @@ function Editor({ busy = false }: { busy?: boolean }) {
   const [text, setText] = useState('');
   return (
     <ConfirmProvider>
-      <button onClick={() => setOpen(true)}>Open editor</button>
+      <button type="button" onClick={() => setOpen(true)}>
+        Open editor
+      </button>
       {open && (
         <Drawer
           title="Editor"
@@ -24,7 +26,7 @@ function Editor({ busy = false }: { busy?: boolean }) {
               onChange={(event) => setText(event.target.value)}
             />
           </label>
-          <button>Save</button>
+          <button type="submit">Save</button>
         </Drawer>
       )}
     </ConfirmProvider>

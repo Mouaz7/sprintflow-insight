@@ -139,7 +139,11 @@ export default function TwoFactorSettings() {
                 />
               </label>
             )}
-            <button className="primary-action" disabled={submitStep.isPending}>
+            <button
+              type="submit"
+              className="primary-action"
+              disabled={submitStep.isPending}
+            >
               {t(configured ? 'mfaDisable' : setup ? 'mfaEnable' : 'mfaSetup')}
             </button>
           </form>

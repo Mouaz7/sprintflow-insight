@@ -143,6 +143,7 @@ export default function SharedTextDrawer({
             )}
             {!view.active && view.editable && (
               <button
+                type="button"
                 className="primary-action"
                 onClick={() => void session.current?.activate()}
               >

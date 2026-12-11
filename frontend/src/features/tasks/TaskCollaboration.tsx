@@ -54,6 +54,7 @@ export function TaskMetadata({
             {item}
             {editable && (
               <button
+                type="button"
                 disabled={busy}
                 aria-label={`${t('removeLabel')} ${item}`}
                 onClick={() =>
@@ -91,6 +92,7 @@ export function TaskMetadata({
             />
           </label>
           <button
+            type="submit"
             disabled={busy || !label.trim() || (task.labels?.length ?? 0) >= 12}
           >
             {t('addLabel')}
@@ -123,6 +125,7 @@ export function TaskMetadata({
             {editable && (
               <div className="card-actions">
                 <button
+                  type="button"
                   disabled={busy}
                   onClick={() => {
                     setEditing(item.id);
@@ -132,6 +135,7 @@ export function TaskMetadata({
                   {t('rename')}
                 </button>
                 <button
+                  type="button"
                   disabled={busy}
                   aria-label={`${t('removeStep')} ${item.label}`}
                   onClick={async () => {
@@ -171,7 +175,7 @@ export function TaskMetadata({
                   value={editedLabel}
                   onChange={(event) => setEditedLabel(event.target.value)}
                 />
-                <button disabled={busy || !editedLabel.trim()}>
+                <button type="submit" disabled={busy || !editedLabel.trim()}>
                   {t('save')}
                 </button>
                 <button type="button" onClick={() => setEditing(undefined)}>
@@ -213,7 +217,10 @@ export function TaskMetadata({
               onChange={(event) => setStep(event.target.value)}
             />
           </label>
-          <button disabled={busy || !step.trim() || checklist.length >= 50}>
+          <button
+            type="submit"
+            disabled={busy || !step.trim() || checklist.length >= 50}
+          >
             {t('addStep')}
           </button>
         </form>
@@ -337,6 +344,7 @@ export function TaskDiscussion({
                     userEmail.toLowerCase()) && (
                   <div className="card-actions">
                     <button
+                      type="button"
                       disabled={busy}
                       onClick={async () => {
                         if (
@@ -351,6 +359,7 @@ export function TaskDiscussion({
                       {t('edit')}
                     </button>
                     <button
+                      type="button"
                       className="danger-action"
                       disabled={busy}
                       onClick={() => remove(item)}
@@ -376,6 +385,7 @@ export function TaskDiscussion({
           />
           <div className="editor-footer">
             <button
+              type="submit"
               className="primary-action"
               disabled={busy || !message.trim()}
             >

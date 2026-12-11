@@ -43,27 +43,36 @@ export function Onboarding({
         <li>
           <h2>{t('createProject')}</h2>
           <p>{t('createProjectHelp')}</p>
-          <button disabled={busy} onClick={() => finish('projects')}>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => finish('projects')}
+          >
             {t('openProjects')}
           </button>
         </li>
         <li>
           <h2>{t('plan')}</h2>
           <p>{t('planHelp')}</p>
-          <button disabled={busy} onClick={() => finish('sprints')}>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => finish('sprints')}
+          >
             {t('openSprints')}
           </button>
         </li>
         <li>
           <h2>{t('collaborate')}</h2>
           <p>{t('collaborateHelp')}</p>
-          <button disabled={busy} onClick={() => finish('tasks')}>
+          <button type="button" disabled={busy} onClick={() => finish('tasks')}>
             {t('openTasks')}
           </button>
         </li>
       </ol>
       <Notice error={error} />
       <button
+        type="button"
         className="primary-action"
         disabled={busy}
         onClick={() => finish()}

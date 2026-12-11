@@ -1,10 +1,13 @@
-.shared-text-cursors {
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
+/* Imported by its component, not styles.css; still part of the shared design layer (ADR 0018). */
+@layer design {
+  .shared-text-cursors {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
 
-.shared-text-cursors mark {
-  background: transparent;
-  color: currentColor;
-  font-weight: 800;
+  .shared-text-cursors mark {
+    background: transparent;
+    color: currentColor;
+    font-weight: 800;
+  }
 }

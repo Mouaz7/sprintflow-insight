@@ -361,6 +361,7 @@ export function RuleEditor({
         )}
         <div className="form-actions">
           <button
+            type="submit"
             className="primary-action"
             disabled={saving || incompleteField}
           >

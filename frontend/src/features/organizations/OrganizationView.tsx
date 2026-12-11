@@ -58,7 +58,11 @@ export default function OrganizationView({
         eyebrow={current ? t('organizations') : ''}
         action={
           !org && (
-            <button className="primary-action" onClick={() => setCreate(true)}>
+            <button
+              type="button"
+              className="primary-action"
+              onClick={() => setCreate(true)}
+            >
               {t('newOrganization')}
             </button>
           )
@@ -248,7 +252,11 @@ function NewOrganization({
           />
         </label>
         <Notice error={action.error?.message} />
-        <button className="primary-action" disabled={action.isPending}>
+        <button
+          type="submit"
+          className="primary-action"
+          disabled={action.isPending}
+        >
           {t('create')}
         </button>
       </form>

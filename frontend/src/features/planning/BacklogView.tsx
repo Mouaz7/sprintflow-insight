@@ -25,7 +25,11 @@ export function BacklogManager(props: BacklogManagerProps) {
     <div className="manager-layout">
       <div className="collection-actions">
         <span>{t('storyCount', { count: items.length })}</span>
-        <button className="primary-action" onClick={() => begin()}>
+        <button
+          type="button"
+          className="primary-action"
+          onClick={() => begin()}
+        >
           + {t('newStory')}
         </button>
       </div>
@@ -69,7 +73,7 @@ export function BacklogManager(props: BacklogManagerProps) {
           <option value="manual">{t('manualOrder')}</option>
           <option value="priority">{t('priority')}</option>
           <option value="title">{t('title')}</option>
-          <option value="points">Story points</option>
+          <option value="points">{t('storyPoints')}</option>
         </select>
       </div>
       {visibleStories.length ? (

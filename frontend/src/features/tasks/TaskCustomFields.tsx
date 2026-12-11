@@ -193,7 +193,11 @@ function ValuesEditor({
             </p>
           )}
           <div className="editor-actions">
-            <button className="primary-action" disabled={saving || readOnly}>
+            <button
+              type="submit"
+              className="primary-action"
+              disabled={saving || readOnly}
+            >
               {t(saving ? 'saving' : 'save')}
             </button>
             <button

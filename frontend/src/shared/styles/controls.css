@@ -103,11 +103,11 @@ input[type='file']::file-selector-button {
   border-color: var(--danger-line);
 }
 .danger-button {
-  color: #ffffff;
-  background: #ad3044;
+  color: var(--on-danger);
+  background: var(--danger);
 }
 .danger-button:not(:disabled):hover {
-  background: #952b3c;
+  background: var(--danger-hover);
 }
 .text-button,
 .profile-text-button {

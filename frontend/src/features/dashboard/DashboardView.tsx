@@ -80,6 +80,7 @@ function ProjectDashboard({ project, user }: { project: Project; user: User }) {
         </label>
         {!project.archivedAt && (
           <button
+            type="button"
             className="primary-action"
             onClick={() => {
               setSaved(false);

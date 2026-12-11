@@ -79,6 +79,7 @@ export function CalendarView({
         <>
           <div className="collection-actions calendar-toolbar">
             <button
+              type="button"
               aria-label={t('previousMonth')}
               onClick={() =>
                 setMonth(
@@ -93,6 +94,7 @@ export function CalendarView({
               {format.date(month, { month: 'long', year: 'numeric' })}
             </h2>
             <button
+              type="button"
               aria-label={t('nextMonth')}
               onClick={() =>
                 setMonth(
@@ -104,6 +106,7 @@ export function CalendarView({
               →
             </button>
             <button
+              type="button"
               onClick={() =>
                 setMonth(
                   new Date(new Date().getFullYear(), new Date().getMonth(), 1),

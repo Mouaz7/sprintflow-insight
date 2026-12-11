@@ -125,7 +125,9 @@ export function PreferencesPanel({
             />
             {t('receiveNotifications')}
           </label>
-          <button className="primary-action">{t('saveSettings')}</button>
+          <button type="submit" className="primary-action">
+            {t('saveSettings')}
+          </button>
         </fieldset>
         <Notice error={error} success={success} />
         <button className="secondary-action" type="button" onClick={onReplay}>

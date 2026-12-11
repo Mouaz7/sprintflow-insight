@@ -103,6 +103,16 @@ export default tseslint.config(
         { controlComponents: ['DateInput'] },
       ],
       'boundaries/dependencies': ['error', { default: 'disallow', policies }],
+      // A <button> without type submits its nearest form, even from a nested component.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "JSXOpeningElement[name.name='button']:not(:has(JSXAttribute[name.name='type'])):not(:has(JSXSpreadAttribute))",
+          message:
+            'Give every <button> an explicit type: "button", or "submit" for the form\'s main action.',
+        },
+      ],
     },
   },
   {

@@ -53,6 +53,7 @@ export function OverviewView({
           <h2>{t('nextInitiative')}</h2>
           <p>{t('createProjectHint')}</p>
           <button
+            type="button"
             className="primary-action"
             onClick={() => onNavigate('projects')}
           >
@@ -117,7 +118,7 @@ export function OverviewView({
         title={project.name}
         description={project.description || t('teamNextSteps')}
         action={
-          <button className="primary-action" onClick={onNewTask}>
+          <button type="button" className="primary-action" onClick={onNewTask}>
             + {t('newTask')}
           </button>
         }
@@ -145,7 +146,11 @@ export function OverviewView({
               <span className="eyebrow">{t('nextSteps')}</span>
               <h2>{t('workInMotion')}</h2>
             </div>
-            <button className="text-button" onClick={() => onNavigate('tasks')}>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => onNavigate('tasks')}
+            >
               {t('openBoard')} ↗
             </button>
           </header>
@@ -210,6 +215,7 @@ export function OverviewView({
             )
           )}
           <button
+            type="button"
             className="secondary-action"
             onClick={() => onNavigate('sprints')}
           >
@@ -223,6 +229,7 @@ export function OverviewView({
               <h2>{t('fromTheTeam')}</h2>
             </div>
             <button
+              type="button"
               className="text-button"
               onClick={() => onNavigate('updates')}
             >

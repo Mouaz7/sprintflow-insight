@@ -271,7 +271,7 @@ export function AuthScreen({
                 error={localizeMessage(error, language)}
                 success={notice}
               />
-              <button className="primary-action" disabled={busy}>
+              <button type="submit" className="primary-action" disabled={busy}>
                 {t(
                   busy
                     ? 'pleaseWait'

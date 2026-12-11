@@ -69,7 +69,11 @@ export function BlockTaskPanel({
             {localizeMessage(error, language)}
           </p>
         )}
-        <button className="primary-action" disabled={busy || !reason.trim()}>
+        <button
+          type="submit"
+          className="primary-action"
+          disabled={busy || !reason.trim()}
+        >
           {busy ? t('saving') : t('blockTask')}
         </button>
       </form>

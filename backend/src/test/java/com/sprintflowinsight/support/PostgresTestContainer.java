@@ -17,7 +17,7 @@ public class PostgresTestContainer {
   public static final PostgreSQLContainer POSTGRES =
       new PostgreSQLContainer(
               DockerImageName.parse(
-                      System.getProperty("postgres.test.image", "postgres:16.10-alpine"))
+                      System.getProperty("postgres.test.image", "postgres:16.16-alpine"))
                   .asCompatibleSubstituteFor("postgres"))
           .withDatabaseName("sprintflow_test")
           .withUsername("sprintflow")

@@ -129,6 +129,7 @@ export function DashboardEditor({
         </button>
         <div className="editor-footer">
           <button
+            type="submit"
             className="primary-action"
             disabled={save.isPending || conflict}
           >

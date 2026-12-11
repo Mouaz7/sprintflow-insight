@@ -76,7 +76,11 @@ export function TrashView({
                 <p>{format.dateTime(item.trashedAt)}</p>
               </div>
               <div className="card-actions">
-                <button disabled={!!busy} onClick={() => change(item)}>
+                <button
+                  type="button"
+                  disabled={!!busy}
+                  onClick={() => change(item)}
+                >
                   {t('restore')}
                 </button>
                 {(item.kind === 'project' ||
@@ -84,6 +88,7 @@ export function TrashView({
                     .find((project) => project.id === item.projectId)
                     ?.ownerEmail.toLowerCase() === userEmail.toLowerCase()) && (
                   <button
+                    type="button"
                     className="danger-action"
                     disabled={!!busy}
                     onClick={() => change(item, true)}

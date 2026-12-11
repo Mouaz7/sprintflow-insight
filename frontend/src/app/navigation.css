@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: #10182680;
+  background: var(--backdrop);
 }
 .mobile-menu {
   position: absolute;
@@ -262,13 +262,6 @@
   }
   .export-actions a {
     flex: 1;
-  }
-  .burndown-chart {
-    height: 230px;
-  }
-  .burndown-empty-state {
-    align-items: flex-start;
-    padding: 16px;
   }
   .profile-identity {
     flex-wrap: wrap;

@@ -101,7 +101,7 @@ export function TaskAttachments({ taskId }: { taskId: number }) {
             placeholder="https://example.com/login-design.pdf"
           />
         </label>
-        <button>{t('saveLink')}</button>
+        <button type="submit">{t('saveLink')}</button>
       </form>
       <form onSubmit={addFile}>
         <label>
@@ -113,7 +113,9 @@ export function TaskAttachments({ taskId }: { taskId: number }) {
             onChange={(event) => setFile(event.target.files?.[0])}
           />
         </label>
-        <button disabled={!file}>{t('upload')}</button>
+        <button type="submit" disabled={!file}>
+          {t('upload')}
+        </button>
       </form>
       {message && (
         <p className="form-message error" role="alert">

@@ -4,7 +4,7 @@
     background: var(--surface-raised);
   }
   .account-profile:hover {
-    color: #f09b7c;
+    color: var(--nav-accent-hover);
   }
   .task-board article[draggable='true']:hover {
     box-shadow: var(--surface-shadow);

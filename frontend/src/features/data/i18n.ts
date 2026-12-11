@@ -7,6 +7,7 @@ export const dataText = defineLexicon({
     auditMismatch: ({ count }: { count: number }) =>
       `Audit proof failed at position ${count}.`,
     auditAnchor: 'Daily anchor',
+    eyebrow: 'Data',
     title: 'Import & audit',
     details: 'Mapped values',
     description:
@@ -74,6 +75,7 @@ export const dataText = defineLexicon({
     auditMismatch: ({ count }: { count: number }) =>
       `Granskningsbeviset stämmer inte vid position ${count}.`,
     auditAnchor: 'Dagligt ankare',
+    eyebrow: 'Data',
     title: 'Import och granskning',
     details: 'Kopplade värden',
     description:

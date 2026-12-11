@@ -129,6 +129,7 @@ export function NotificationBell({
           <header>
             <h2>{t('notifications')}</h2>
             <button
+              type="button"
               onClick={() => setOpen(false)}
               aria-label={t('closeNotifications')}
             >
@@ -137,7 +138,7 @@ export function NotificationBell({
           </header>
           <Notice error={error} />
           {unread > 0 && (
-            <button disabled={busy} onClick={() => mark()}>
+            <button type="button" disabled={busy} onClick={() => mark()}>
               {t('markAllRead')}
             </button>
           )}
@@ -146,6 +147,7 @@ export function NotificationBell({
             {items.map((item) => (
               <li key={item.id} className={item.read ? 'read' : 'unread'}>
                 <button
+                  type="button"
                   onClick={() => {
                     onProject(item.projectId);
                     setOpen(false);
@@ -156,7 +158,11 @@ export function NotificationBell({
                   <small>{format.dateTime(item.createdAt)}</small>
                 </button>
                 {!item.read && (
-                  <button disabled={busy} onClick={() => mark(item)}>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => mark(item)}
+                  >
                     {t('markRead')}
                   </button>
                 )}

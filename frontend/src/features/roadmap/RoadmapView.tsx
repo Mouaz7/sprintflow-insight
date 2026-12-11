@@ -102,24 +102,28 @@ function ProjectRoadmap({ project }: { project: Project }) {
         {canWrite && (
           <div className="roadmap-actions">
             <button
+              type="button"
               className="primary-action"
               onClick={() => setEditor({ kind: 'epic' })}
             >
               {t('newEpic')}
             </button>
             <button
+              type="button"
               className="secondary-action"
               onClick={() => setEditor({ kind: 'story' })}
             >
               {t('assignStory')}
             </button>
             <button
+              type="button"
               className="secondary-action"
               onClick={() => setEditor({ kind: 'dependency' })}
             >
               {t('addDependency')}
             </button>
             <button
+              type="button"
               className="secondary-action"
               onClick={() => setEditor({ kind: 'estimate' })}
             >
@@ -166,6 +170,7 @@ function ProjectRoadmap({ project }: { project: Project }) {
                 {canWrite && (
                   <div className="roadmap-actions">
                     <button
+                      type="button"
                       className="secondary-action"
                       onClick={() =>
                         setEditor({ kind: 'epic', epic: row.epic })
@@ -174,6 +179,7 @@ function ProjectRoadmap({ project }: { project: Project }) {
                       {t('edit')}
                     </button>
                     <button
+                      type="button"
                       className="secondary-action danger-action"
                       disabled={actions.isPending}
                       onClick={() =>
@@ -234,6 +240,7 @@ function ProjectRoadmap({ project }: { project: Project }) {
               </span>
               {canWrite && (
                 <button
+                  type="button"
                   className="secondary-action danger-action"
                   aria-label={`${t('remove')}: ${edge.blocker.key} → ${edge.blocked.key}`}
                   disabled={actions.isPending}
@@ -268,6 +275,7 @@ function ProjectRoadmap({ project }: { project: Project }) {
               </span>
               {canWrite && (
                 <button
+                  type="button"
                   className="secondary-action danger-action"
                   aria-label={`${t('removeEstimate')}: ${estimate.task.key}`}
                   disabled={actions.isPending}
@@ -291,6 +299,7 @@ function ProjectRoadmap({ project }: { project: Project }) {
         data.dependencies.externalBlocks.length,
       ) > limit && (
         <button
+          type="button"
           className="secondary-action"
           onClick={() => setLimit(limit + 50)}
         >

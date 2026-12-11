@@ -123,6 +123,7 @@ export function RetrospectiveView({
         action={
           sprintId && role !== 'Viewer' ? (
             <button
+              type="button"
               className="primary-action"
               onClick={() => {
                 setMessage('');
@@ -178,6 +179,7 @@ export function RetrospectiveView({
                         ['Owner', 'Admin'].includes(role)) && (
                         <div className="card-actions">
                           <button
+                            type="button"
                             onClick={() => {
                               setEditor({ entry });
                               setMessage(entry.message);
@@ -187,6 +189,7 @@ export function RetrospectiveView({
                             {t('edit')}
                           </button>
                           <button
+                            type="button"
                             className="danger-action"
                             onClick={() => remove(entry)}
                           >
@@ -259,6 +262,7 @@ export function RetrospectiveView({
             </label>
             <Notice error={error} />
             <button
+              type="submit"
               className="primary-action"
               disabled={busy || !message.trim()}
             >

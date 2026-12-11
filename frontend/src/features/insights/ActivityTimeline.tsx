@@ -62,6 +62,7 @@ export function ActivityTimeline({
         <span>{t('eventCount', { count: items.length })}</span>
         {canManage && items.length > 0 && (
           <button
+            type="button"
             className="danger-action secondary-action"
             disabled={busy}
             onClick={() => remove()}
@@ -200,7 +201,7 @@ function ActivityEditor({
         </label>
         <Notice error={error} />
         <div className="editor-footer">
-          <button className="primary-action" disabled={busy}>
+          <button type="submit" className="primary-action" disabled={busy}>
             {t(busy ? 'saving' : 'save')}
           </button>
         </div>

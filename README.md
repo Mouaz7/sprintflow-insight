@@ -4,7 +4,7 @@
 
 SprintFlow Insight is a project workspace for planning sprints, tracking live work and reviewing delivery. Open it in a browser or install it as a web app. The interface is available in English and Swedish, with light and dark themes.
 
-[Run locally](#run-with-docker) · [See the app](#see-the-app) · [Svensk startguide](docs/getting-started.sv.md) · [Feature guide](docs/workspace-features.md) · [Roadmap](https://github.com/Mouaz7/sprintflow-insight/issues/38)
+[Run locally](#run-with-docker) · [See the app](#see-the-app) · [Svensk startguide](docs/getting-started.sv.md) · [Feature guide](docs/workspace-features.md)
 
 ![SprintFlow project overview with grouped navigation, delivery metrics and the active sprint](docs/images/screenshots/overview.webp)
 
@@ -187,7 +187,7 @@ The Helm chart configures multiple replicas, RabbitMQ STOMP, shared PostgreSQL s
 
 ## Status and documentation
 
-The live roadmap links each feature and evaluation to its issue and verification. [Roadmap #38](https://github.com/Mouaz7/sprintflow-insight/issues/38) · [Open issues](https://github.com/Mouaz7/sprintflow-insight/issues).
+Report bugs and ideas as [GitHub issues](https://github.com/Mouaz7/sprintflow-insight/issues).
 
 | Document | Contents |
 | --- | --- |
@@ -197,7 +197,7 @@ The live roadmap links each feature and evaluation to its issue and verification
 | [Schema](docs/data-schema.md) / [OpenAPI](docs/openapi.yaml) | Data and HTTP contracts |
 | [Metric definitions](docs/metrics-definition.md) | Calculations, assumptions and limits |
 | [Testing](docs/testing.md) | Commands, reports, browser checks and screenshots |
-| [Evaluation #37](https://github.com/Mouaz7/sprintflow-insight/issues/37) · [Archived report draft](https://github.com/Mouaz7/sprintflow-insight/blob/df9f11e5ed5611e2aeb826e778554323d8863be2/docs/evaluation/report.md) | Evaluation status and measured results |
+| [Evaluation report](docs/evaluation/report.md) / [Accessibility coverage](docs/evaluation/accessibility-coverage.md) | Measured results and accessibility evidence |
 | [Collaborative text](docs/collaboration.md) | Task descriptions, retrospective notes and STOMP protocol |
 | [Security review](docs/security-review.md) / [ASVS](docs/security/asvs.md) | Security boundaries and verification |
 | [Definition of Done](docs/definition-of-done.md) | Completion criteria |

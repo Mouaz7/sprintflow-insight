@@ -75,7 +75,12 @@ export function ShareReportCard({ projectId }: { projectId: number }) {
       <h2>{t('shareableReport')}</h2>
       <p>{t('shareableDetail')}</p>
       <Notice error={error} />
-      <button className="secondary-action" disabled={busy} onClick={create}>
+      <button
+        type="button"
+        className="secondary-action"
+        disabled={busy}
+        onClick={create}
+      >
         {t('createReportLink')}
       </button>
       {link && (
@@ -89,6 +94,7 @@ export function ShareReportCard({ projectId }: { projectId: number }) {
             />
           </label>
           <button
+            type="button"
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(link);
@@ -111,7 +117,11 @@ export function ShareReportCard({ projectId }: { projectId: number }) {
             <span>
               {t('expires')} {format.dateTime(item.expiresAt)}
             </span>
-            <button className="danger-action" onClick={() => revoke(item.id)}>
+            <button
+              type="button"
+              className="danger-action"
+              onClick={() => revoke(item.id)}
+            >
               {t('revoke')}
             </button>
           </li>
@@ -156,8 +166,12 @@ function PublicReport({
           <h1>{data ? String(data.projectName) : t('projectReport')}</h1>
         </div>
         <div className="card-actions">
-          <button onClick={onToggleLanguage}>{t('otherLanguage')}</button>
-          <button onClick={() => window.print()}>{t('print')}</button>
+          <button type="button" onClick={onToggleLanguage}>
+            {t('otherLanguage')}
+          </button>
+          <button type="button" onClick={() => window.print()}>
+            {t('print')}
+          </button>
         </div>
       </header>
       <Notice error={error} />

@@ -139,4 +139,4 @@ The log-odds are an exact sum of the intercept and one term per feature, `wⱼ �
 - A linear-logistic model cannot represent interactions between features (for example, many points *and* few days left) unless such terms are added explicitly.
 - The labels describe history: changes to process, team size or sprint length shift the base rate, which nightly retraining only partly absorbs. The cold-start weights are judgements, not estimates.
 - Coefficients are associations, not causes; "top 3 reasons" explain the model, not the task.
-- The 80-per-class threshold is a rule of thumb, and λ is not yet chosen by cross-validation. Results on the Jira dataset still have to be reported in `docs/evaluation/`.
+- The 80-per-class threshold is a rule of thumb, and λ is not yet chosen by cross-validation. Results on the Apache Jira dataset are reported in [the risk evaluation](evaluation/apache-jira-risk.md).

@@ -118,10 +118,15 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
         </label>
         {canWrite && scopedTasks.length > 0 && (
           <>
-            <button className="primary-action" onClick={() => setEditor('log')}>
+            <button
+              type="button"
+              className="primary-action"
+              onClick={() => setEditor('log')}
+            >
               {t('log')}
             </button>
             <button
+              type="button"
               className="secondary-action"
               disabled={!!timer.data}
               onClick={() => setEditor('timer')}
@@ -150,6 +155,7 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
             {canWrite && (
               <div className="time-actions">
                 <button
+                  type="button"
                   className="primary-action"
                   disabled={write.isPending}
                   onClick={() =>
@@ -163,6 +169,7 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
                   {t('stop')}
                 </button>
                 <button
+                  type="button"
                   className="secondary-action"
                   disabled={write.isPending}
                   onClick={() => {
@@ -210,6 +217,7 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
                 <div className="time-actions">
                   {!row.running && (
                     <button
+                      type="button"
                       className="secondary-action"
                       disabled={write.isPending}
                       onClick={() => setEntry(row)}
@@ -218,6 +226,7 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
                     </button>
                   )}
                   <button
+                    type="button"
                     className="secondary-action"
                     disabled={write.isPending}
                     onClick={() => {
@@ -240,6 +249,7 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
         </ul>
         {entries.hasNextPage && (
           <button
+            type="button"
             className="secondary-action"
             disabled={entries.isFetchingNextPage}
             onClick={() => void entries.fetchNextPage()}
@@ -306,6 +316,7 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
                   {canWrite && (
                     <td>
                       <button
+                        type="button"
                         className="secondary-action"
                         onClick={() => {
                           const task = tasks.data?.find(
@@ -325,6 +336,7 @@ function ProjectTime({ project, user }: { project: Project; user: User }) {
         </div>
         {data.rows.length > limit && (
           <button
+            type="button"
             className="secondary-action"
             onClick={() => setLimit(limit + 50)}
           >
